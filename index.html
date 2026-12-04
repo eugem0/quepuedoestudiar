@@ -97,6 +97,9 @@
   .falta { background: #FFF4E5; border: 1px solid #F2C98B; border-radius: 12px; padding: 12px 14px; font-size: 15px; color: #5C2607; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
   .enlace-boton { background: none; border: 0; padding: 0; min-height: 32px; font: inherit; font-weight: 700; color: var(--acento); text-decoration: underline; cursor: pointer; }
   @media (min-width: 900px) { .metas { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .ficha { margin: 0; display: flex; flex-direction: column; gap: 10px; font-size: 15px; }
+  .ficha dt { font-size: 13px; font-weight: 700; color: var(--texto3); text-transform: uppercase; letter-spacing: .03em; }
+  .ficha dd { margin: 2px 0 0; font-weight: 400; color: var(--tinta); }
   [hidden] { display: none !important; }
 </style>
 </head>
@@ -119,7 +122,8 @@
         <legend>1. ¿Qué querés hacer?</legend>
         <div class="grilla-2 metas">
           <label class="opcion"><input type="radio" name="meta" value="escuela"><span>Terminar la escuela</span></label>
-          <label class="opcion"><input type="radio" name="meta" value="liceo"><span>Terminar el liceo o la UTU</span></label>
+          <label class="opcion"><input type="radio" name="meta" value="basico"><span>Terminar el ciclo básico (7.º a 9.º)</span></label>
+          <label class="opcion"><input type="radio" name="meta" value="bachillerato"><span>Hacer el bachillerato</span></label>
           <label class="opcion"><input type="radio" name="meta" value="tecnica" checked><span>Estudiar una carrera técnica</span></label>
           <label class="opcion"><input type="radio" name="meta" value="docente"><span>Ser docente o educador/a</span></label>
           <label class="opcion"><input type="radio" name="meta" value="curso"><span>Hacer un curso o taller corto</span></label>
@@ -1073,265 +1077,524 @@ const ESPACIOS = [
  }
 ];
 
-// --- PLANES DE ESTUDIO DE LA ANEP. Fuente: pcentrales.anep.edu.uy/oferta-educativa ---
+// --- PLANES DE ESTUDIO DE LA ANEP. Fuente: pcentrales.anep.edu.uy/oferta-educativa y la página de cada plan.
+// ficha: q = para quién, d = duración, r = qué necesitás, i = cómo te anotás. Revisado el 3/12/2026. ---
 const PLANES = [
  {
   "dir": "dgeip",
   "etapa": "ini",
   "nombre": "Jardín Común",
-  "url": "https://pcentrales.anep.edu.uy/node/22"
+  "url": "https://pcentrales.anep.edu.uy/node/22",
+  "ficha": {
+   "q": "Niñas y niños de 3 a 5 años.",
+   "d": "Educación inicial de tiempo simple.",
+   "r": "Cédula, partida de nacimiento o libreta de matrimonio, carné de salud y carné de vacunas del niño o niña.",
+   "i": "En octubre y noviembre."
+  }
  },
  {
   "dir": "dgeip",
   "etapa": "ini",
   "nombre": "Jardín de Ciclo Inicial",
-  "url": "https://pcentrales.anep.edu.uy/node/23"
+  "url": "https://pcentrales.anep.edu.uy/node/23",
+  "ficha": {
+   "q": "Niñas y niños de 3 a 5 años, y de 1.º y 2.º de escuela.",
+   "d": "No indica.",
+   "r": "Cédula, partida de nacimiento o libreta de matrimonio, carné de salud y carné de vacunas del niño o niña.",
+   "i": "En la web o en el centro educativo, durante el período de inscripciones."
+  }
  },
  {
   "dir": "dgeip",
   "etapa": "ini",
   "nombre": "Jardín de Jornada Completa",
-  "url": "https://pcentrales.anep.edu.uy/node/24"
+  "url": "https://pcentrales.anep.edu.uy/node/24",
+  "ficha": {
+   "q": "Niñas y niños de 3 a 5 años.",
+   "d": "Jornada de 8 horas (tiempo completo).",
+   "r": "Cédula, partida de nacimiento o libreta de matrimonio, carné de salud y carné de vacunas del niño o niña.",
+   "i": "En el centro educativo, durante el período de inscripciones."
+  }
  },
  {
   "dir": "dgeip",
   "etapa": "ini",
   "nombre": "Jardín APRENDER",
-  "url": "https://pcentrales.anep.edu.uy/node/173"
+  "url": "https://pcentrales.anep.edu.uy/node/173",
+  "ficha": {
+   "q": "Niñas y niños de 3 a 5 años en contextos vulnerables.",
+   "d": "No indica.",
+   "r": "Cédula, partida de nacimiento o libreta de matrimonio, carné de salud y carné de vacunas del niño o niña.",
+   "i": "En octubre y noviembre."
+  }
  },
  {
   "dir": "dgeip",
   "etapa": "pri",
   "nombre": "Escuelas de Educación Común",
-  "url": "https://pcentrales.anep.edu.uy/node/25"
+  "url": "https://pcentrales.anep.edu.uy/node/25",
+  "ficha": {
+   "q": "Niñas y niños de 1.º a 6.º de escuela (en algunos casos, también inicial).",
+   "d": "4 horas por día, de lunes a viernes, unos 180 días al año.",
+   "r": "Cédula, partida de nacimiento o libreta de matrimonio, carné de salud y carné de vacunas del niño o niña.",
+   "i": "En el centro educativo, durante el período de inscripciones."
+  }
  },
  {
   "dir": "dgeip",
   "etapa": "pri",
   "nombre": "Escuelas de Práctica y Habilitadas de Práctica",
-  "url": "https://pcentrales.anep.edu.uy/node/26"
+  "url": "https://pcentrales.anep.edu.uy/node/26",
+  "ficha": {
+   "q": "Niñas y niños desde inicial 3 años hasta 6.º de escuela.",
+   "d": "Jornada de 4 horas o de 7 horas y media, de lunes a viernes, unos 180 días al año.",
+   "r": "Cédula, partida de nacimiento o libreta de matrimonio, carné de salud y carné de vacunas del niño o niña.",
+   "i": "En el centro educativo."
+  }
  },
  {
   "dir": "dgeip",
   "etapa": "pri",
   "nombre": "Escuelas A.PR.EN.D.E.R.",
-  "url": "https://pcentrales.anep.edu.uy/node/27"
+  "url": "https://pcentrales.anep.edu.uy/node/27",
+  "ficha": {
+   "q": "Niñas y niños desde inicial 3 años hasta 6.º de escuela, de los barrios urbanos con más necesidades.",
+   "d": "No indica.",
+   "r": "Cédula, partida de nacimiento o libreta de matrimonio, carné de salud y carné de vacunas del niño o niña.",
+   "i": "En el centro educativo, durante el período de inscripciones."
+  }
  },
  {
   "dir": "dgeip",
   "etapa": "pri",
   "nombre": "Escuelas con extensión del Tiempo Pedagógico",
-  "url": "https://pcentrales.anep.edu.uy/node/29"
+  "url": "https://pcentrales.anep.edu.uy/node/29",
+  "ficha": {
+   "q": "Niñas y niños desde los 3 años hasta 6.º de escuela.",
+   "d": "Jornada de 7 horas y media.",
+   "r": "Cédula, partida de nacimiento o libreta de matrimonio, carné de salud y carné de vacunas del niño o niña.",
+   "i": "En el centro educativo, durante el período de inscripciones."
+  }
  },
  {
   "dir": "dgeip",
   "etapa": "pri",
   "nombre": "Escuela Rural",
-  "url": "https://pcentrales.anep.edu.uy/node/337"
+  "url": "https://pcentrales.anep.edu.uy/node/337",
+  "ficha": {
+   "q": "Niñas y niños de 1.º a 6.º de escuela en zonas rurales (en algunos casos, también inicial).",
+   "d": "5 horas por día, de lunes a viernes, unos 180 días al año.",
+   "r": "Cédula, partida de nacimiento o libreta de matrimonio, carné de salud y carné de vacunas del niño o niña.",
+   "i": "En el centro educativo, durante el período de inscripciones."
+  }
  },
  {
   "dir": "dgeip",
   "etapa": "pri",
   "nombre": "Escuelas de Educación Especial",
-  "url": "https://pcentrales.anep.edu.uy/node/185"
+  "url": "https://pcentrales.anep.edu.uy/node/185",
+  "ficha": {
+   "q": "Niñas, niños y adolescentes con discapacidad o con dificultades para aprender.",
+   "d": "No indica.",
+   "r": "Cédula, partida de nacimiento o libreta de matrimonio, carné de salud y carné de vacunas.",
+   "i": "En el centro educativo, durante el período de inscripciones."
+  }
  },
  {
   "dir": "dgeip",
   "etapa": "pri",
   "nombre": "Escuelas de Educación Artística (EDEA)",
-  "url": "https://pcentrales.anep.edu.uy/node/415"
+  "url": "https://pcentrales.anep.edu.uy/node/415",
+  "ficha": {
+   "q": "Niñas y niños desde 8 años que cursan 3.º en una escuela pública.",
+   "d": "No indica.",
+   "r": "Cédula, partida de nacimiento o libreta de matrimonio, carné de salud y carné de vacunas.",
+   "i": "En la escuela de educación artística que corresponda. Consultas: 2916 3437."
+  }
  },
  {
   "dir": "dgeip",
   "etapa": "pri",
   "nombre": "Centros Integrados (Educación Especial y Artística)",
-  "url": "https://pcentrales.anep.edu.uy/node/417"
+  "url": "https://pcentrales.anep.edu.uy/node/417",
+  "ficha": {
+   "q": "Estudiantes de escuelas urbanas y niñas y niños en situación de discapacidad.",
+   "d": "No indica.",
+   "r": "Cédula, partida de nacimiento o libreta de matrimonio, carné de salud y carné de vacunas.",
+   "i": "En la escuela de educación artística o especial que corresponda."
+  }
  },
  {
   "dir": "dgeip",
   "etapa": "pri",
   "nombre": "Centros de Educación Integral (CEI)",
-  "url": "https://pcentrales.anep.edu.uy/node/424"
+  "url": "https://pcentrales.anep.edu.uy/node/424",
+  "ficha": {
+   "q": "Quienes terminan la escuela y siguen la educación media en el mismo local.",
+   "d": "No indica.",
+   "r": "Cédula, partida de nacimiento o libreta de matrimonio, carné de salud y carné de vacunas.",
+   "i": "Inscripción digital en el sistema GURI."
+  }
  },
  {
   "dir": "dges",
   "etapa": "mb",
   "nombre": "Plan 2023 Educación Básica Integrada (EBI, 7.º a 9.º)",
-  "url": "https://pcentrales.anep.edu.uy/node/343"
+  "url": "https://pcentrales.anep.edu.uy/node/343",
+  "ficha": {
+   "q": "Adolescentes desde 11 o 12 años que aprobaron 6.º de escuela.",
+   "d": "Tres años (7.º, 8.º y 9.º).",
+   "r": "Pase de primaria, carné del adolescente y cédula.",
+   "i": "En la plataforma GURI. El liceo asignado se consulta con el número de cédula en la web de Secundaria (pestaña \"Estudiantes\")."
+  }
  },
  {
   "dir": "dges",
   "etapa": "mb",
   "nombre": "Plan 2009",
-  "url": "https://pcentrales.anep.edu.uy/node/34"
+  "url": "https://pcentrales.anep.edu.uy/node/34",
+  "ficha": {
+   "q": "Personas de 21 años o más que terminaron la escuela, y adolescentes con problemas de salud graves que no pueden ir seguido a clase.",
+   "d": "No indica.",
+   "r": "Cédula, pase escolar o liceal, credencial cívica si tenés más de 18, carné de salud o vacunas. Tener 21 años al 1.º de marzo (modalidad para adultos).",
+   "i": "En los liceos que tienen la propuesta, en marzo o en julio-agosto. Consultas: 2915 6214."
+  }
  },
  {
   "dir": "dges",
   "etapa": "mb",
   "nombre": "Ciclo Básico Plan 2012 (incluye nocturno)",
-  "url": "https://pcentrales.anep.edu.uy/node/36"
+  "url": "https://pcentrales.anep.edu.uy/node/36",
+  "ficha": {
+   "q": "Jóvenes de 15 a 20 años que no terminaron el ciclo básico o nunca empezaron el liceo.",
+   "d": "Un año y medio, en tres semestres.",
+   "r": "Tener entre 15 y 20 años y la escuela aprobada (o hasta 1.º o 2.º de liceo). Cédula, pase escolar o liceal, carné de salud o vacunas.",
+   "i": "En los liceos que tienen la propuesta, en marzo o en julio-agosto."
+  }
  },
  {
   "dir": "dges",
   "etapa": "mb",
   "nombre": "Plan Experimental 2013",
-  "url": "https://pcentrales.anep.edu.uy/node/37"
+  "url": "https://pcentrales.anep.edu.uy/node/37",
+  "ficha": {
+   "q": "Personas de más de 15 años que no terminaron el ciclo básico, o que trabajan.",
+   "d": "Cursos semestrales o anuales en módulos.",
+   "r": "Tener más de 15 años y la escuela terminada. Cédula, pase escolar o liceal, carné de salud o vacunas.",
+   "i": "Directamente en el liceo, durante el período de inscripción. Consultas: 2915 6214."
+  }
  },
  {
   "dir": "dges",
   "etapa": "mb",
   "nombre": "Propuesta 2016",
-  "url": "https://pcentrales.anep.edu.uy/node/38"
+  "url": "https://pcentrales.anep.edu.uy/node/38",
+  "ficha": {
+   "q": "Adolescentes de 13 a 17 años con la escuela terminada que no están en el liceo (por ejemplo, porque repitieron o dejaron 1.º).",
+   "d": "Tres años, en semestres, presencial.",
+   "r": "Tener entre 13 y 17 años y la escuela terminada. Documento, carné de salud y pase de primaria. Los menores van con madre, padre o tutor.",
+   "i": "En el centro educativo."
+  }
  },
  {
   "dir": "dges",
   "etapa": "mb",
   "nombre": "Ciclo Básico Rural Semipresencial (CBRS)",
-  "url": "https://pcentrales.anep.edu.uy/node/419"
+  "url": "https://pcentrales.anep.edu.uy/node/419",
+  "ficha": {
+   "q": "Adolescentes y jóvenes de zonas rurales sin liceo cerca, que terminaron la escuela o no terminaron el ciclo básico.",
+   "d": "Tres años, con calendario flexible según zafras y clima.",
+   "r": "Cédula, pase escolar o liceal, credencial cívica si tenés más de 18, carné de salud o vacunas.",
+   "i": "No indica. Consultas: 2915 6214."
+  }
  },
  {
   "dir": "dges",
   "etapa": "mb",
   "nombre": "Plan Culminar Educación Media Básica (CEM)",
-  "url": "https://pcentrales.anep.edu.uy/node/421"
+  "url": "https://pcentrales.anep.edu.uy/node/421",
+  "ficha": {
+   "q": "Jóvenes y adultos que dejaron de estudiar, trabajan o tienen problemas de salud, y no tienen otra opción cerca.",
+   "d": "Tres semestres. Por materia, presencial o mitad en línea.",
+   "r": "Tener más de 15 años y la escuela terminada (o el ciclo básico incompleto). Cédula, pase escolar o liceal, credencial cívica si tenés más de 18, carné de salud.",
+   "i": "Por materia, en el liceo donde se dicta. Consultas: 2915 6214."
+  }
  },
  {
   "dir": "dges",
   "etapa": "ms",
   "nombre": "Plan 2023 Educación Media Superior (EMS)",
-  "url": "https://pcentrales.anep.edu.uy/node/427"
+  "url": "https://pcentrales.anep.edu.uy/node/427",
+  "ficha": {
+   "q": "Jóvenes de 14 a 18 años que terminaron el ciclo básico.",
+   "d": "Tres años, presencial.",
+   "r": "Haber aprobado 9.º (o estudios equivalentes). Cédula, pase liceal si cambiás de liceo, credencial cívica si tenés más de 18, carné de salud o vacunas.",
+   "i": "No indica. Consultas: 2915 6214."
+  }
  },
  {
   "dir": "dges",
   "etapa": "ms",
   "nombre": "Plan 1994 “Martha Averburg”",
-  "url": "https://pcentrales.anep.edu.uy/node/40"
+  "url": "https://pcentrales.anep.edu.uy/node/40",
+  "ficha": {
+   "q": "Personas adultas, jóvenes que trabajan o tienen problemas de salud, y personas privadas de libertad.",
+   "d": "Tres años presencial (semestral), o semipresencial por cuatrimestres.",
+   "r": "Haber terminado el ciclo básico. Cédula, pase liceal, credencial cívica si tenés más de 18, carné de salud o vacunas.",
+   "i": "Por materia, en el liceo. Se entra en marzo o en julio."
+  }
  },
  {
   "dir": "dgetp",
   "etapa": "mb",
   "nombre": "Plan 2023 Educación Básica Integrada (EBI)",
-  "url": "https://pcentrales.anep.edu.uy/node/433"
+  "url": "https://pcentrales.anep.edu.uy/node/433",
+  "ficha": {
+   "q": "Quienes terminaron la escuela (o 6.º de EBI).",
+   "d": "Tres años (7.º, 8.º y 9.º).",
+   "r": "Cédula, carné de vacunas, carné del adolescente y certificado de escolaridad o pase. Confirmar la inscripción con madre, padre o tutor.",
+   "i": "En la plataforma GURI, eligiendo un centro de UTU que tenga la propuesta. Consultas a UTU: 0800 8155."
+  }
  },
  {
   "dir": "dgetp",
   "etapa": "mb",
   "nombre": "EBI modalidad Rural Extendido",
-  "url": "https://pcentrales.anep.edu.uy/node/346"
+  "url": "https://pcentrales.anep.edu.uy/node/346",
+  "ficha": {
+   "q": "Quienes terminaron la escuela (o 6.º de EBI) y viven en zona rural. Incluye prácticas agrarias.",
+   "d": "No indica.",
+   "r": "Cédula, carné de vacunas, carné del adolescente y certificado de escolaridad o pase.",
+   "i": "En la plataforma GURI y después confirmar con madre, padre o tutor. Consultas a UTU: 0800 8155."
+  }
  },
  {
   "dir": "dgetp",
   "etapa": "mb",
   "nombre": "EBI modalidad en Alternancia",
-  "url": "https://pcentrales.anep.edu.uy/node/347"
+  "url": "https://pcentrales.anep.edu.uy/node/347",
+  "ficha": {
+   "q": "Quienes terminaron la escuela (o 6.º de EBI). Se alterna una semana en el centro y otra en casa.",
+   "d": "No indica.",
+   "r": "Cédula, carné de vacunas, carné del adolescente y certificado de escolaridad o pase. Confirmar la inscripción con madre, padre o tutor.",
+   "i": "En la plataforma GURI. Consultas a UTU: 0800 8155."
+  }
  },
  {
   "dir": "dgetp",
   "etapa": "mb",
   "nombre": "Articulación Educación Media Básica – Programa Rumbo",
-  "url": "https://pcentrales.anep.edu.uy/node/45"
+  "url": "https://pcentrales.anep.edu.uy/node/45",
+  "ficha": {
+   "q": "Personas de más de 18 años que terminaron la escuela, o que pueden acreditar lo que saben por su trabajo o experiencia de vida.",
+   "d": "Un año, por módulos.",
+   "r": "Cédula, carné de vacunas, carné del adolescente y certificado de escolaridad o pase. También foto carné y credencial cívica.",
+   "i": "En el centro, con agenda previa en agenda.utu.edu.uy. Consultas a UTU: 0800 8155."
+  }
  },
  {
   "dir": "dgetp",
   "etapa": "mb",
   "nombre": "Formación Profesional Básica (FPB)",
-  "url": "https://pcentrales.anep.edu.uy/node/348"
+  "url": "https://pcentrales.anep.edu.uy/node/348",
+  "ficha": {
+   "q": "Jóvenes de 14 a 21 años que terminaron la escuela o dejaron el ciclo básico.",
+   "d": "No indica.",
+   "r": "Cédula, carné de vacunas, carné del adolescente y certificado de escolaridad o pase. Ir con madre, padre o tutor.",
+   "i": "En el centro, con agenda previa en la web de UTU. Consultas a UTU: 0800 8155."
+  }
  },
  {
   "dir": "dgetp",
   "etapa": "ms",
   "nombre": "Bachillerato Técnico Profesional (BTP) 2022",
-  "url": "https://pcentrales.anep.edu.uy/node/349"
+  "url": "https://pcentrales.anep.edu.uy/node/349",
+  "ficha": {
+   "q": "Quienes terminaron el ciclo básico (o 9.º de EBI). También mayores de 21 con experiencia de trabajo en el área.",
+   "d": "Hasta tres años, según de dónde vengas.",
+   "r": "Cédula, carné de vacunas, carné del adolescente y certificado de escolaridad o pase. Carné de salud si el curso lo pide.",
+   "i": "En agenda.utu.edu.uy, en los períodos de inscripción. Consultas a UTU: 0800 8155."
+  }
  },
  {
   "dir": "dgetp",
   "etapa": "ms",
   "nombre": "Bachillerato Tecnológico (BT), Plan EMS 2023",
-  "url": "https://pcentrales.anep.edu.uy/node/53"
+  "url": "https://pcentrales.anep.edu.uy/node/53",
+  "ficha": {
+   "q": "Quienes terminaron el ciclo básico (o 9.º de EBI).",
+   "d": "Tres años (algunos pueden hacer menos, según lo que ya cursaron).",
+   "r": "Cédula, carné de vacunas, carné del adolescente y certificado de escolaridad o pase. Menores de 18 van con madre, padre o tutor; mayores llevan credencial cívica.",
+   "i": "En agenda.utu.edu.uy, en los períodos de inscripción. Consultas a UTU: 0800 8155."
+  }
  },
  {
   "dir": "dgetp",
   "etapa": "ms",
   "nombre": "Educación Media Tecnológica FINEST",
-  "url": "https://pcentrales.anep.edu.uy/node/350"
+  "url": "https://pcentrales.anep.edu.uy/node/350",
+  "ficha": {
+   "q": "Quienes aprobaron al menos la mitad de las materias de un bachillerato (áreas biológica o científica) o de un bachillerato técnico de UTU.",
+   "d": "Dos años (cuatro semestres) o tres semestres con más horas por semana.",
+   "r": "Cédula, carné de vacunas, carné del adolescente y certificado de escolaridad o pase. Foto carné. Mayores de 18 llevan credencial cívica.",
+   "i": "En agenda.utu.edu.uy, en los períodos de inscripción. Consultas a UTU: 0800 8155."
+  }
  },
  {
   "dir": "dgetp",
   "etapa": "ms",
   "nombre": "Bachillerato Figari",
-  "url": "https://pcentrales.anep.edu.uy/node/48"
+  "url": "https://pcentrales.anep.edu.uy/node/48",
+  "ficha": {
+   "q": "Quienes terminaron el ciclo básico.",
+   "d": "Tres años.",
+   "r": "Cédula, carné de vacunas, carné del adolescente y certificado de escolaridad o pase. Foto carné y, en algunos cursos, carné de salud.",
+   "i": "En agenda.utu.edu.uy, en los períodos de inscripción. Consultas a UTU: 0800 8155."
+  }
  },
  {
   "dir": "dgetp",
   "etapa": "ms",
   "nombre": "Bachillerato Técnico Profesional, Trayecto Acelerado",
-  "url": "https://pcentrales.anep.edu.uy/node/49"
+  "url": "https://pcentrales.anep.edu.uy/node/49",
+  "ficha": {
+   "q": "Personas de 27 años o más, con el ciclo básico terminado y 3 años de experiencia de trabajo en el área (o certificado Uruguay Certifica).",
+   "d": "Un semestre (como máximo, dos).",
+   "r": "Ciclo básico aprobado, 27 años al 30 de abril, experiencia laboral comprobable, fotocopia de cédula, credencial cívica y carné de salud.",
+   "i": "No indica. Consultas a UTU: 0800 8155."
+  }
  },
  {
   "dir": "dgetp",
   "etapa": "ter",
   "nombre": "Curso Técnico Terciario (CTT) de Especialización",
-  "url": "https://pcentrales.anep.edu.uy/node/181"
+  "url": "https://pcentrales.anep.edu.uy/node/181",
+  "ficha": {
+   "q": "Quienes ya terminaron una tecnicatura, un tecnólogo, un ingeniero tecnológico o una carrera universitaria.",
+   "d": "Corta duración.",
+   "r": "Documento, carné de vacunas, carné de salud, certificado de escolaridad del título anterior y credencial cívica.",
+   "i": "Preinscripción en la web del Programa de Educación Terciaria de UTU, en los períodos de inscripción."
+  }
  },
  {
   "dir": "dgetp",
   "etapa": "ter",
   "nombre": "Tecnicaturas (CTT)",
-  "url": "https://pcentrales.anep.edu.uy/node/182"
+  "url": "https://pcentrales.anep.edu.uy/node/182",
+  "ficha": {
+   "q": "Quienes terminaron el bachillerato. Algunas tecnicaturas piden requisitos extra.",
+   "d": "Dos años.",
+   "r": "Cédula, carné de vacunas, carné de salud o del adolescente y certificado de bachillerato aprobado.",
+   "i": "Preinscripción en educacionterciaria.utu.edu.uy, en los períodos de inscripción."
+  }
  },
  {
   "dir": "dgetp",
   "etapa": "ter",
   "nombre": "Tecnólogos",
-  "url": "https://pcentrales.anep.edu.uy/node/184"
+  "url": "https://pcentrales.anep.edu.uy/node/184",
+  "ficha": {
+   "q": "Quienes terminaron el bachillerato. Hay tecnólogos solo de UTU y otros junto con la Udelar o la UTEC.",
+   "d": "Tres años.",
+   "r": "Cédula, carné de vacunas, carné de salud o del adolescente, certificado de bachillerato. Menores de 18 van con madre, padre o tutor.",
+   "i": "Preinscripción en la web del Programa de Educación Terciaria de UTU, en los períodos de inscripción."
+  }
  },
  {
   "dir": "dgetp",
   "etapa": "ter",
   "nombre": "Ingeniero Tecnológico",
-  "url": "https://pcentrales.anep.edu.uy/node/183"
+  "url": "https://pcentrales.anep.edu.uy/node/183",
+  "ficha": {
+   "q": "Quienes terminaron el bachillerato o un tecnólogo del área.",
+   "d": "No indica.",
+   "r": "Cédula, carné de vacunas, carné de salud o del adolescente y certificado de bachillerato aprobado.",
+   "i": "Preinscripción en educacionterciaria.utu.edu.uy, en los períodos de inscripción."
+  }
  },
  {
   "dir": "cfe",
   "etapa": "ter",
   "nombre": "Maestro/a de Educación Primaria",
-  "url": "https://pcentrales.anep.edu.uy/node/56"
+  "url": "https://pcentrales.anep.edu.uy/node/56",
+  "ficha": {
+   "q": "Quienes terminaron el bachillerato y quieren ser maestras o maestros de escuela.",
+   "d": "Cuatro años.",
+   "r": "Bachillerato terminado (o título docente o terciario). Rendir la prueba diagnóstica Informa. Cédula, credencial cívica, carné de salud y certificado de estudios. Se aceptan hasta dos materias previas.",
+   "i": "En los institutos de formación docente. Consultas en Bedelía del CFE: 2900 5876 (internos 251 y 252)."
+  }
  },
  {
   "dir": "cfe",
   "etapa": "ter",
   "nombre": "Maestro/a de Primera Infancia",
-  "url": "https://pcentrales.anep.edu.uy/node/55"
+  "url": "https://pcentrales.anep.edu.uy/node/55",
+  "ficha": {
+   "q": "Quienes terminaron el bachillerato y quieren trabajar con niñas y niños de 0 a 6 años.",
+   "d": "No indica.",
+   "r": "Bachillerato terminado (o título docente o terciario). Rendir la prueba diagnóstica Informa. Cédula, credencial cívica, carné de salud y certificado de estudios.",
+   "i": "En los institutos de formación docente. Consultas en Bedelía del CFE: 2900 5876 (internos 251 y 252)."
+  }
  },
  {
   "dir": "cfe",
   "etapa": "ter",
   "nombre": "Profesorado de Educación Media",
-  "url": "https://pcentrales.anep.edu.uy/node/57"
+  "url": "https://pcentrales.anep.edu.uy/node/57",
+  "ficha": {
+   "q": "Quienes terminaron el bachillerato y quieren ser profes de liceo o UTU.",
+   "d": "No indica (la práctica docente va de 1.º a 4.º año).",
+   "r": "Bachillerato terminado (o título docente o terciario). Rendir la prueba diagnóstica Informa. Cédula, credencial cívica, carné de salud y certificado de estudios. Algunas especialidades tienen prueba de admisión.",
+   "i": "En los institutos de formación docente. Consultas en Bedelía del CFE: 2900 5876 (internos 251 y 252)."
+  }
  },
  {
   "dir": "cfe",
   "etapa": "ter",
   "nombre": "Maestro/a Técnico/a",
-  "url": "https://pcentrales.anep.edu.uy/node/406"
+  "url": "https://pcentrales.anep.edu.uy/node/406",
+  "ficha": {
+   "q": "Quienes terminaron el bachillerato.",
+   "d": "Cuatro años.",
+   "r": "Bachillerato terminado (o título docente o terciario). Rendir la prueba diagnóstica Informa. Cédula, credencial cívica, carné de salud y certificado de estudios.",
+   "i": "En los institutos de formación docente. Con hasta dos materias previas, tenés que aprobarlas antes del 30 de abril. Consultas en Bedelía del CFE: 2900 5876 (internos 251 y 252)."
+  }
  },
  {
   "dir": "cfe",
   "etapa": "ter",
   "nombre": "Profesor/a Técnico/a",
-  "url": "https://pcentrales.anep.edu.uy/node/58"
+  "url": "https://pcentrales.anep.edu.uy/node/58",
+  "ficha": {
+   "q": "Quienes terminaron el bachillerato.",
+   "d": "Cuatro años.",
+   "r": "Bachillerato terminado (o título docente o terciario). Rendir la prueba diagnóstica Informa. Cédula, credencial cívica, carné de salud y certificado de estudios.",
+   "i": "En los institutos de formación docente. Consultas en Bedelía del CFE: 2900 5876 (internos 251 y 252)."
+  }
  },
  {
   "dir": "cfe",
   "etapa": "ter",
   "nombre": "Educador/a Social",
-  "url": "https://pcentrales.anep.edu.uy/node/409"
+  "url": "https://pcentrales.anep.edu.uy/node/409",
+  "ficha": {
+   "q": "Quienes terminaron el bachillerato.",
+   "d": "No indica.",
+   "r": "Bachillerato terminado (o título docente o terciario). Rendir la prueba diagnóstica Informa. Cédula, credencial cívica, carné de salud y certificado de estudios.",
+   "i": "En los institutos de formación docente. Con hasta dos materias previas, tenés que aprobarlas antes del 30 de abril. Consultas en Bedelía del CFE: 2900 5876 (internos 251 y 252)."
+  }
  },
  {
   "dir": "cfe",
   "etapa": "ter",
   "nombre": "Tecnicatura Acompañante Pedagógico en Educación Inclusiva",
-  "url": "https://pcentrales.anep.edu.uy/node/403"
+  "url": "https://pcentrales.anep.edu.uy/node/403",
+  "ficha": {
+   "q": "Quienes terminaron el bachillerato.",
+   "d": "Dos años.",
+   "r": "Bachillerato terminado (o título docente o terciario). Rendir la prueba diagnóstica Informa.",
+   "i": "Presentando la documentación en el CFE. Consultas en Bedelía del CFE: 2900 5876 (internos 251 y 252)."
+  }
  },
  {
   "dir": "cfe",
@@ -1416,8 +1679,9 @@ const REQUIERE = { ini: null, pri: null, mb: 1, ms: 2, ter: 3 };
 const NOMBRE_NIVEL = { 1: "la escuela", 2: "el ciclo básico", 3: "el bachillerato" };
 const METAS = {
   escuela: { texto: "Terminar la escuela" },
-  liceo: { texto: "Terminar el liceo o la UTU", planes: (pl) => ["mb", "ms"].includes(pl.etapa) && pl.dir !== "cfe" },
-  tecnica: { texto: "Estudiar una carrera técnica", planes: (pl) => pl.dir === "dgetp" && ["ms", "ter"].includes(pl.etapa) },
+  basico: { texto: "Terminar el ciclo básico", planes: (pl) => pl.etapa === "mb" },
+  bachillerato: { texto: "Hacer el bachillerato", planes: (pl) => pl.etapa === "ms" },
+  tecnica: { texto: "Estudiar una carrera técnica", planes: (pl) => pl.dir === "dgetp" && pl.etapa === "ter" },
   docente: { texto: "Ser docente o educador/a", planes: (pl) => pl.dir === "cfe" },
   curso: { texto: "Hacer un curso o taller corto" },
   hijo: { texto: "Inscribir a mi hijo o hija", planes: (pl) => pl.dir === "dgeip" },
@@ -1428,7 +1692,7 @@ function avisoRequisito(etapa, nivel) {
   const req = REQUIERE[etapa];
   if (req === null || nivel === null || nivel >= req) return "";
   const falta = NOMBRE_NIVEL[req];
-  const meta = req === 1 ? "escuela" : "liceo";
+  const meta = req === 1 ? "escuela" : req === 2 ? "basico" : "bachillerato";
   return `<div class="falta">Para anotarte primero necesitás terminar ${falta}.
     <button type="button" class="enlace-boton" data-meta="${meta}">Ver cómo terminar ${falta}</button></div>`;
 }
@@ -1442,7 +1706,13 @@ function tarjetaPlan(pl, nivel) {
     </div>
     <h3>${escapar(pl.nombre)}</h3>
     ${avisoRequisito(pl.etapa, nivel)}
-    <a class="enlace" href="${pl.url}" target="_blank" rel="noopener">Ver requisitos y dónde se dicta <span aria-hidden="true">↗</span></a>
+    ${pl.ficha ? `<dl class="ficha">
+      <div><dt>Para quién es</dt><dd>${escapar(pl.ficha.q)}</dd></div>
+      <div><dt>Cuánto dura</dt><dd>${escapar(pl.ficha.d)}</dd></div>
+      <div><dt>Qué necesitás</dt><dd>${escapar(pl.ficha.r)}</dd></div>
+      <div><dt>Cómo te anotás</dt><dd>${escapar(pl.ficha.i)}</dd></div>
+    </dl>` : ""}
+    <p class="fuente">Fuente: <a href="${pl.url}" target="_blank" rel="noopener">página oficial del plan en la ANEP</a>${pl.ficha ? " · Revisado el 3/12/2026" : ""}</p>
   </article>`;
 }
 
@@ -1500,7 +1770,7 @@ function buscar() {
     : conItems.map((s) => `
       <section class="seccion" id="${s.id}" aria-labelledby="${s.id}-t">
         <h2 class="seccion-titulo" id="${s.id}-t">${escapar(s.titulo)} <span>${s.items.length}</span></h2>
-        ${s.dir ? `<p class="nota" style="margin:0">Planes de estudio de todo el país. Entrá a cada uno para ver requisitos y dónde se dicta.</p>` : ""}
+        ${s.dir ? `<p class="nota" style="margin:0">Planes de todo el país. Para saber en qué centro se dicta cada uno, mirá el <a href="https://sig.anep.edu.uy/siganep" target="_blank" rel="noopener">mapa de centros de la ANEP</a>.</p>` : ""}
         <div class="grilla-tarjetas">${s.items.join("")}</div>
       </section>`).join("");
 
