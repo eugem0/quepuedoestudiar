@@ -71,6 +71,13 @@
   .cursos li { display: flex; flex-direction: column; gap: 2px; font-size: 15px; padding-bottom: 10px; border-bottom: 1px solid var(--borde); }
   .cursos li:last-child { border-bottom: 0; padding-bottom: 0; }
   .cursos span { color: var(--texto2); }
+  .saltos { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .saltos:empty { display: none; }
+  .saltos-label { font-size: 14px; color: var(--texto3); width: 100%; }
+  .saltos a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1.5px solid var(--acento); border-radius: 999px; font-size: 14px; font-weight: 700; text-decoration: none; background: #fff; }
+  .seccion { display: flex; flex-direction: column; gap: 16px; scroll-margin-top: 16px; }
+  .seccion-titulo { font-size: 20px; display: flex; align-items: center; gap: 8px; padding-bottom: 8px; border-bottom: 2px solid var(--tinta); }
+  .seccion-titulo span { font-family: 'Atkinson Hyperlegible', sans-serif; font-size: 14px; font-weight: 700; background: var(--acento-suave); color: var(--acento-osc); padding: 2px 10px; border-radius: 999px; }
   [hidden] { display: none !important; }
 </style>
 </head>
@@ -167,7 +174,8 @@
       <div class="resumen" id="resumen"></div>
       <p class="nota">Las opciones marcadas "Dato real" vienen de la ANEP; las marcadas "Ejemplo" son para mostrar cómo funcionaría.</p>
     </div>
-    <div id="lista" style="display: flex; flex-direction: column; gap: 20px"></div>
+    <nav class="saltos" id="saltos" aria-label="Secciones de resultados"></nav>
+    <div id="lista" style="display: flex; flex-direction: column; gap: 32px"></div>
     <div class="caja">
       <strong>¿No es lo que buscabas?</strong>
       Llamá a orientación educativa: [TELÉFONO]
@@ -1152,9 +1160,32 @@ $("#formulario").addEventListener("submit", (e) => {
   if (adultos) chips.push("Para personas adultas");
   $("#resumen").innerHTML = chips.map((c) => `<span>${escapar(c)}</span>`).join("");
 
+  const SECCIONES = [
+    { id: "sec-utu", titulo: "UTU: bachilleratos, cursos y carreras", items: [] },
+    { id: "sec-liceo", titulo: "Liceo", items: [] },
+    { id: "sec-docente", titulo: "Formación docente", items: [] },
+    { id: "sec-adultos", titulo: "Educación para jóvenes y adultos", items: [] },
+    { id: "sec-talleres", titulo: "Talleres y clases en tu barrio", items: [] },
+  ];
+  const sec = (id) => SECCIONES.find((s) => s.id === id);
+  encontrados.forEach((o) => {
+    const id = o.real ? "sec-adultos" : o.docente ? "sec-docente" : o.tipo.startsWith("Liceo") ? "sec-liceo" : "sec-utu";
+    sec(id).items.push(tarjeta(o));
+  });
+  espacios.forEach((x) => sec("sec-talleres").items.push(tarjetaEspacio(x.s, x.cursos)));
+  const conItems = SECCIONES.filter((s) => s.items.length > 0);
+
+  $("#saltos").innerHTML = conItems.length > 1
+    ? `<span class="saltos-label">Ir a:</span>` + conItems.map((s) => `<a href="#${s.id}">${escapar(s.titulo)} (${s.items.length})</a>`).join("")
+    : "";
+
   $("#lista").innerHTML = n === 0
     ? `<div class="caja vacio">Probá con otros intereses o con otro departamento.</div>`
-    : encontrados.map(tarjeta).join("") + espacios.map((x) => tarjetaEspacio(x.s, x.cursos)).join("");
+    : conItems.map((s) => `
+      <section class="seccion" id="${s.id}" aria-labelledby="${s.id}-t">
+        <h2 class="seccion-titulo" id="${s.id}-t">${escapar(s.titulo)} <span>${s.items.length}</span></h2>
+        ${s.items.join("")}
+      </section>`).join("");
 
   $("#busqueda").hidden = true;
   $("#resultados").hidden = false;
