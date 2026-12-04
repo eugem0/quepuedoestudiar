@@ -6529,7 +6529,7 @@ function buscar(opciones = {}) {
     : conItems.map((s) => `
       <section class="seccion" id="${s.id}" aria-labelledby="${s.id}-t" style="--sec: ${COLORES[s.id][0]}; --sec-suave: ${COLORES[s.id][1]}">
         <h2 class="seccion-titulo" id="${s.id}-t">${escapar(s.titulo)} <span>${cuenta(s)}</span></h2>
-        ${s.id === "sec-carreras" ? `<p class="nota" style="margin:0">Tocá una carrera para ver de qué se trata y dónde se dicta. Los requisitos generales para anotarte están más abajo, en la sección de UTU.</p>` : ""}
+        ${s.id === "sec-carreras" ? `<div class="caja aviso-deja" style="margin:0"><strong>Ojo: estas son las carreras de UTU de todo el país, no solo las de ${escapar(depto)}.</strong> UTU no publica en qué ciudad se dicta cada una. Para saber cuáles se abren en ${escapar(depto)}, consultá en la escuela técnica de tu ciudad o mirá el <a href="https://sig.anep.edu.uy/siganep" target="_blank" rel="noopener">mapa de centros de la ANEP</a>. Tocá una carrera para ver de qué se trata. Los requisitos para anotarte están más abajo, en la sección de UTU.</div>` : ""}
         ${s.dir ? `<p class="nota" style="margin:0">Planes de todo el país. Para saber en qué centro se dicta cada uno, mirá el <a href="https://sig.anep.edu.uy/siganep" target="_blank" rel="noopener">mapa de centros de la ANEP</a>.</p>` : ""}
         <div class="grilla-tarjetas">${s.items.join("")}</div>
       </section>`).join(""));
