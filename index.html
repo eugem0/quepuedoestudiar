@@ -1627,7 +1627,7 @@ function escapar(t) { const d = document.createElement("div"); d.textContent = t
 
 function tarjeta(o) {
   const inscripcion = o.real
-    ? `<div class="inscripcion"><strong>Inicio de clases:</strong> en 2026 empezaron el lunes 9 de marzo. Para 2027: [CONSULTAR]</div>`
+    ? `<div class="inscripcion"><strong>Inicio de clases:</strong> en 2026 empezaron el lunes 9 de marzo. Para 2027, consultá en el centro.</div>`
     : o.abiertas
     ? `<div class="inscripcion"><strong>Inscripciones:</strong> ${escapar(o.fechas)}</div>`
     : `<div class="inscripcion cerrada"><strong>Inscripciones cerradas.</strong> Volvé a consultar más adelante.</div>`;
