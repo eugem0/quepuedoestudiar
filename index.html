@@ -107,6 +107,11 @@
   .ficha { margin: 0; display: flex; flex-direction: column; gap: 10px; font-size: 15px; }
   .ficha dt { font-size: 13px; font-weight: 700; color: var(--texto3); text-transform: uppercase; letter-spacing: .03em; }
   .ficha dd { margin: 2px 0 0; font-weight: 400; color: var(--tinta); }
+  .grupo-carreras { display: flex; flex-direction: column; gap: 6px; }
+  .grupo-titulo { margin: 0; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; color: var(--texto3); }
+  .grupo-titulo span { text-transform: none; letter-spacing: 0; font-weight: 400; }
+  .lista-carreras { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 15px; }
+  .lista-carreras a { font-weight: 700; }
   [hidden] { display: none !important; }
 </style>
 </head>
@@ -168,10 +173,20 @@
         </label>
       </fieldset>
 
-      <fieldset style="margin-top: 26px">
+      <fieldset style="margin-top: 26px" id="temas">
         <legend>3. ¿Qué temas te interesan?</legend>
-        <p class="ayuda">Opcional. Podés elegir más de uno.</p>
-        <div class="pastillas">
+        <p class="ayuda" id="temas-ayuda">Opcional. Podés elegir más de uno.</p>
+        <div class="pastillas" id="temas-tecnica">
+          <label class="opcion"><input type="checkbox" name="area" value="informatica"><span>Informática y tecnologías de la información</span></label>
+          <label class="opcion"><input type="checkbox" name="area" value="gestion"><span>Gestión, comercio y negocios</span></label>
+          <label class="opcion"><input type="checkbox" name="area" value="produccion"><span>Ingeniería y producción</span></label>
+          <label class="opcion"><input type="checkbox" name="area" value="agro"><span>Agro, ambiente y sostenibilidad</span></label>
+          <label class="opcion"><input type="checkbox" name="area" value="turismo"><span>Alimentación, bienestar y turismo</span></label>
+          <label class="opcion"><input type="checkbox" name="area" value="creativas"><span>Industrias creativas y culturales</span></label>
+          <label class="opcion"><input type="checkbox" name="area" value="construccion"><span>Construcción, diseño y arquitectura</span></label>
+          <label class="opcion"><input type="checkbox" name="area" value="asistiva"><span>Tecnología asistiva</span></label>
+        </div>
+        <div class="pastillas" id="temas-curso">
           <label class="opcion"><input type="checkbox" name="interes" value="tecnologia"><span>Tecnología</span></label>
           <label class="opcion"><input type="checkbox" name="interes" value="gastronomia"><span>Gastronomía</span></label>
           <label class="opcion"><input type="checkbox" name="interes" value="arte"><span>Arte, música y oficios</span></label>
@@ -1911,6 +1926,517 @@ const APOYOS = [
  }
 ];
 
+// --- CARRERAS TERCIARIAS DE UTU por área. Fuente: eduterciaria.utu.edu.uy/carreras/ y la página de cada área. Revisado el 3/12/2026. ---
+// Duración según la web de UTU: Técnico 2 años, Tecnólogo 3, Ingeniero Tecnológico 4, FIT 1 (Especialización: para quienes ya egresaron).
+const AREAS_UTU = [
+ {
+  "id": "produccion",
+  "nombre": "Ingeniería y producción sostenible",
+  "url": "https://eduterciaria.utu.edu.uy/ingenieria-y-tecnologia-para-la-produccion-sostenible/",
+  "carreras": [
+   {
+    "tipo": "Técnico",
+    "nombre": "Técnico en Autotrónica",
+    "url": "https://eduterciaria.utu.edu.uy/2024/06/22/tecnico-en-autotronica/"
+   },
+   {
+    "tipo": "Técnico",
+    "nombre": "Técnico en Instalaciones Eléctricas",
+    "url": "https://eduterciaria.utu.edu.uy/2024/06/26/tecnico-en-instalaciones-electricas/"
+   },
+   {
+    "tipo": "Técnico",
+    "nombre": "Técnico en Instrumentación y Control / Técnico en Agrónica",
+    "url": "https://eduterciaria.utu.edu.uy/2024/06/15/tecnico-en-instrumentacion-y-control-y-tecnico-en-agronica/"
+   },
+   {
+    "tipo": "Técnico",
+    "nombre": "Técnico en Mantenimiento Electromecánico Industrial",
+    "url": "https://eduterciaria.utu.edu.uy/2024/06/27/tecnico-en-mantenimiento-electromecanico-industrial/"
+   },
+   {
+    "tipo": "Técnico",
+    "nombre": "Técnico Maquinista Naval",
+    "url": "https://eduterciaria.utu.edu.uy/2024/06/27/tecnico-maquinista-naval/"
+   },
+   {
+    "tipo": "Técnico",
+    "nombre": "Técnico en Náutica y Pesca",
+    "url": "https://eduterciaria.utu.edu.uy/2024/06/27/tecnico-en-nautica-y-pesca/"
+   },
+   {
+    "tipo": "Técnico",
+    "nombre": "Maquinista Naval",
+    "url": "https://eduterciaria.utu.edu.uy/2026/11/20/maquinista-naval/"
+   },
+   {
+    "tipo": "Técnico",
+    "nombre": "Patrón de Buque de Pesca en Aguas sin Límites",
+    "url": "https://eduterciaria.utu.edu.uy/2026/11/20/patron-de-buque-de-pesca-en-aguas-sin-limites/"
+   },
+   {
+    "tipo": "Tecnólogo",
+    "nombre": "Tecnólogo en Biotecnología",
+    "url": "https://eduterciaria.utu.edu.uy/2024/06/21/tecnologo-en-biotecnologia/"
+   },
+   {
+    "tipo": "Tecnólogo",
+    "nombre": "Tecnólogo Industrial Mecánico",
+    "url": "https://eduterciaria.utu.edu.uy/2024/06/26/tecnologo-industrial-mecanico/"
+   },
+   {
+    "tipo": "Tecnólogo",
+    "nombre": "Tecnólogo en Mecatrónica",
+    "url": "https://eduterciaria.utu.edu.uy/2024/06/23/tecnologo-en-mecatronica/"
+   },
+   {
+    "tipo": "Tecnólogo",
+    "nombre": "Tecnólogo en Meteorología",
+    "url": "https://eduterciaria.utu.edu.uy/2024/06/25/tecnologo-en-meteorologia/"
+   },
+   {
+    "tipo": "Tecnólogo",
+    "nombre": "Tecnólogo en Óptica Oftálmica",
+    "url": "https://eduterciaria.utu.edu.uy/2024/06/25/tecnologo-en-optica-oftalmica/"
+   },
+   {
+    "tipo": "Tecnólogo",
+    "nombre": "Tecnólogo Químico",
+    "url": "https://eduterciaria.utu.edu.uy/2024/06/26/tecnologo-quimico/"
+   },
+   {
+    "tipo": "Tecnólogo",
+    "nombre": "Tecnólogo en Tecnología Automotriz y Movilidad Eléctrica",
+    "url": "https://eduterciaria.utu.edu.uy/2026/11/20/tecnologo-en-tecnologia-automotriz-y-movilidad-electrica/"
+   },
+   {
+    "tipo": "Ingeniero Tecnológico",
+    "nombre": "Ingeniero Tecnológico Aeronáutico",
+    "url": "https://eduterciaria.utu.edu.uy/2024/06/28/ingeniero-tecnologico-aeronautico/"
+   },
+   {
+    "tipo": "Ingeniero Tecnológico",
+    "nombre": "Ingeniero Tecnológico en Electrónica (Telecomunicaciones e Industrial)",
+    "url": "https://eduterciaria.utu.edu.uy/2025/04/01/ingeniero-tecnologico-electronica-opcion-telecomunicaciones-e-industrial/"
+   },
+   {
+    "tipo": "Ingeniero Tecnológico",
+    "nombre": "Ingeniero Tecnológico en Electrotecnia",
+    "url": "https://eduterciaria.utu.edu.uy/2024/06/27/ingeniero-tecnologico-en-electrotecnia/"
+   },
+   {
+    "tipo": "Ingeniero Tecnológico",
+    "nombre": "Ingeniero Tecnológico Prevencionista",
+    "url": "https://eduterciaria.utu.edu.uy/2024/07/03/ingeniero-tecnologico-prevencionista-2/"
+   },
+   {
+    "tipo": "Especialización",
+    "nombre": "Especialización en Seguridad Vial",
+    "url": "https://eduterciaria.utu.edu.uy/2024/07/15/especializacion-en-seguridad-vial/"
+   },
+   {
+    "tipo": "Especialización",
+    "nombre": "Especialización en Energía Renovable y Eficiencia Energética",
+    "url": "https://eduterciaria.utu.edu.uy/2026/11/04/especialista-en-energia-renovable-y-eficiencia-energetica/"
+   },
+   {
+    "tipo": "Especialización",
+    "nombre": "Especialización en Mantenimiento Ferroviario",
+    "url": "https://eduterciaria.utu.edu.uy/2026/11/20/especializacion-en-mantenimiento-ferroviario/"
+   },
+   {
+    "tipo": "FIT",
+    "nombre": "Formación Inicial Terciaria Observador Meteorológico",
+    "url": "https://eduterciaria.utu.edu.uy/2026/02/04/formacion-inicial-terciaria-observador-meteorologico/"
+   },
+   {
+    "tipo": "FIT",
+    "nombre": "Formación Inicial Terciaria Embarque Maquinista Naval",
+    "url": "https://eduterciaria.utu.edu.uy/2026/11/20/formacion-inicial-terciaria-embarque-maquinista-naval/"
+   },
+   {
+    "tipo": "FIT",
+    "nombre": "Formación Inicial Terciaria de Embarque en Náutica y Pesca",
+    "url": "https://eduterciaria.utu.edu.uy/2026/11/20/formacion-inicial-terciaria-de-embarque-en-nautica-y-pesca/"
+   }
+  ]
+ },
+ {
+  "id": "gestion",
+  "nombre": "Gestión, comercio y negocios",
+  "url": "https://eduterciaria.utu.edu.uy/gestion-comercio-y-negocios/",
+  "carreras": [
+   {
+    "tipo": "Técnico",
+    "nombre": "Técnico en Administración",
+    "url": "https://eduterciaria.utu.edu.uy/2024/06/12/tecnico-en-administracion/"
+   },
+   {
+    "tipo": "Técnico",
+    "nombre": "Técnico Corredor de Seguros",
+    "url": "https://eduterciaria.utu.edu.uy/2024/06/25/tecnico-corredor-de-seguros/"
+   },
+   {
+    "tipo": "Técnico",
+    "nombre": "Técnico en Gestión Humana",
+    "url": "https://eduterciaria.utu.edu.uy/2024/06/15/tecnico-en-gestion-humana/"
+   },
+   {
+    "tipo": "Técnico",
+    "nombre": "Técnico en Logística Nacional",
+    "url": "https://eduterciaria.utu.edu.uy/2024/06/27/tecnico-en-logistica/"
+   },
+   {
+    "tipo": "Técnico",
+    "nombre": "Técnico en Marketing",
+    "url": "https://eduterciaria.utu.edu.uy/2024/06/27/tecnico-en-marketing/"
+   },
+   {
+    "tipo": "Técnico",
+    "nombre": "Técnico Operador Inmobiliario",
+    "url": "https://eduterciaria.utu.edu.uy/2024/06/27/tecnico-operador-inmobiliario/"
+   },
+   {
+    "tipo": "Técnico",
+    "nombre": "Técnico Rematador",
+    "url": "https://eduterciaria.utu.edu.uy/2024/06/27/tecnico-rematador/"
+   },
+   {
+    "tipo": "Técnico",
+    "nombre": "Técnico en Secretariado Ejecutivo Bilingüe (Portugués) — binacional",
+    "url": "https://eduterciaria.utu.edu.uy/2024/06/27/tecnico-en-secretariado-ejecutivo-bilingue-ingles-y-portugues/"
+   },
+   {
+    "tipo": "Técnico",
+    "nombre": "Técnico en Logística Binacional",
+    "url": "https://eduterciaria.utu.edu.uy/2024/07/17/tecnico-en-logistica-binacional/"
+   },
+   {
+    "tipo": "Técnico",
+    "nombre": "Técnico en Secretariado Ejecutivo Bilingüe (Español–Portugués) — binacional",
+    "url": "https://eduterciaria.utu.edu.uy/2024/07/17/tecnico-en-secretariado-ejecutivo-bilingue-espanol-portugues/"
+   },
+   {
+    "tipo": "Técnico",
+    "nombre": "Técnico Superior en E-commerce con inteligencia artificial aplicada",
+    "url": "https://eduterciaria.utu.edu.uy/2026/11/19/curso-tecnico-terciario-e-commerce-con-inteligencia-artificial-aplicada/"
+   },
+   {
+    "tipo": "Tecnólogo",
+    "nombre": "Tecnólogo en Gestión de la Cadena de Suministro",
+    "url": "https://eduterciaria.utu.edu.uy/2026/03/24/tecnologo-gestion-de-la-cadena-de-suministro/"
+   },
+   {
+    "tipo": "Tecnólogo",
+    "nombre": "Tecnólogo en Gestión del Talento Humano",
+    "url": "https://eduterciaria.utu.edu.uy/2026/11/19/tecnologo-en-gestion-del-talento-humano/"
+   },
+   {
+    "tipo": "Tecnólogo",
+    "nombre": "Tecnólogo en Contabilidad y Finanzas",
+    "url": "https://eduterciaria.utu.edu.uy/2026/11/19/tecnologo-en-contabilidad-y-finanzas/"
+   },
+   {
+    "tipo": "Tecnólogo",
+    "nombre": "Tecnólogo en Estrategia y Gestión Organizacional",
+    "url": "https://eduterciaria.utu.edu.uy/2026/11/19/tecnologo-en-estrategia-y-gestion-organizacional/"
+   },
+   {
+    "tipo": "Especialización",
+    "nombre": "Especialista en Logística del Transporte Carretero y Ferroviario",
+    "url": "https://eduterciaria.utu.edu.uy/2025/06/04/especialista-en-logistica-del-transporte-carretero-y-ferroviario/"
+   },
+   {
+    "tipo": "Especialización",
+    "nombre": "Especialización en Comercio Exterior",
+    "url": "https://eduterciaria.utu.edu.uy/2025/12/05/especialista-en-comercio-exterior/"
+   },
+   {
+    "tipo": "FIT",
+    "nombre": "Formación Inicial Terciaria Corredor de Seguros",
+    "url": "https://eduterciaria.utu.edu.uy/2026/11/19/formacion-inicial-terciaria-corredor-de-seguros/"
+   }
+  ]
+ },
+ {
+  "id": "agro",
+  "nombre": "Agro, ambiente y sostenibilidad",
+  "url": "https://eduterciaria.utu.edu.uy/procesos-agrarios-ambiente-y-sostenibilidad/",
+  "carreras": [
+   {
+    "tipo": "Técnico",
+    "nombre": "Técnico en Conservación y Gestión en Áreas Naturales",
+    "url": "https://eduterciaria.utu.edu.uy/2024/06/22/tecnico-en-conservacion-y-gestion-de-areas-naturales/"
+   },
+   {
+    "tipo": "Técnico",
+    "nombre": "Técnico en Control Ambiental",
+    "url": "https://eduterciaria.utu.edu.uy/2024/06/15/tecnico-en-control-ambiental/"
+   },
+   {
+    "tipo": "Técnico",
+    "nombre": "Técnico Forestal",
+    "url": "https://eduterciaria.utu.edu.uy/2024/06/26/tecnico-forestal/"
+   },
+   {
+    "tipo": "Técnico",
+    "nombre": "Técnico Superior en Control Ambiental — binacional",
+    "url": "https://eduterciaria.utu.edu.uy/2025/03/19/tecnico-superior-en-control-ambiental-binacional/"
+   },
+   {
+    "tipo": "Técnico",
+    "nombre": "Técnico en Producción Agrícola Ganadera",
+    "url": "https://eduterciaria.utu.edu.uy/2024/06/27/tecnico-en-produccion-agricola-ganadera/"
+   },
+   {
+    "tipo": "Técnico",
+    "nombre": "Técnico en Producción Lechera",
+    "url": "https://eduterciaria.utu.edu.uy/2024/07/15/tecnico-en-produccion-lechera/"
+   },
+   {
+    "tipo": "Técnico",
+    "nombre": "Técnico en Producciones Vegetales Intensivas",
+    "url": "https://eduterciaria.utu.edu.uy/2024/07/15/tecnico-en-producciones-vegetales-intensivas/"
+   },
+   {
+    "tipo": "Técnico",
+    "nombre": "Técnico en Producción Agropecuaria Familiar",
+    "url": "https://eduterciaria.utu.edu.uy/2024/07/15/tecnico-en-produccion-agropecuaria-familiar/"
+   },
+   {
+    "tipo": "Técnico",
+    "nombre": "Técnico Superior en Gestión de Vinos y Aceite de Oliva",
+    "url": "https://eduterciaria.utu.edu.uy/2024/10/01/tecnico-en-gestion-de-vinos-y-aceite-de-oliva/"
+   },
+   {
+    "tipo": "Técnico",
+    "nombre": "Técnico Superior Agropecuario",
+    "url": "https://eduterciaria.utu.edu.uy/2026/11/20/tecnico-superior-agropecuario/"
+   },
+   {
+    "tipo": "Tecnólogo",
+    "nombre": "Tecnólogo en Manejo de Sistema de Producción Lechera",
+    "url": "https://eduterciaria.utu.edu.uy/2024/06/23/tecnologo-en-manejo-de-sistema-de-produccion-lechera/"
+   },
+   {
+    "tipo": "Tecnólogo",
+    "nombre": "Tecnólogo Cárnico",
+    "url": "https://eduterciaria.utu.edu.uy/2024/06/20/tecnologo-carnico/"
+   },
+   {
+    "tipo": "Tecnólogo",
+    "nombre": "Tecnólogo en Producción Equina",
+    "url": "https://eduterciaria.utu.edu.uy/2024/07/04/tecnologo-en-produccion-equina/"
+   },
+   {
+    "tipo": "Tecnólogo",
+    "nombre": "Tecnólogo en Sistemas Agropecuarios Familiares",
+    "url": "https://eduterciaria.utu.edu.uy/2025/04/09/tecnologo-en-sistemas-agropecuarios-familiares/"
+   },
+   {
+    "tipo": "Tecnólogo",
+    "nombre": "Tecnólogo en Vitivinicultura",
+    "url": "https://eduterciaria.utu.edu.uy/2024/06/25/tecnologo-en-vitivinicultura/"
+   },
+   {
+    "tipo": "Tecnólogo",
+    "nombre": "Tecnólogo en Industrias y Tecnologías Lácteas",
+    "url": "https://eduterciaria.utu.edu.uy/2025/11/24/tecnologo-en-industrias-y-tecnologias-lacteas/"
+   },
+   {
+    "tipo": "FIT",
+    "nombre": "Formación Inicial Terciaria Maquinaria Agrícola",
+    "url": "https://eduterciaria.utu.edu.uy/2026/11/20/formacion-inicial-terciaria-maquinaria-agricola/"
+   },
+   {
+    "tipo": "FIT",
+    "nombre": "Formación Inicial Terciaria Sistemas Integrales de Riego",
+    "url": "https://eduterciaria.utu.edu.uy/2026/11/20/formacion-inicial-terciaria-sistemas-integrales-de-riego/"
+   },
+   {
+    "tipo": "FIT",
+    "nombre": "Formación Inicial Terciaria Sistemas Silvopastoriles",
+    "url": "https://eduterciaria.utu.edu.uy/2026/11/20/formacion-inicial-terciaria-sistemas-silvopastoriles/"
+   }
+  ]
+ },
+ {
+  "id": "creativas",
+  "nombre": "Industrias creativas y culturales",
+  "url": "https://eduterciaria.utu.edu.uy/industrias-creativas-y-culturales/",
+  "carreras": [
+   {
+    "tipo": "Técnico",
+    "nombre": "Técnico en Audiovisuales",
+    "url": "https://eduterciaria.utu.edu.uy/2025/06/02/tecnico-en-audiovisuales/"
+   },
+   {
+    "tipo": "Técnico",
+    "nombre": "Técnico en Comunicación Social",
+    "url": "https://eduterciaria.utu.edu.uy/2025/03/24/tecnico-en-comunicacion-social-2/"
+   },
+   {
+    "tipo": "Técnico",
+    "nombre": "Técnico Superior en Diseño de Videojuegos",
+    "url": "https://eduterciaria.utu.edu.uy/2026/02/03/tecnico-superior-en-diseno-de-videojuegos/"
+   },
+   {
+    "tipo": "Tecnólogo",
+    "nombre": "Tecnólogo en Industria Audiovisual, énfasis en Diseño de Imagen y Sonido",
+    "url": "https://eduterciaria.utu.edu.uy/2026/02/03/tecnologo-en-industria-audiovisual-enfasis-en-diseno-de-imagen-y-sonido/"
+   },
+   {
+    "tipo": "Tecnólogo",
+    "nombre": "Tecnólogo en Industria Audiovisual, énfasis en Producción, Guion y Dirección de Arte",
+    "url": "https://eduterciaria.utu.edu.uy/2026/02/03/tecnologo-en-industria-audiovisual-enfasis-en-produccion-guion-y-direccion-de-arte/"
+   }
+  ]
+ },
+ {
+  "id": "informatica",
+  "nombre": "Informática y tecnologías de la información",
+  "url": "https://eduterciaria.utu.edu.uy/informatica-y-tecnologias-de-la-informacion/",
+  "carreras": [
+   {
+    "tipo": "Técnico",
+    "nombre": "Técnico en Redes y Comunicaciones Ópticas",
+    "url": "https://eduterciaria.utu.edu.uy/2024/06/27/tecnico-en-redes-y-comunicaciones-opticas/"
+   },
+   {
+    "tipo": "Técnico",
+    "nombre": "Técnico en Redes y Software",
+    "url": "https://eduterciaria.utu.edu.uy/2024/06/27/tecnico-en-redes-y-software/"
+   },
+   {
+    "tipo": "Técnico",
+    "nombre": "Técnico en Telecomunicaciones",
+    "url": "https://eduterciaria.utu.edu.uy/2024/07/03/tecnico-en-telecomunicaciones/"
+   },
+   {
+    "tipo": "Técnico",
+    "nombre": "Técnico Superior en Redes y Software",
+    "url": "https://eduterciaria.utu.edu.uy/2026/11/19/tecnico-superior-en-redes-y-software/"
+   },
+   {
+    "tipo": "Tecnólogo",
+    "nombre": "Tecnólogo en Ciberseguridad",
+    "url": "https://eduterciaria.utu.edu.uy/2024/06/22/tecnologo-en-ciberseguridad/"
+   },
+   {
+    "tipo": "Tecnólogo",
+    "nombre": "Tecnólogo en Informática",
+    "url": "https://eduterciaria.utu.edu.uy/2024/06/18/tecnologo-en-informatica/"
+   }
+  ]
+ },
+ {
+  "id": "turismo",
+  "nombre": "Alimentación, bienestar y turismo",
+  "url": "https://eduterciaria.utu.edu.uy/tecnologias-alimentarias-bienestar-y-turismo/",
+  "carreras": [
+   {
+    "tipo": "Técnico",
+    "nombre": "Técnico en Deportes Náuticos",
+    "url": "https://eduterciaria.utu.edu.uy/2024/06/25/tecnico-en-deportes-nauticos/"
+   },
+   {
+    "tipo": "Técnico",
+    "nombre": "Técnico en Gestión de Alojamientos",
+    "url": "https://eduterciaria.utu.edu.uy/2024/06/15/tecnico-en-gestion-de-alojamientos/"
+   },
+   {
+    "tipo": "Técnico",
+    "nombre": "Técnico en Gestión de Empresas Turísticas",
+    "url": "https://eduterciaria.utu.edu.uy/2024/06/26/tecnico-en-gestion-de-empresas-turisticas/"
+   },
+   {
+    "tipo": "Técnico",
+    "nombre": "Técnico en Organización de Eventos",
+    "url": "https://eduterciaria.utu.edu.uy/2024/06/27/tecnico-en-organizacion-de-eventos/"
+   },
+   {
+    "tipo": "Técnico",
+    "nombre": "Técnico en Recreación",
+    "url": "https://eduterciaria.utu.edu.uy/2024/06/15/tecnico-en-recreacion/"
+   },
+   {
+    "tipo": "Técnico",
+    "nombre": "Técnico Superior en Gastronomía",
+    "url": "https://eduterciaria.utu.edu.uy/2024/06/26/tecnico-superior-en-gastronomia/"
+   },
+   {
+    "tipo": "Técnico",
+    "nombre": "Técnico Superior en Gastronomía — binacional",
+    "url": "https://eduterciaria.utu.edu.uy/2024/07/17/tecnico-en-gastronomia/"
+   },
+   {
+    "tipo": "Tecnólogo",
+    "nombre": "Tecnólogo en Diseño de Itinerarios Turísticos Sostenibles (culturales y de naturaleza)",
+    "url": "https://eduterciaria.utu.edu.uy/2024/06/23/tecnologo-en-diseno-de-itinerarios-turisticos-sostenibles-culturales-y-de-la-naturaleza/"
+   },
+   {
+    "tipo": "Tecnólogo",
+    "nombre": "Tecnólogo en Gestión de Deporte y Recreación",
+    "url": "https://eduterciaria.utu.edu.uy/2024/06/23/tecnologo-en-gestion-de-deporte-y-recreacion/"
+   }
+  ]
+ },
+ {
+  "id": "construccion",
+  "nombre": "Construcción, diseño y arquitectura",
+  "url": "https://eduterciaria.utu.edu.uy/construccion-diseno-y-arquitectura/",
+  "carreras": [
+   {
+    "tipo": "Técnico",
+    "nombre": "Técnico Constructor en Obras de Arquitectura y en Obra Seca",
+    "url": "https://eduterciaria.utu.edu.uy/2024/06/15/tecnico-constructor-en-obras-de-arquitectura-y-en-obra-seca/"
+   },
+   {
+    "tipo": "Técnico",
+    "nombre": "Técnico Diseñador Gráfico en Comunicación Visual",
+    "url": "https://eduterciaria.utu.edu.uy/2024/06/15/tecnico-disenador-grafico-en-comunicacion-visual/"
+   },
+   {
+    "tipo": "Técnico",
+    "nombre": "Técnico en Infografía y Tecnología de la Construcción",
+    "url": "https://eduterciaria.utu.edu.uy/2024/06/26/tecnico-en-infografia-y-tecnologia-de-la-construccion/"
+   },
+   {
+    "tipo": "Técnico",
+    "nombre": "Técnico en Instalaciones Sanitarias",
+    "url": "https://eduterciaria.utu.edu.uy/2024/06/27/tecnico-en-instalaciones-sanitarias/"
+   },
+   {
+    "tipo": "Técnico",
+    "nombre": "Técnico en Construcción de Obra Civil — binacional",
+    "url": "https://eduterciaria.utu.edu.uy/2024/07/17/tecnico-en-construccion-de-obra-civil/"
+   },
+   {
+    "tipo": "Tecnólogo",
+    "nombre": "Tecnólogo en Madera",
+    "url": "https://eduterciaria.utu.edu.uy/2024/06/21/tecnologo-en-madera/"
+   }
+  ]
+ },
+ {
+  "id": "asistiva",
+  "nombre": "Tecnología asistiva",
+  "url": "https://eduterciaria.utu.edu.uy/tecnologia-asistiva/",
+  "carreras": [
+   {
+    "tipo": "Técnico",
+    "nombre": "Técnico Superior en Tecnología Asistiva",
+    "url": "https://eduterciaria.utu.edu.uy/2026/02/05/tecnologo-en-gestion-de-servicios-de-tecnologia-asistiva/"
+   },
+   {
+    "tipo": "Tecnólogo",
+    "nombre": "Tecnólogo en Gestión de Servicios de Tecnología Asistiva",
+    "url": "https://eduterciaria.utu.edu.uy/2026/02/05/tecnologo-en-gestion-de-servicios-de-tecnologia-asistiva/"
+   }
+  ]
+ }
+];
+
 const ETAPAS = { ini: "Educación inicial", pri: "Primaria", mb: "Educación media básica", ms: "Educación media superior", ter: "Terciaria" };
 const REQUIERE = { ini: null, pri: null, mb: 1, ms: 2, ter: 3 };
 const NOMBRE_NIVEL = { 1: "la escuela", 2: "el ciclo básico", 3: "el bachillerato" };
@@ -1972,12 +2498,35 @@ function tarjetaApoyo(ap) {
   </article>`;
 }
 
+const DURACION_TIPO = { "Técnico": "2 años", "Tecnólogo": "3 años", "Ingeniero Tecnológico": "4 años", "FIT": "1 año", "Especialización": "para quienes ya egresaron" };
+const ORDEN_TIPO = ["Técnico", "Tecnólogo", "Ingeniero Tecnológico", "Especialización", "FIT"];
+const NOMBRE_TIPO = { "Técnico": "Técnicos", "Tecnólogo": "Tecnólogos", "Ingeniero Tecnológico": "Ingenierías tecnológicas", "Especialización": "Especializaciones", "FIT": "Formación Inicial Terciaria (FIT)" };
+
+function tarjetaArea(a) {
+  const grupos = ORDEN_TIPO.map((t) => ({ t, cs: a.carreras.filter((c) => c.tipo === t) })).filter((g) => g.cs.length);
+  return `
+  <article class="tarjeta plan">
+    <div style="display:flex;gap:6px;flex-wrap:wrap">
+      <span class="tipo">UTU · Terciaria</span>
+      <span class="origen real">Dato real</span>
+    </div>
+    <h3>${escapar(a.nombre)}</h3>
+    ${grupos.map((g) => `
+      <div class="grupo-carreras">
+        <p class="grupo-titulo">${NOMBRE_TIPO[g.t]} <span>· ${DURACION_TIPO[g.t]}</span></p>
+        <ul class="lista-carreras">${g.cs.map((c) => `<li><a href="${c.url}" target="_blank" rel="noopener">${escapar(c.nombre)}</a></li>`).join("")}</ul>
+      </div>`).join("")}
+    <p class="fuente">Fuente: <a href="${a.url}" target="_blank" rel="noopener">Educación Terciaria de UTU</a> · Revisado el 3/12/2026</p>
+  </article>`;
+}
+
 function buscar() {
   const f = new FormData($("#formulario"));
   const meta = f.get("meta") || "tecnica";
   const depto = f.get("depto");
   const barrio = (f.get("barrio") || "").trim();
   const intereses = f.getAll("interes");
+  const areasSel = f.getAll("area");
   const nivel = f.get("nivel") === null ? null : Number(f.get("nivel"));
   const b = barrio.toLowerCase();
   const porBarrio = (bx) => (b && bx && bx.toLowerCase().includes(b) ? 0 : 1);
@@ -1994,6 +2543,7 @@ function buscar() {
     .sort((x, y) => porBarrio(x.s.barrio) - porBarrio(y.s.barrio)) : [];
 
   const SECCIONES = [
+    { id: "sec-carreras", corto: "Carreras de UTU", titulo: "Carreras terciarias de UTU", items: [] },
     { id: "sec-dgeip", dir: "dgeip", corto: "Inicial y Primaria", titulo: "Inicial y Primaria (DGEIP)", items: [] },
     { id: "sec-dges", dir: "dges", corto: "Liceo", titulo: "Liceo · Educación Secundaria (DGES)", items: [] },
     { id: "sec-dgetp", dir: "dgetp", corto: "UTU", titulo: "UTU · Educación Técnico Profesional (DGETP)", items: [] },
@@ -2007,19 +2557,26 @@ function buscar() {
   planes.forEach((pl) => SECCIONES.find((s) => s.dir === pl.dir).items.push(tarjetaPlan(pl, nivel)));
   cursosAdultos.forEach((o) => sec("sec-adultos").items.push(tarjeta(o)));
   espacios.forEach((x) => sec("sec-talleres").items.push(tarjetaEspacio(x.s, x.cursos)));
+  if (meta === "tecnica") AREAS_UTU
+    .filter((a) => areasSel.length === 0 || areasSel.includes(a.id))
+    .forEach((a) => sec("sec-carreras").items.push(tarjetaArea(a)));
   APOYOS.filter((ap) => ap.metas.includes(meta))
     .sort((x, y) => (y.que ? 1 : 0) - (x.que ? 1 : 0))
     .forEach((ap) => sec("sec-apoyos").items.push(tarjetaApoyo(ap)));
   const conItems = SECCIONES.filter((s) => s.items.length > 0);
-  const n = conItems.reduce((t, s) => t + s.items.length, 0);
+  const nCarreras = meta === "tecnica" ? AREAS_UTU.filter((a) => areasSel.length === 0 || areasSel.includes(a.id)).reduce((t, a) => t + a.carreras.length, 0) : 0;
+  const n = conItems.reduce((t, s) => t + (s.id === "sec-carreras" ? nCarreras : s.items.length), 0);
+  const cuenta = (s) => (s.id === "sec-carreras" ? nCarreras : s.items.length);
 
   $("#titulo-resultados").textContent = n === 0 ? "Todavía no tenemos opciones para esa búsqueda" : n === 1 ? "Tenés 1 opción" : `Tenés ${n} opciones`;
-  const chips = [M.texto, barrio ? `${barrio}, ${depto}` : depto, ...intereses.map((i) => INTERESES[i])];
+  const chips = [M.texto, barrio ? `${barrio}, ${depto}` : depto,
+    ...(meta === "curso" ? intereses.map((i) => INTERESES[i]) : []),
+    ...(meta === "tecnica" ? areasSel.map((id) => AREAS_UTU.find((a) => a.id === id).nombre) : [])];
   if (nivel !== null) chips.push(NIVELES_TXT[nivel]);
   $("#resumen").innerHTML = chips.map((c) => `<span>${escapar(c)}</span>`).join("");
 
   $("#saltos").innerHTML = conItems.length > 1
-    ? `<span class="saltos-label">Saltar a</span>` + conItems.map((s) => `<a href="#${s.id}">${escapar(s.corto)}<span class="num">${s.items.length}</span></a>`).join("")
+    ? `<span class="saltos-label">Saltar a</span>` + conItems.map((s) => `<a href="#${s.id}">${escapar(s.corto)}<span class="num">${cuenta(s)}</span></a>`).join("")
     : "";
 
   const vacio = (meta === "escuela" || meta === "curso")
@@ -2029,7 +2586,8 @@ function buscar() {
     ? `<div class="caja vacio">${vacio}</div>`
     : conItems.map((s) => `
       <section class="seccion" id="${s.id}" aria-labelledby="${s.id}-t">
-        <h2 class="seccion-titulo" id="${s.id}-t">${escapar(s.titulo)} <span>${s.items.length}</span></h2>
+        <h2 class="seccion-titulo" id="${s.id}-t">${escapar(s.titulo)} <span>${cuenta(s)}</span></h2>
+        ${s.id === "sec-carreras" ? `<p class="nota" style="margin:0">Tocá una carrera para ver de qué se trata y dónde se dicta. Los requisitos generales para anotarte están más abajo, en la sección de UTU.</p>` : ""}
         ${s.dir ? `<p class="nota" style="margin:0">Planes de todo el país. Para saber en qué centro se dicta cada uno, mirá el <a href="https://sig.anep.edu.uy/siganep" target="_blank" rel="noopener">mapa de centros de la ANEP</a>.</p>` : ""}
         <div class="grilla-tarjetas">${s.items.join("")}</div>
       </section>`).join("");
@@ -2039,6 +2597,19 @@ function buscar() {
   window.scrollTo(0, 0);
   $("#titulo-resultados").focus();
 }
+
+function actualizarTemas() {
+  const meta = (document.querySelector('input[name="meta"]:checked') || {}).value;
+  const fs = document.getElementById("temas");
+  fs.hidden = !(meta === "tecnica" || meta === "curso");
+  document.getElementById("temas-tecnica").hidden = meta !== "tecnica";
+  document.getElementById("temas-curso").hidden = meta !== "curso";
+  document.getElementById("temas-ayuda").textContent = meta === "tecnica"
+    ? "Opcional. Son las áreas de las carreras terciarias de UTU. Podés elegir más de una."
+    : "Opcional. Filtra los talleres para jóvenes y adultos. Podés elegir más de uno.";
+}
+document.querySelectorAll('input[name="meta"]').forEach((r) => r.addEventListener("change", actualizarTemas));
+actualizarTemas();
 
 $("#formulario").addEventListener("submit", (e) => { e.preventDefault(); buscar(); });
 
