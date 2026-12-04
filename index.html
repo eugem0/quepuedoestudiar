@@ -1,0 +1,1172 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qué puedo estudiar — propuesta conceptual</title>
+<meta name="description" content="Propuesta conceptual de un buscador de oferta educativa pública. No es un sitio oficial.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --fondo: #F6F7F4; --tinta: #1B1F23; --texto2: #3D444B; --texto3: #5A6168;
+    --borde: #DDE2DC; --borde-campo: #C9D0C8; --acento: #0B6E66; --acento-osc: #08524C;
+    --acento-suave: #E3F1EE; --aviso: #FBEBDD; --aviso-texto: #5C2607; --etiqueta: #8A3A0B;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fondo); color: var(--tinta); font-family: 'Atkinson Hyperlegible', system-ui, sans-serif; font-size: 16px; line-height: 1.45; }
+  .contenedor { max-width: 480px; margin: 0 auto; min-height: 100vh; display: flex; flex-direction: column; background: var(--fondo); }
+  header { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 20px; background: #fff; border-bottom: 1px solid var(--borde); }
+  .marca { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 18px; }
+  .chip-aviso { font-size: 12px; font-weight: 700; color: var(--etiqueta); background: var(--aviso); padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+  main { padding: 28px 20px 24px; display: flex; flex-direction: column; gap: 26px; }
+  h1 { margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px; line-height: 1.15; }
+  h2 { margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 21px; line-height: 1.25; }
+  .bajada { margin: 10px 0 0; font-size: 17px; color: var(--texto2); }
+  fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  legend { font-size: 17px; font-weight: 700; padding: 0; margin-bottom: 12px; }
+  .ayuda { margin: -6px 0 2px; font-size: 14px; color: var(--texto3); }
+  .grilla-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .pastillas { display: flex; flex-wrap: wrap; gap: 8px; }
+  .opcion { position: relative; }
+  .opcion input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .opcion span { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 16px; border: 1.5px solid var(--borde-campo); background: #fff; border-radius: 12px; font-size: 15px; text-align: center; }
+  .pastillas .opcion span { min-height: 44px; border-radius: 999px; }
+  .opcion input:checked + span { border: 2px solid var(--acento); background: var(--acento-suave); color: var(--acento-osc); font-weight: 700; }
+  .opcion input:focus-visible + span { outline: 3px solid var(--acento); outline-offset: 2px; }
+  label.campo { display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--texto2); }
+  select, input[type=text] { min-height: 48px; width: 100%; border: 1.5px solid var(--borde-campo); border-radius: 12px; background: #fff; font: inherit; font-size: 16px; padding: 0 12px; color: var(--tinta); }
+  .check { display: flex; align-items: center; gap: 12px; min-height: 44px; font-size: 15px; }
+  .check input { width: 22px; height: 22px; accent-color: var(--acento); margin: 0; }
+  .boton { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 54px; border: 0; background: var(--acento); color: #fff; border-radius: 14px; font: inherit; font-size: 18px; font-weight: 700; cursor: pointer; text-decoration: none; }
+  .boton:hover { background: var(--acento-osc); }
+  .caja { background: #fff; border: 1px solid var(--borde); border-radius: 14px; padding: 16px; }
+  .caja strong { display: block; }
+  .volver { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; background: none; border: 0; padding: 0; font: inherit; font-size: 16px; font-weight: 700; color: var(--acento); cursor: pointer; }
+  .resumen { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .resumen span { font-size: 13px; background: #fff; border: 1px solid var(--borde); padding: 6px 10px; border-radius: 999px; }
+  .nota { margin: 8px 0 0; font-size: 13px; color: var(--texto3); }
+  .tarjeta { background: #fff; border: 1px solid var(--borde); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 14px; }
+  .tipo { align-self: flex-start; font-size: 12px; font-weight: 700; color: var(--acento-osc); background: var(--acento-suave); padding: 4px 10px; border-radius: 999px; }
+  .tipo.docente { color: #3B3A8C; background: #ECEBFB; }
+  dl { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; font-size: 15px; }
+  dt { font-size: 13px; color: var(--texto3); }
+  dd { margin: 0; font-weight: 700; }
+  .lugar { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; color: var(--texto2); }
+  .lugar svg { flex: none; margin-top: 1px; }
+  .inscripcion { border-radius: 12px; padding: 12px 14px; font-size: 15px; background: var(--aviso); color: var(--aviso-texto); }
+  .inscripcion.cerrada { background: #F1F2EF; color: var(--texto2); }
+  details { border: 1.5px solid var(--acento); border-radius: 12px; }
+  summary { min-height: 48px; display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--acento); cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  details ol { margin: 0; padding: 0 18px 14px 36px; font-size: 15px; color: var(--texto2); }
+  details li + li { margin-top: 6px; }
+  .vacio { text-align: center; }
+  footer { margin-top: auto; padding: 16px 20px 24px; font-size: 13px; color: var(--texto3); border-top: 1px solid var(--borde); }
+  .origen { font-size: 12px; font-weight: 700; color: #5A6168; background: #F1F2EF; padding: 4px 10px; border-radius: 999px; }
+  .origen.real { color: #FFFFFF; background: #0B6E66; }
+  .tel { display: flex; align-items: center; justify-content: center; min-height: 48px; border: 1.5px solid var(--acento); border-radius: 12px; font-weight: 700; text-decoration: none; }
+  .fuente { margin: 0; font-size: 13px; color: var(--texto3); }
+  .cursos { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .cursos li { display: flex; flex-direction: column; gap: 2px; font-size: 15px; padding-bottom: 10px; border-bottom: 1px solid var(--borde); }
+  .cursos li:last-child { border-bottom: 0; padding-bottom: 0; }
+  .cursos span { color: var(--texto2); }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="contenedor">
+  <header>
+    <span class="marca">Qué puedo estudiar</span>
+    <span class="chip-aviso">Propuesta conceptual</span>
+  </header>
+
+  <!-- PANTALLA 1: BÚSQUEDA -->
+  <main id="busqueda">
+    <div>
+      <h1>Encontrá qué estudiar en la educación pública</h1>
+      <p class="bajada">Respondé 3 preguntas y te mostramos opciones cerca tuyo, con requisitos y cómo inscribirte.</p>
+    </div>
+
+    <form id="formulario" novalidate>
+      <fieldset>
+        <legend>1. ¿Qué es lo último que terminaste?</legend>
+        <div class="grilla-2">
+          <label class="opcion"><input type="radio" name="nivel" value="1"><span>Escuela</span></label>
+          <label class="opcion"><input type="radio" name="nivel" value="2"><span>Ciclo básico</span></label>
+          <label class="opcion"><input type="radio" name="nivel" value="3" checked><span>Bachillerato</span></label>
+          <label class="opcion"><input type="radio" name="nivel" value="0"><span>No estoy seguro/a</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset style="margin-top: 26px">
+        <legend>2. ¿Dónde vivís?</legend>
+        <label class="campo">Departamento
+          <select name="depto">
+            <option>Artigas</option>
+            <option>Canelones</option>
+            <option>Cerro Largo</option>
+            <option>Colonia</option>
+            <option>Durazno</option>
+            <option>Flores</option>
+            <option>Florida</option>
+            <option>Lavalleja</option>
+            <option>Maldonado</option>
+            <option selected>Montevideo</option>
+            <option>Paysandú</option>
+            <option>Río Negro</option>
+            <option>Rivera</option>
+            <option>Rocha</option>
+            <option>Salto</option>
+            <option>San José</option>
+            <option>Soriano</option>
+            <option>Tacuarembó</option>
+            <option>Treinta y Tres</option>
+          </select>
+        </label>
+        <label class="campo">Barrio o localidad (opcional)
+          <input type="text" name="barrio" placeholder="Ej.: Cordón">
+        </label>
+      </fieldset>
+
+      <fieldset style="margin-top: 26px">
+        <legend>3. ¿Qué te interesa?</legend>
+        <p class="ayuda">Podés elegir más de uno, o ninguno para ver todo.</p>
+        <div class="pastillas">
+          <label class="opcion"><input type="checkbox" name="interes" value="tecnologia" checked><span>Tecnología</span></label>
+          <label class="opcion"><input type="checkbox" name="interes" value="salud"><span>Salud</span></label>
+          <label class="opcion"><input type="checkbox" name="interes" value="ensenar"><span>Enseñar</span></label>
+          <label class="opcion"><input type="checkbox" name="interes" value="gastronomia"><span>Gastronomía</span></label>
+          <label class="opcion"><input type="checkbox" name="interes" value="construccion"><span>Construcción</span></label>
+          <label class="opcion"><input type="checkbox" name="interes" value="arte"><span>Arte y diseño</span></label>
+          <label class="opcion"><input type="checkbox" name="interes" value="basica"><span>Terminar la escuela</span></label>
+          <label class="opcion"><input type="checkbox" name="interes" value="belleza"><span>Belleza y peluquería</span></label>
+          <label class="opcion"><input type="checkbox" name="interes" value="huerta"><span>Huerta y jardinería</span></label>
+        </div>
+      </fieldset>
+
+      <label class="check" style="margin-top: 20px"><input type="checkbox" name="adultos"> Busco opciones para personas adultas</label>
+
+      <button class="boton" type="submit" style="margin-top: 26px">Ver mis opciones</button>
+    </form>
+
+    <div class="caja">
+      <strong>¿Preferís hablar con alguien?</strong>
+      Llamá a orientación educativa: [TELÉFONO]
+    </div>
+  </main>
+
+  <!-- PANTALLA 2: RESULTADOS -->
+  <main id="resultados" hidden>
+    <button class="volver" type="button" id="volver">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+      Cambiar respuestas
+    </button>
+    <div>
+      <h1 id="titulo-resultados" tabindex="-1" style="font-size: 26px"></h1>
+      <div class="resumen" id="resumen"></div>
+      <p class="nota">Las opciones marcadas "Dato real" vienen de la ANEP; las marcadas "Ejemplo" son para mostrar cómo funcionaría.</p>
+    </div>
+    <div id="lista" style="display: flex; flex-direction: column; gap: 20px"></div>
+    <div class="caja">
+      <strong>¿No es lo que buscabas?</strong>
+      Llamá a orientación educativa: [TELÉFONO]
+    </div>
+  </main>
+
+  <footer>Propuesta conceptual de María Eugenia Guerrero. No es un sitio oficial de la ANEP.</footer>
+</div>
+
+<script>
+// ===== DATOS DE EJEMPLO =====
+// "real: true" = dato real con fuente. "requiere": 0 = sin requisito indicado, 1 = escuela, 2 = ciclo básico, 3 = bachillerato.
+// "soloAdultos: true" = se muestra solo si marcan "Busco opciones para personas adultas".
+const OFERTA = [
+  // --- DATOS REALES: Dirección de Educación de Jóvenes y Adultos (DEJA). Fuente: anep.edu.uy/codicen/dsie/deja/oferta ---
+  { real: true, soloAdultos: true, nombre: "Educación para jóvenes y adultos", tipo: "ANEP · DEJA", docente: false, requiere: 0, intereses: [], depto: "Montevideo", barrio: "Cerro", centro: "Curso de Adultos Cerro", direccion: "Camino Cibils 4420 (en la Escuela 152)", telefono: "23141975", duracion: "[CONSULTAR]", turno: "17:30 a 21:30", abiertas: false, fechas: "", adultos: true },
+  { real: true, soloAdultos: true, nombre: "Educación para jóvenes y adultos", tipo: "ANEP · DEJA", docente: false, requiere: 0, intereses: [], depto: "Montevideo", barrio: "Aguada", centro: "Curso de Adultos Aguada", direccion: "Piedra Alta 1911 esq. Asunción (en la Escuela 31)", telefono: "29290791", duracion: "[CONSULTAR]", turno: "08:00 a 12:00 y 17:30 a 21:30", abiertas: false, fechas: "", adultos: true },
+  { real: true, soloAdultos: true, nombre: "Educación para jóvenes y adultos", tipo: "ANEP · DEJA", docente: false, requiere: 0, intereses: [], depto: "Montevideo", barrio: "Bella Vista", centro: "Curso de Adultos Bella Vista", direccion: "Suárez 2910 entre Asencio y Agraciada", telefono: "22044738", duracion: "[CONSULTAR]", turno: "08:00 a 12:00 y 16:00 a 21:00", abiertas: false, fechas: "", adultos: true },
+  { real: true, soloAdultos: true, nombre: "Educación para jóvenes y adultos", tipo: "ANEP · DEJA", docente: false, requiere: 0, intereses: [], depto: "Montevideo", barrio: "La Blanqueada", centro: "Curso de Adultos La Blanqueada", direccion: "Gral. Urquiza 3127 esq. Juanicó", telefono: "24825644", duracion: "[CONSULTAR]", turno: "14:00 a 20:30", abiertas: false, fechas: "", adultos: true },
+  { real: true, soloAdultos: true, nombre: "Educación para jóvenes y adultos", tipo: "ANEP · DEJA", docente: false, requiere: 0, intereses: [], depto: "Montevideo", barrio: "Unión", centro: "Curso de Adultos Unión", direccion: "Av. 8 de Octubre 3545 esq. Stagnero de Munar (en la Escuela 20)", telefono: "25088302", duracion: "[CONSULTAR]", turno: "17:30 a 21:00", abiertas: false, fechas: "", adultos: true },
+  { real: true, soloAdultos: true, nombre: "Educación para jóvenes y adultos", tipo: "ANEP · DEJA", docente: false, requiere: 0, intereses: [], depto: "Montevideo", barrio: "Villa García", centro: "Curso de Adultos Villa García", direccion: "Camino Maldonado (Ruta 8) km 21 (en la Escuela 157)", telefono: "22222073", duracion: "[CONSULTAR]", turno: "17:30 a 21:30", abiertas: false, fechas: "", adultos: true },
+  { real: true, soloAdultos: true, nombre: "Educación para jóvenes y adultos", tipo: "ANEP · DEJA", docente: false, requiere: 0, intereses: [], depto: "Montevideo", barrio: "Colón", centro: "Curso de Adultos Colón", direccion: "Av. Lezica 5722 esq. Raíz (en la Escuela 50/185)", telefono: "25252817", duracion: "[CONSULTAR]", turno: "17:30 a 21:30", abiertas: false, fechas: "", adultos: true },
+  { real: true, soloAdultos: true, nombre: "Educación para jóvenes y adultos", tipo: "ANEP · DEJA", docente: false, requiere: 0, intereses: [], depto: "Montevideo", barrio: "Piedras Blancas", centro: "Curso de Adultos Piedras Blancas", direccion: "Matilde Pacheco 4160 esq. Belloni (en la Escuela 66/329)", telefono: "22224113", duracion: "[CONSULTAR]", turno: "17:30 a 21:30", abiertas: false, fechas: "", adultos: true },
+  { real: true, soloAdultos: true, nombre: "Educación para jóvenes y adultos", tipo: "ANEP · DEJA", docente: false, requiere: 0, intereses: [], depto: "Montevideo", barrio: "Casavalle", centro: "Curso de Adultos Casavalle", direccion: "Gustavo Volpe 4950 (en la Escuela 178)", telefono: "22161681", duracion: "[CONSULTAR]", turno: "17:30 a 21:30", abiertas: false, fechas: "", adultos: true },
+  { real: true, soloAdultos: true, nombre: "Educación para jóvenes y adultos", tipo: "ANEP · DEJA", docente: false, requiere: 0, intereses: [], depto: "Rivera", barrio: "Rivera", centro: "Curso de Adultos Rivera", direccion: "Figueroa 565 (en la Escuela 114)", telefono: "46226927", duracion: "[CONSULTAR]", turno: "Lunes a viernes, 17:30 a 21:30", abiertas: false, fechas: "", adultos: true },
+  { real: true, soloAdultos: true, nombre: "Educación para jóvenes y adultos", tipo: "ANEP · DEJA", docente: false, requiere: 0, intereses: [], depto: "San José", barrio: "San José", centro: "Curso de Adultos San José", direccion: "Di Martino y Ciganda (en la Escuela 50)", telefono: "23471153", duracion: "[CONSULTAR]", turno: "Lunes a viernes, 17:30 a 21:30", abiertas: false, fechas: "", adultos: true },
+  // --- DATOS DE EJEMPLO ---
+  { nombre: "Carrera terciaria en Informática", tipo: "UTU · Carrera terciaria", docente: false, requiere: 3, intereses: ["tecnologia"], depto: "Montevideo", centro: "[CENTRO DE EJEMPLO A]", direccion: "[DIRECCIÓN]", duracion: "[DURACIÓN]", turno: "[TURNO]", abiertas: true, fechas: "del [FECHA] al [FECHA]", adultos: true },
+  { nombre: "Profesorado de Informática", tipo: "Formación docente", docente: true, requiere: 3, intereses: ["tecnologia", "ensenar"], depto: "Montevideo", centro: "[INSTITUTO DE EJEMPLO B]", direccion: "[DIRECCIÓN]", duracion: "[DURACIÓN]", turno: "[TURNO]", abiertas: false, fechas: "", adultos: true },
+  { nombre: "Curso de Programación", tipo: "UTU · Curso", docente: false, requiere: 2, intereses: ["tecnologia"], depto: "Montevideo", centro: "[CENTRO DE EJEMPLO C]", direccion: "[DIRECCIÓN]", duracion: "[DURACIÓN]", turno: "[TURNO]", abiertas: true, fechas: "del [FECHA] al [FECHA]", adultos: true },
+  { nombre: "Bachillerato tecnológico en Informática", tipo: "UTU · Bachillerato", docente: false, requiere: 2, intereses: ["tecnologia"], depto: "Canelones", centro: "[CENTRO DE EJEMPLO D]", direccion: "[DIRECCIÓN]", duracion: "[DURACIÓN]", turno: "[TURNO]", abiertas: true, fechas: "del [FECHA] al [FECHA]", adultos: false },
+  { nombre: "Magisterio", tipo: "Formación docente", docente: true, requiere: 3, intereses: ["ensenar"], depto: "Maldonado", centro: "[INSTITUTO DE EJEMPLO E]", direccion: "[DIRECCIÓN]", duracion: "[DURACIÓN]", turno: "[TURNO]", abiertas: true, fechas: "del [FECHA] al [FECHA]", adultos: true },
+  { nombre: "Curso de Gastronomía", tipo: "UTU · Curso", docente: false, requiere: 2, intereses: ["gastronomia"], depto: "Montevideo", centro: "[CENTRO DE EJEMPLO F]", direccion: "[DIRECCIÓN]", duracion: "[DURACIÓN]", turno: "[TURNO]", abiertas: true, fechas: "del [FECHA] al [FECHA]", adultos: true },
+  { nombre: "Curso de Construcción", tipo: "UTU · Curso", docente: false, requiere: 1, intereses: ["construccion"], depto: "Canelones", centro: "[CENTRO DE EJEMPLO G]", direccion: "[DIRECCIÓN]", duracion: "[DURACIÓN]", turno: "[TURNO]", abiertas: false, fechas: "", adultos: true },
+  { nombre: "Bachillerato en Diseño", tipo: "UTU · Bachillerato", docente: false, requiere: 2, intereses: ["arte"], depto: "Maldonado", centro: "[CENTRO DE EJEMPLO H]", direccion: "[DIRECCIÓN]", duracion: "[DURACIÓN]", turno: "[TURNO]", abiertas: true, fechas: "del [FECHA] al [FECHA]", adultos: false },
+  { nombre: "Bachillerato orientación Salud", tipo: "Liceo · Bachillerato", docente: false, requiere: 2, intereses: ["salud"], depto: "Montevideo", centro: "[LICEO DE EJEMPLO I]", direccion: "[DIRECCIÓN]", duracion: "[DURACIÓN]", turno: "[TURNO]", abiertas: true, fechas: "del [FECHA] al [FECHA]", adultos: false }
+];
+
+// --- DATOS REALES: espacios educativos de la DEJA en Montevideo (planilla "Oferta Montevideo web", ANEP) ---
+const ESPACIOS = [
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "ACSUC",
+  "depto": "Montevideo",
+  "barrio": "Barrio de los Judíos",
+  "direccion": "Dr. Juan Carlos Patrón e Inca 1827",
+  "telefono": "22094765",
+  "discapacidad": true,
+  "cursos": [
+   {
+    "curso": "Panadería",
+    "horario": "Lunes, miércoles y viernes de 13:00 a 15:30",
+    "interes": "gastronomia"
+   },
+   {
+    "curso": "Informática",
+    "horario": "Martes de 13:00 a 15:00 y jueves de 13:00 a 14:45",
+    "interes": "tecnologia"
+   },
+   {
+    "curso": "Expresión corporal",
+    "horario": "Lunes de 15:00 a 17:00 y miércoles de 15:00 a 16:45",
+    "interes": "arte"
+   },
+   {
+    "curso": "Teatro",
+    "horario": "Martes de 15:00 a 17:00 y jueves de 13:30 a 15:15",
+    "interes": "arte"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "APRI",
+  "depto": "Montevideo",
+  "barrio": "Prado",
+  "direccion": "Caigua 1336",
+  "telefono": "22082881",
+  "discapacidad": true,
+  "cursos": [
+   {
+    "curso": "Belleza",
+    "horario": "Lunes, martes y viernes de 13:30 a 16:00",
+    "interes": "belleza"
+   },
+   {
+    "curso": "Teatro",
+    "horario": "Lunes de 13:30 a 15:30 y miércoles de 13:30 a 15:15",
+    "interes": "arte"
+   },
+   {
+    "curso": "Música",
+    "horario": "Martes de 10:30 a 12:30 y jueves de 10:30 a 12:15",
+    "interes": "arte"
+   },
+   {
+    "curso": "Corte y diseño",
+    "horario": "Lunes, miércoles y jueves de 13:30 a 16:00",
+    "interes": "arte"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "APRODI",
+  "depto": "Montevideo",
+  "barrio": "Malvín Norte",
+  "direccion": "Igua 4590",
+  "telefono": "26005429",
+  "discapacidad": true,
+  "cursos": [
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Lunes, martes y jueves de 14:30 a 17:00",
+    "interes": "basica"
+   },
+   {
+    "curso": "Manualidades",
+    "horario": "Lunes de 10:30 a 12:30 y jueves de 10:30 a 12:15",
+    "interes": "arte"
+   },
+   {
+    "curso": "Cuero",
+    "horario": "Lunes, martes y jueves de 10:30 a 13:00",
+    "interes": "arte"
+   },
+   {
+    "curso": "Audiovisual",
+    "horario": "Martes de 10:30 a 12:30 y jueves de 16:15 a 18:00",
+    "interes": "tecnologia"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Asociación Civil Amaneceres",
+  "depto": "Montevideo",
+  "barrio": "Reducto",
+  "direccion": "Millán 2822",
+  "telefono": "22044546",
+  "discapacidad": true,
+  "cursos": [
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Lunes, miércoles y viernes de 13:30 a 16:00",
+    "interes": "basica"
+   },
+   {
+    "curso": "Informática",
+    "horario": "Lunes, martes y jueves de 13:30 a 16:00",
+    "interes": "tecnologia"
+   },
+   {
+    "curso": "Danza",
+    "horario": "Martes de 10:00 a 12:00 y viernes de 10:00 a 11:45",
+    "interes": "arte"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Asociación Civil Taita",
+  "depto": "Montevideo",
+  "barrio": "Larrañaga",
+  "direccion": "José Catalá 2250",
+  "telefono": "24863577",
+  "discapacidad": true,
+  "cursos": [
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Lunes, martes y jueves de 9:30 a 12:00",
+    "interes": "basica"
+   },
+   {
+    "curso": "Informática",
+    "horario": "Lunes de 13:30 a 16:00, jueves y viernes de 9:30 a 12:00",
+    "interes": "tecnologia"
+   },
+   {
+    "curso": "Panadería",
+    "horario": "Martes de 9:30 a 11:30 y jueves de 9:30 a 11:15",
+    "interes": "gastronomia"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Asociación Procardias (PLENADI)",
+  "depto": "Montevideo",
+  "barrio": "Barrio Sur",
+  "direccion": "Durazno 2025",
+  "telefono": "24115050",
+  "discapacidad": false,
+  "cursos": [
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Lunes, miércoles y viernes de 13:30 a 16:00",
+    "interes": "basica"
+   },
+   {
+    "curso": "Teatro",
+    "horario": "Lunes de 13:00 a 15:00 y viernes de 13:00 a 14:45",
+    "interes": "arte"
+   },
+   {
+    "curso": "Manualidades",
+    "horario": "Martes de 13:00 a 15:00 y jueves de 13:00 a 14:45",
+    "interes": "arte"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "CANDI",
+  "depto": "Montevideo",
+  "barrio": "Cordón",
+  "direccion": "Minas 1219",
+  "telefono": "24124840",
+  "discapacidad": true,
+  "cursos": [
+   {
+    "curso": "Informática",
+    "horario": "Lunes, miércoles y viernes de 9:30 a 12:00",
+    "interes": "tecnologia"
+   },
+   {
+    "curso": "Audiovisual",
+    "horario": "Lunes, miércoles y viernes de 9:30 a 12:00",
+    "interes": "tecnologia"
+   },
+   {
+    "curso": "Panadería",
+    "horario": "Lunes, martes y jueves de 9:30 a 12:00",
+    "interes": "gastronomia"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "CAPI Los Teritos",
+  "depto": "Montevideo",
+  "barrio": "La Boyada",
+  "direccion": "Camino Paso de la Boyada 2283",
+  "telefono": "23111630",
+  "discapacidad": false,
+  "cursos": [
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Lunes de 9:00 a 11:00 y viernes de 9:00 a 10:45",
+    "interes": "basica"
+   },
+   {
+    "curso": "Corte y diseño",
+    "horario": "Miércoles de 9:00 a 11:00 y viernes de 9:00 a 10:45",
+    "interes": "arte"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "CEDAI",
+  "depto": "Montevideo",
+  "barrio": "Prado",
+  "direccion": "Camino Castro 507",
+  "telefono": "23071249",
+  "discapacidad": true,
+  "cursos": [
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Lunes, martes y miércoles de 9:30 a 12:00",
+    "interes": "basica"
+   },
+   {
+    "curso": "Informática",
+    "horario": "Lunes de 9:30 a 11:30 y miércoles de 9:30 a 11:15",
+    "interes": "tecnologia"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "CEDEL Casavalle",
+  "depto": "Montevideo",
+  "barrio": "Casavalle",
+  "direccion": "Enrique Amorín 4741",
+  "telefono": "22159749",
+  "discapacidad": false,
+  "cursos": [
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Martes de 17:00 a 19:00 y jueves de 17:00 a 18:45",
+    "interes": "basica"
+   },
+   {
+    "curso": "Huerta",
+    "horario": "Lunes de 14:00 a 16:00 y miércoles de 14:15 a 16:00",
+    "interes": "huerta"
+   },
+   {
+    "curso": "Informática",
+    "horario": "Lunes de 15:00 a 17:00 y miércoles de 15:00 a 16:45",
+    "interes": "tecnologia"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "CEIDI",
+  "depto": "Montevideo",
+  "barrio": "Prado",
+  "direccion": "Camino Castro 469",
+  "telefono": "23053424",
+  "discapacidad": true,
+  "cursos": [
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Martes, miércoles y viernes de 9:00 a 11:30",
+    "interes": "basica"
+   },
+   {
+    "curso": "Expresión corporal",
+    "horario": "Martes de 9:00 a 11:30 y miércoles de 13:00 a 14:15",
+    "interes": "arte"
+   },
+   {
+    "curso": "Belleza",
+    "horario": "Martes y miércoles de 9:00 a 11:00",
+    "interes": "belleza"
+   },
+   {
+    "curso": "Informática",
+    "horario": "Miércoles de 9:00 a 11:00 y jueves de 13:30 a 15:15",
+    "interes": "tecnologia"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "CEIDI Hogar Horneros",
+  "depto": "Montevideo",
+  "barrio": "Atahualpa",
+  "direccion": "Millán 3346",
+  "telefono": "22087543",
+  "discapacidad": true,
+  "cursos": [
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Martes de 14:00 a 16:00 y jueves de 14:00 a 15:45",
+    "interes": "basica"
+   },
+   {
+    "curso": "Expresión corporal",
+    "horario": "Lunes de 10:00 a 11:45 y viernes de 10:00 a 12:00",
+    "interes": "arte"
+   },
+   {
+    "curso": "Huerta",
+    "horario": "Lunes de 9:00 a 10:45 y miércoles de 9:00 a 11:00",
+    "interes": "huerta"
+   },
+   {
+    "curso": "Música",
+    "horario": "Martes de 9:00 a 10:45 y viernes de 9:00 a 11:00",
+    "interes": "arte"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Centro Artigas",
+  "depto": "Montevideo",
+  "barrio": "Jardines del Hipódromo",
+  "direccion": "Libia 3388",
+  "telefono": "",
+  "discapacidad": true,
+  "cursos": [
+   {
+    "curso": "Informática",
+    "horario": "Lunes de 14:00 a 16:00 y miércoles de 14:00 a 15:45",
+    "interes": "tecnologia"
+   },
+   {
+    "curso": "Danza",
+    "horario": "Martes de 10:00 a 12:00 y jueves de 10:00 a 11:45",
+    "interes": "arte"
+   },
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Lunes, miércoles y viernes de 15:30 a 18:00",
+    "interes": "basica"
+   },
+   {
+    "curso": "Música",
+    "horario": "Lunes, miércoles y viernes de 9:00 a 11:30",
+    "interes": "arte"
+   },
+   {
+    "curso": "Huerta",
+    "horario": "Martes de 14:30 a 16:30 y jueves de 14:30 a 16:15",
+    "interes": "huerta"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Centro Cultural Gallo Durán",
+  "depto": "Montevideo",
+  "barrio": "Manga",
+  "direccion": "Plaza Manga, Salón Gallo Durán (Av. de la Aljaba y Cipó)",
+  "telefono": "099504195",
+  "discapacidad": false,
+  "cursos": [
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Lunes de 15:30 a 17:30 y miércoles de 15:30 a 17:15",
+    "interes": "basica"
+   },
+   {
+    "curso": "Peluquería y barbería",
+    "horario": "Miércoles de 15:30 a 17:15 y viernes de 15:30 a 17:30",
+    "interes": "belleza"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Centro Cultural Taroba",
+  "depto": "Montevideo",
+  "barrio": "Unión",
+  "direccion": "Fray Bentos 3663",
+  "telefono": "25087503",
+  "discapacidad": true,
+  "cursos": [
+   {
+    "curso": "Música",
+    "horario": "Lunes, martes y jueves de 13:00 a 15:30",
+    "interes": "arte"
+   },
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Lunes, miércoles y viernes de 8:30 a 11:00",
+    "interes": "basica"
+   },
+   {
+    "curso": "Huerta",
+    "horario": "Martes de 8:30 a 10:30 y jueves de 8:30 a 10:15",
+    "interes": "huerta"
+   },
+   {
+    "curso": "Informática",
+    "horario": "Martes de 15:00 a 16:45 y miércoles de 13:00 a 15:00",
+    "interes": "tecnologia"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Centro de Referencia de Políticas Sociales (MIDES)",
+  "depto": "Montevideo",
+  "barrio": "Casavalle",
+  "direccion": "Aparicio Saravia 3250 esq. Azotea de Lima",
+  "telefono": "94808684",
+  "discapacidad": false,
+  "cursos": [
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Lunes, miércoles y viernes de 13:30 a 16:00",
+    "interes": "basica"
+   },
+   {
+    "curso": "Informática",
+    "horario": "Martes, miércoles y jueves de 13:30 a 16:00",
+    "interes": "tecnologia"
+   },
+   {
+    "curso": "Manualidades",
+    "horario": "Miércoles de 13:30 a 15:30 y jueves de 13:30 a 15:15",
+    "interes": "arte"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Centro Horizonte",
+  "depto": "Montevideo",
+  "barrio": "Prado",
+  "direccion": "Agraciada 3591",
+  "telefono": "23054595",
+  "discapacidad": true,
+  "cursos": [
+   {
+    "curso": "Jardinería",
+    "horario": "Martes de 13:00 a 15:00 y jueves de 13:00 a 14:45",
+    "interes": "huerta"
+   },
+   {
+    "curso": "Música",
+    "horario": "Lunes de 15:00 a 17:00 y viernes de 15:00 a 16:45",
+    "interes": "arte"
+   },
+   {
+    "curso": "Plástica",
+    "horario": "Miércoles de 9:00 a 11:00 y jueves de 9:00 a 10:45",
+    "interes": "arte"
+   },
+   {
+    "curso": "Teatro",
+    "horario": "Martes de 15:00 a 17:00 y viernes de 15:00 a 16:45",
+    "interes": "arte"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Centro Nuevos Horizontes",
+  "depto": "Montevideo",
+  "barrio": "Colón",
+  "direccion": "Eduardo Raíz 1881",
+  "telefono": "23239785",
+  "discapacidad": true,
+  "cursos": [
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Lunes de 9:00 a 11:00 y miércoles de 9:00 a 10:45",
+    "interes": "basica"
+   },
+   {
+    "curso": "Belleza",
+    "horario": "Lunes de 13:00 a 15:00 y martes de 13:00 a 14:45",
+    "interes": "belleza"
+   },
+   {
+    "curso": "Danza",
+    "horario": "Miércoles de 10:00 a 12:00 y jueves de 10:00 a 11:45",
+    "interes": "arte"
+   },
+   {
+    "curso": "Gastronomía",
+    "horario": "Lunes de 9:00 a 11:00 y miércoles de 9:00 a 10:45",
+    "interes": "gastronomia"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Centro Tiburcio Cachón",
+  "depto": "Montevideo",
+  "barrio": "Brazo Oriental",
+  "direccion": "Juan José Quesada 3666",
+  "telefono": "24000302",
+  "discapacidad": true,
+  "cursos": [
+   {
+    "curso": "Gastronomía",
+    "horario": "Martes, jueves y viernes de 13:30 a 16:00",
+    "interes": "gastronomia"
+   },
+   {
+    "curso": "Manualidades",
+    "horario": "Miércoles de 13:30 a 15:30 y viernes de 13:30 a 15:15",
+    "interes": "arte"
+   },
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Lunes de 10:00 a 12:00 y miércoles de 10:00 a 11:45",
+    "interes": "basica"
+   },
+   {
+    "curso": "Teatro",
+    "horario": "Lunes de 13:30 a 15:30 y miércoles de 13:30 a 15:15",
+    "interes": "arte"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Centro Urbano",
+  "depto": "Montevideo",
+  "barrio": "Centro",
+  "direccion": "Paraguay 1190",
+  "telefono": "29018868",
+  "discapacidad": false,
+  "cursos": [
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Martes, miércoles y jueves de 14:00 a 16:30",
+    "interes": "basica"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "CERS",
+  "depto": "Montevideo",
+  "barrio": "Cerro",
+  "direccion": "Grecia 3620",
+  "telefono": "23115982",
+  "discapacidad": true,
+  "cursos": [
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Lunes, miércoles y viernes de 9:00 a 11:30",
+    "interes": "basica"
+   },
+   {
+    "curso": "Gastronomía",
+    "horario": "Lunes de 9:00 a 11:00 y miércoles de 9:00 a 10:45",
+    "interes": "gastronomia"
+   },
+   {
+    "curso": "Carpintería",
+    "horario": "Lunes de 9:00 a 10:45 y viernes de 9:00 a 11:00",
+    "interes": "construccion"
+   },
+   {
+    "curso": "Informática",
+    "horario": "Lunes de 9:00 a 11:00 y miércoles de 9:00 a 10:45",
+    "interes": "tecnologia"
+   },
+   {
+    "curso": "Peluquería",
+    "horario": "Lunes, miércoles y viernes de 9:00 a 11:30",
+    "interes": "belleza"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Color Esperanza",
+  "depto": "Montevideo",
+  "barrio": "Villa Dolores",
+  "direccion": "José L. Osorio 1370",
+  "telefono": "26285179",
+  "discapacidad": true,
+  "cursos": [
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Lunes de 13:00 a 14:45 y jueves de 13:00 a 15:00",
+    "interes": "basica"
+   },
+   {
+    "curso": "Manualidades",
+    "horario": "Martes y miércoles de 13:00 a 15:30 y jueves de 9:00 a 11:30",
+    "interes": "arte"
+   },
+   {
+    "curso": "Informática",
+    "horario": "Lunes de 13:00 a 15:00 y miércoles de 13:00 a 14:45",
+    "interes": "tecnologia"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Cooperativa Totem (Las Malvinas)",
+  "depto": "Montevideo",
+  "barrio": "Nuevo París",
+  "direccion": "Yugoslavia 1034",
+  "telefono": "23585354",
+  "discapacidad": false,
+  "cursos": [
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Martes de 15:30 a 17:30 y jueves de 16:00 a 17:45",
+    "interes": "basica"
+   },
+   {
+    "curso": "Peluquería y barbería",
+    "horario": "Lunes, miércoles y jueves de 14:30 a 17:00",
+    "interes": "belleza"
+   },
+   {
+    "curso": "Música",
+    "horario": "Lunes de 15:00 a 17:00 y miércoles de 15:00 a 16:45",
+    "interes": "arte"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Cottolengo Femenino Don Orione",
+  "depto": "Montevideo",
+  "barrio": "Brazo Oriental",
+  "direccion": "Bvar. Artigas 4208",
+  "telefono": "22036988",
+  "discapacidad": true,
+  "cursos": [
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Lunes, jueves y viernes de 9:30 a 12:00",
+    "interes": "basica"
+   },
+   {
+    "curso": "Manualidades",
+    "horario": "Lunes de 9:30 a 11:30 y jueves de 9:30 a 11:15",
+    "interes": "arte"
+   },
+   {
+    "curso": "Música",
+    "horario": "Martes, jueves y viernes de 9:30 a 12:00",
+    "interes": "arte"
+   },
+   {
+    "curso": "Teatro",
+    "horario": "Martes, miércoles y jueves de 9:30 a 12:00",
+    "interes": "arte"
+   },
+   {
+    "curso": "Informática",
+    "horario": "Lunes, miércoles y jueves de 9:30 a 12:00",
+    "interes": "tecnologia"
+   },
+   {
+    "curso": "Corte y diseño",
+    "horario": "Martes, miércoles y jueves de 9:30 a 12:00",
+    "interes": "arte"
+   },
+   {
+    "curso": "Peluquería",
+    "horario": "Miércoles, jueves y viernes de 9:30 a 12:00",
+    "interes": "belleza"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Cottolengo Don Orione Masculino",
+  "depto": "Montevideo",
+  "barrio": "Prado",
+  "direccion": "Av. de las Instrucciones 1115",
+  "telefono": "23550798",
+  "discapacidad": true,
+  "cursos": [
+   {
+    "curso": "Panadería",
+    "horario": "Martes, miércoles y jueves de 13:30 a 16:00",
+    "interes": "gastronomia"
+   },
+   {
+    "curso": "Huerta",
+    "horario": "Martes de 14:30 a 17:00, jueves de 13:30 a 16:00 y viernes de 14:30 a 17:00",
+    "interes": "huerta"
+   },
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Lunes, miércoles y viernes de 13:30 a 16:00",
+    "interes": "basica"
+   },
+   {
+    "curso": "Manualidades",
+    "horario": "Lunes de 13:30 a 15:30 y miércoles de 13:30 a 15:15",
+    "interes": "arte"
+   },
+   {
+    "curso": "Plástica",
+    "horario": "Martes de 12:15 a 14:00 y miércoles de 13:30 a 15:30",
+    "interes": "arte"
+   },
+   {
+    "curso": "Teatro",
+    "horario": "Lunes de 14:30 a 16:30 y viernes de 14:30 a 16:15",
+    "interes": "arte"
+   },
+   {
+    "curso": "Audiovisual",
+    "horario": "Martes de 14:30 a 17:00, jueves de 14:30 a 17:00 y viernes de 13:30 a 16:00",
+    "interes": "tecnologia"
+   },
+   {
+    "curso": "Informática",
+    "horario": "Miércoles de 13:30 a 15:30 y viernes de 13:30 a 15:15",
+    "interes": "tecnologia"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "COVICRUZ",
+  "depto": "Montevideo",
+  "barrio": "Cruz de Carrasco",
+  "direccion": "Oncativo 2918",
+  "telefono": "92910853",
+  "discapacidad": false,
+  "cursos": [
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Lunes de 13:30 a 15:15 y martes de 13:30 a 15:30",
+    "interes": "basica"
+   },
+   {
+    "curso": "Manualidades",
+    "horario": "Lunes de 15:30 a 17:15 y martes de 15:30 a 17:30",
+    "interes": "arte"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Cooperativa Iniciativa Latinoamericana",
+  "depto": "Montevideo",
+  "barrio": "Puntas de Manga",
+  "direccion": "Salón Comunitario Barrio Giráldez (Faros 6294 esq. Firmamento)",
+  "telefono": "22226201",
+  "discapacidad": false,
+  "cursos": [
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Miércoles de 14:00 a 16:00 y viernes de 14:00 a 15:45",
+    "interes": "basica"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "CRECE",
+  "depto": "Montevideo",
+  "barrio": "Flor de Maroñas",
+  "direccion": "Manuel Acuña 3061",
+  "telefono": "99320210",
+  "discapacidad": false,
+  "cursos": [
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Lunes, miércoles y viernes de 17:00 a 19:30",
+    "interes": "basica"
+   },
+   {
+    "curso": "Corte y diseño",
+    "horario": "Miércoles de 13:00 a 17:00 y sábado de 9:30 a 13:00",
+    "interes": "arte"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "DICIL",
+  "depto": "Montevideo",
+  "barrio": "Parque Rodó",
+  "direccion": "Gonzalo Ramírez 2085",
+  "telefono": "24112869",
+  "discapacidad": true,
+  "cursos": [
+   {
+    "curso": "Gastronomía",
+    "horario": "Lunes, martes y viernes de 14:30 a 17:00",
+    "interes": "gastronomia"
+   }
+  ]
+ }
+];
+
+const NIVELES = { "0": "Sin especificar", "1": "Escuela terminada", "2": "Ciclo básico completo", "3": "Bachillerato completo" };
+const REQUISITOS = { 0: "[CONSULTAR]", 1: "Escuela terminada", 2: "Ciclo básico completo", 3: "Bachillerato completo" };
+const INTERESES = { tecnologia: "Tecnología", salud: "Salud", ensenar: "Enseñar", gastronomia: "Gastronomía", construccion: "Construcción", arte: "Arte y diseño", basica: "Terminar la escuela", belleza: "Belleza y peluquería", huerta: "Huerta y jardinería" };
+
+const $ = (s) => document.querySelector(s);
+const pinSVG = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B6E66" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
+
+function escapar(t) { const d = document.createElement("div"); d.textContent = t; return d.innerHTML; }
+
+function tarjeta(o) {
+  const inscripcion = o.real
+    ? `<div class="inscripcion"><strong>Inicio de clases:</strong> en 2026 empezaron el lunes 9 de marzo. Para 2027: [CONSULTAR]</div>`
+    : o.abiertas
+    ? `<div class="inscripcion"><strong>Inscripciones:</strong> ${escapar(o.fechas)}</div>`
+    : `<div class="inscripcion cerrada"><strong>Inscripciones cerradas.</strong> Volvé a consultar más adelante.</div>`;
+  return `
+  <article class="tarjeta">
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <span class="tipo${o.docente ? " docente" : ""}">${escapar(o.tipo)}</span>
+        <span class="origen${o.real ? " real" : ""}">${o.real ? "Dato real" : "Ejemplo"}</span>
+      </div>
+      <h2>${escapar(o.nombre)}</h2>
+    </div>
+    <dl>
+      <div><dt>Duración</dt><dd>${escapar(o.duracion)}</dd></div>
+      <div><dt>Horario</dt><dd>${escapar(o.turno)}</dd></div>
+      <div><dt>Te pide</dt><dd>${REQUISITOS[o.requiere]}</dd></div>
+      <div><dt>Costo</dt><dd>Gratuito</dd></div>
+    </dl>
+    <div class="lugar">${pinSVG}<span>${escapar(o.centro)} · ${escapar(o.direccion)} · ${escapar(o.depto)}</span></div>
+    ${o.telefono ? `<a class="tel" href="tel:${escapar(o.telefono)}">Llamar al ${escapar(o.telefono)}</a>` : ""}
+    ${o.real ? `<p class="fuente">Fuente: <a href="https://www.anep.edu.uy/codicen/dsie/deja/oferta" target="_blank" rel="noopener">ANEP · DEJA</a></p>` : ""}
+    ${inscripcion}
+    <details${o.real ? " hidden" : ""}>
+      <summary>Cómo inscribirme</summary>
+      <ol>
+        <li>[PASO 1: dónde se hace la inscripción]</li>
+        <li>[PASO 2: qué documentos llevar]</li>
+        <li>[PASO 3: qué pasa después]</li>
+      </ol>
+    </details>
+  </article>`;
+}
+
+function tarjetaEspacio(e, cursos) {
+  return `
+  <article class="tarjeta">
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <span class="tipo">ANEP · DEJA · Espacio educativo</span>
+        <span class="origen real">Dato real</span>
+      </div>
+      <h2>${escapar(e.nombre)}</h2>
+      ${e.discapacidad ? `<p class="fuente" style="font-size:14px">Espacio orientado a personas con discapacidad.</p>` : ""}
+    </div>
+    <ul class="cursos">
+      ${cursos.map((c) => `<li><strong>${escapar(c.curso)}</strong><span>${escapar(c.horario)}</span></li>`).join("")}
+    </ul>
+    <div class="lugar">${pinSVG}<span>${escapar(e.direccion)} · ${escapar(e.barrio)}, ${escapar(e.depto)}</span></div>
+    ${e.telefono ? `<a class="tel" href="tel:${escapar(e.telefono)}">Llamar al ${escapar(e.telefono)}</a>` : ""}
+    <p class="fuente">Fuente: <a href="https://www.anep.edu.uy/codicen/dsie/deja/oferta" target="_blank" rel="noopener">ANEP · DEJA</a></p>
+  </article>`;
+}
+
+$("#formulario").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const nivel = f.get("nivel") || "0";
+  const depto = f.get("depto");
+  const barrio = (f.get("barrio") || "").trim();
+  const intereses = f.getAll("interes");
+  const adultos = f.get("adultos") === "on";
+
+  const b = barrio.toLowerCase();
+  const encontrados = OFERTA.filter((o) => {
+    if (o.depto !== depto) return false;
+    if (o.soloAdultos) return adultos;
+    return (nivel === "0" || o.requiere <= Number(nivel)) &&
+      (intereses.length === 0 || o.intereses.some((i) => intereses.includes(i))) &&
+      (!adultos || o.adultos);
+  }).sort((x, y) => {
+    const cx = b && x.barrio && x.barrio.toLowerCase().includes(b) ? 0 : 1;
+    const cy = b && y.barrio && y.barrio.toLowerCase().includes(b) ? 0 : 1;
+    return cx - cy;
+  });
+
+  const espacios = adultos ? ESPACIOS
+    .filter((s) => s.depto === depto)
+    .map((s) => ({ s, cursos: intereses.length === 0 ? s.cursos : s.cursos.filter((c) => intereses.includes(c.interes)) }))
+    .filter((x) => x.cursos.length > 0)
+    .sort((x, y) => {
+      const cx = b && x.s.barrio.toLowerCase().includes(b) ? 0 : 1;
+      const cy = b && y.s.barrio.toLowerCase().includes(b) ? 0 : 1;
+      return cx - cy;
+    }) : [];
+
+  const n = encontrados.length + espacios.length;
+  $("#titulo-resultados").textContent = n === 0 ? "No encontramos opciones con esas respuestas" : n === 1 ? "Tenés 1 opción" : `Tenés ${n} opciones`;
+
+  const chips = [NIVELES[nivel], barrio ? `${barrio}, ${depto}` : depto, ...intereses.map((i) => INTERESES[i])];
+  if (adultos) chips.push("Para personas adultas");
+  $("#resumen").innerHTML = chips.map((c) => `<span>${escapar(c)}</span>`).join("");
+
+  $("#lista").innerHTML = n === 0
+    ? `<div class="caja vacio">Probá con otros intereses o con otro departamento.</div>`
+    : encontrados.map(tarjeta).join("") + espacios.map((x) => tarjetaEspacio(x.s, x.cursos)).join("");
+
+  $("#busqueda").hidden = true;
+  $("#resultados").hidden = false;
+  window.scrollTo(0, 0);
+  $("#titulo-resultados").focus();
+});
+
+$("#volver").addEventListener("click", () => {
+  $("#resultados").hidden = true;
+  $("#busqueda").hidden = false;
+  window.scrollTo(0, 0);
+});
+</script>
+</body>
+</html>
