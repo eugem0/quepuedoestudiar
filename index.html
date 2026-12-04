@@ -151,6 +151,8 @@
   .filtro.tema.activo { background: var(--acento); border-color: var(--acento); }
   .filtro.limpiar { border-style: dashed; color: var(--texto2); }
   .filtro:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
+  .aviso-deja { background: #FFF8E6; border-color: #F2D48B; font-size: 15px; line-height: 1.5; }
+  .aviso-deja strong { display: inline; }
   [hidden] { display: none !important; }
 </style>
 </head>
@@ -297,7 +299,8 @@ const OFERTA = [
   { real: true, soloAdultos: true, nombre: "Educación para jóvenes y adultos", tipo: "ANEP · DEJA", docente: false, requiere: 0, intereses: [], depto: "San José", barrio: "San José", centro: "Curso de Adultos San José", direccion: "Di Martino y Ciganda (en la Escuela 50)", telefono: "23471153", duracion: "[CONSULTAR]", turno: "Lunes a viernes, 17:30 a 21:30", abiertas: false, fechas: "", adultos: true },
 ];
 
-// --- DATOS REALES: espacios educativos de la DEJA en Montevideo (planilla "Oferta Montevideo web", ANEP) ---
+// --- DATOS REALES: espacios educativos de la DEJA (planillas "Oferta Montevideo web" y "Oferta Interior 2026", ANEP).
+// Solo se cargaron las primeras 100 filas visibles de cada planilla. Del interior: Artigas, Canelones, Cerro Largo, Colonia y Durazno. ---
 const ESPACIOS = [
  {
   "real": true,
@@ -1134,6 +1137,1034 @@ const ESPACIOS = [
     "curso": "Gastronomía",
     "horario": "Lunes, martes y viernes de 14:30 a 17:00",
     "interes": "gastronomia"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Fundación Logros",
+  "depto": "Artigas",
+  "barrio": "Baltasar Brum",
+  "direccion": "José Pedro Varela",
+  "telefono": "47762548",
+  "discapacidad": false,
+  "fuente": "interior",
+  "cursos": [
+   {
+    "curso": "Huerta",
+    "horario": "Lunes, miércoles y jueves de 14:30 a 17:00",
+    "interes": "huerta"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Escuela N.º 20",
+  "depto": "Artigas",
+  "barrio": "Bella Unión",
+  "direccion": "Ruta 3 km 628",
+  "telefono": "94124779",
+  "discapacidad": false,
+  "fuente": "interior",
+  "cursos": [
+   {
+    "curso": "Belleza",
+    "horario": "Jueves de 15:00 a 17:00 y viernes de 15:00 a 16:45",
+    "interes": "belleza"
+   },
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Lunes de 16:30 a 18:30 y jueves de 16:30 a 18:15",
+    "interes": "basica"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Escuela N.º 92",
+  "depto": "Artigas",
+  "barrio": "Bella Unión",
+  "direccion": "12 de Octubre y A 21",
+  "telefono": "99815560",
+  "discapacidad": false,
+  "fuente": "interior",
+  "cursos": [
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Lunes, martes y miércoles de 17:00 a 19:30",
+    "interes": "basica"
+   },
+   {
+    "curso": "Belleza",
+    "horario": "Lunes, martes y miércoles de 17:00 a 19:30",
+    "interes": "belleza"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Escuela N.º 83",
+  "depto": "Artigas",
+  "barrio": "Artigas",
+  "direccion": "Carlos María Perichós s/n",
+  "telefono": "99434027",
+  "discapacidad": false,
+  "fuente": "interior",
+  "cursos": [
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Lunes de 17:30 a 19:30 y jueves de 17:30 a 19:15",
+    "interes": "basica"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Escuela N.º 86",
+  "depto": "Artigas",
+  "barrio": "Barrio Las Piedras, Bella Unión",
+  "direccion": "B 33 y Ruta 3",
+  "telefono": "99932852",
+  "discapacidad": false,
+  "fuente": "interior",
+  "cursos": [
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Lunes, miércoles y jueves de 17:15 a 19:45",
+    "interes": "basica"
+   },
+   {
+    "curso": "Belleza",
+    "horario": "Jueves de 17:15 a 19:15 y viernes de 17:15 a 19:00",
+    "interes": "belleza"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Dispositivo Ciudadela",
+  "depto": "Artigas",
+  "barrio": "Artigas",
+  "direccion": "Diego Lamas 421",
+  "telefono": "98769309",
+  "discapacidad": false,
+  "fuente": "interior",
+  "cursos": [
+   {
+    "curso": "Peluquería",
+    "horario": "Miércoles de 14:30 a 16:30 y viernes de 15:00 a 16:45",
+    "interes": "belleza"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Escuela N.º 8",
+  "depto": "Artigas",
+  "barrio": "Artigas",
+  "direccion": "Garibaldi 10",
+  "telefono": "47722735",
+  "discapacidad": false,
+  "fuente": "interior",
+  "cursos": [
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Lunes de 17:30 a 19:30 y viernes de 17:30 a 19:15",
+    "interes": "basica"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Escuela N.º 17",
+  "depto": "Artigas",
+  "barrio": "Artigas",
+  "direccion": "20 de Setiembre 520",
+  "telefono": "92911868",
+  "discapacidad": false,
+  "fuente": "interior",
+  "cursos": [
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Lunes de 17:30 a 19:30 y viernes de 17:30 a 19:15",
+    "interes": "basica"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Escuela N.º 40",
+  "depto": "Artigas",
+  "barrio": "Artigas",
+  "direccion": "Telmo García Da Rosa 1022",
+  "telefono": "91098561",
+  "discapacidad": false,
+  "fuente": "interior",
+  "cursos": [
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Lunes de 17:30 a 19:30 y miércoles de 17:30 a 19:15",
+    "interes": "basica"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Escuela N.º 43",
+  "depto": "Artigas",
+  "barrio": "Artigas",
+  "direccion": "Telmo García Da Rosa 1022",
+  "telefono": "91098561",
+  "discapacidad": false,
+  "fuente": "interior",
+  "cursos": [
+   {
+    "curso": "Huerta",
+    "horario": "Martes de 14:30 a 16:30 y jueves de 14:30 a 16:15",
+    "interes": "huerta"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Escuela N.º 2",
+  "depto": "Artigas",
+  "barrio": "Artigas",
+  "direccion": "Tomás Berreta y Luis Alberto de Herrera",
+  "telefono": "47723081",
+  "discapacidad": false,
+  "fuente": "interior",
+  "cursos": [
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Lunes, miércoles y viernes de 17:30 a 20:00",
+    "interes": "basica"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Casa Abierta",
+  "depto": "Artigas",
+  "barrio": "Artigas",
+  "direccion": "Ruta 30 km 126",
+  "telefono": "99571640",
+  "discapacidad": false,
+  "fuente": "interior",
+  "cursos": [
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Martes de 16:30 a 18:30 y jueves de 16:30 a 18:15",
+    "interes": "basica"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Centro Juvenil Sin Barreras",
+  "depto": "Artigas",
+  "barrio": "Bella Unión",
+  "direccion": "Lavalleja 1148",
+  "telefono": "98608358",
+  "discapacidad": false,
+  "fuente": "interior",
+  "cursos": [
+   {
+    "curso": "Huerta",
+    "horario": "Lunes de 14:00 a 16:00 y jueves de 14:00 a 15:45",
+    "interes": "huerta"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Plan Juntos (Barros Blancos)",
+  "depto": "Canelones",
+  "barrio": "Barros Blancos",
+  "direccion": "Chuy y Aceguá",
+  "telefono": "98264759",
+  "discapacidad": false,
+  "fuente": "interior",
+  "cursos": [
+   {
+    "curso": "Peluquería y barbería",
+    "horario": "Lunes, miércoles y viernes de 16:30 a 19:00",
+    "interes": "belleza"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Centro Cultural Ríos y Palmas",
+  "depto": "Canelones",
+  "barrio": "San Ramón",
+  "direccion": "Av. José Batlle y Ordóñez 1291",
+  "telefono": "99926315",
+  "discapacidad": false,
+  "fuente": "interior",
+  "cursos": [
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Martes de 17:00 a 19:00 y jueves de 17:00 a 18:45",
+    "interes": "basica"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Escuela 116 \"República Argentina\"",
+  "depto": "Canelones",
+  "barrio": "Tala",
+  "direccion": "Luis Alberto de Herrera esq. 25 de Agosto",
+  "telefono": "95914033",
+  "discapacidad": false,
+  "fuente": "interior",
+  "cursos": [
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Miércoles de 17:30 a 19:30 y viernes de 17:30 a 19:15",
+    "interes": "basica"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Escuela 111",
+  "depto": "Canelones",
+  "barrio": "Pando",
+  "direccion": "Wilson Ferreira Aldunate 1056",
+  "telefono": "94535374",
+  "discapacidad": false,
+  "fuente": "interior",
+  "cursos": [
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Martes de 17:30 a 19:15 y jueves de 17:30 a 19:30",
+    "interes": "basica"
+   },
+   {
+    "curso": "Belleza",
+    "horario": "Martes de 17:30 a 19:30 y jueves de 17:30 a 19:15",
+    "interes": "belleza"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Centro Cívico Salvador Allende",
+  "depto": "Canelones",
+  "barrio": "Barros Blancos",
+  "direccion": "Ruta 8 esq. Al Paso",
+  "telefono": "",
+  "discapacidad": false,
+  "fuente": "interior",
+  "cursos": [
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Lunes de 15:30 a 17:30 y miércoles de 15:30 a 17:15",
+    "interes": "basica"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Escuela 228",
+  "depto": "Canelones",
+  "barrio": "Joaquín Suárez",
+  "direccion": "Aparicio Saravia s/n",
+  "telefono": "22970041",
+  "discapacidad": false,
+  "fuente": "interior",
+  "cursos": [
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Martes de 17:30 a 19:30 y miércoles de 17:30 a 19:15",
+    "interes": "basica"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Espacio Cultural Migues",
+  "depto": "Canelones",
+  "barrio": "Migues",
+  "direccion": "Eugenio Migues y 25 de Agosto",
+  "telefono": "98900742",
+  "discapacidad": false,
+  "fuente": "interior",
+  "cursos": [
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Martes de 16:30 a 18:15 y jueves de 16:30 a 18:30",
+    "interes": "basica"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Casa de la Cultura de Empalme Olmos",
+  "depto": "Canelones",
+  "barrio": "Empalme Olmos",
+  "direccion": "Gral. Juan A. Lavalleja y Rivera",
+  "telefono": "22956024",
+  "discapacidad": false,
+  "fuente": "interior",
+  "cursos": [
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Lunes de 17:30 a 19:30 y jueves de 17:30 a 19:15",
+    "interes": "basica"
+   },
+   {
+    "curso": "Gastronomía",
+    "horario": "Lunes de 17:00 a 19:00 y miércoles de 17:00 a 18:45",
+    "interes": "gastronomia"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Cottolengo Masculino",
+  "depto": "Canelones",
+  "barrio": "La Floresta",
+  "direccion": "Ruta 35 km 32.100, Camino Las Toscas",
+  "telefono": "43739123",
+  "discapacidad": true,
+  "fuente": "interior",
+  "cursos": [
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Lunes, miércoles y jueves de 9:00 a 11:30",
+    "interes": "basica"
+   },
+   {
+    "curso": "Carpintería",
+    "horario": "Lunes, martes y jueves de 14:00 a 16:30",
+    "interes": "construccion"
+   },
+   {
+    "curso": "Música",
+    "horario": "Martes y viernes de 8:30 a 12:15",
+    "interes": "arte"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Anexo Escuela Técnica Nicolich",
+  "depto": "Canelones",
+  "barrio": "Colonia Nicolich",
+  "direccion": "Iata y British Airlines, Aeroparque",
+  "telefono": "",
+  "discapacidad": false,
+  "fuente": "interior",
+  "cursos": [
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Martes de 15:30 a 17:30 y jueves de 15:30 a 17:15",
+    "interes": "basica"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Comisión de Fomento Parque del Plata (Anfiteatro)",
+  "depto": "Canelones",
+  "barrio": "Parque del Plata",
+  "direccion": "Calle W entre Calle 24 y Av. Argentina",
+  "telefono": "98752575",
+  "discapacidad": false,
+  "fuente": "interior",
+  "cursos": [
+   {
+    "curso": "Gastronomía",
+    "horario": "Martes, jueves y viernes de 14:00 a 16:30",
+    "interes": "gastronomia"
+   },
+   {
+    "curso": "Peluquería",
+    "horario": "Miércoles de 14:00 a 17:45",
+    "interes": "belleza"
+   },
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Lunes de 14:00 a 16:00 y viernes de 14:00 a 15:45",
+    "interes": "basica"
+   },
+   {
+    "curso": "Música",
+    "horario": "Lunes de 16:30 a 18:30 y viernes de 16:30 a 18:15",
+    "interes": "arte"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Liceo San Luis",
+  "depto": "Canelones",
+  "barrio": "San Luis",
+  "direccion": "Ruta Interbalnearia km 63.100",
+  "telefono": "98466680",
+  "discapacidad": false,
+  "fuente": "interior",
+  "cursos": [
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Lunes de 16:30 a 18:15 y miércoles de 17:00 a 19:00",
+    "interes": "basica"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Centro de Barrio Colinas de Solymar",
+  "depto": "Canelones",
+  "barrio": "Colinas de Solymar, Ciudad de la Costa",
+  "direccion": "Aconcagua 4184 esq. calle 6",
+  "telefono": "1828 int. 4622",
+  "discapacidad": false,
+  "fuente": "interior",
+  "cursos": [
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Miércoles de 13:30 a 15:30 y jueves de 13:30 a 15:15",
+    "interes": "basica"
+   },
+   {
+    "curso": "Informática",
+    "horario": "Miércoles de 16:00 a 17:45 y jueves de 16:00 a 18:00",
+    "interes": "tecnologia"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Centro de Barrio Pinar Norte",
+  "depto": "Canelones",
+  "barrio": "Pinar Norte, Ciudad de la Costa",
+  "direccion": "Itapebí esq. Colonia",
+  "telefono": "1828 int. 4622",
+  "discapacidad": false,
+  "fuente": "interior",
+  "cursos": [
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Martes de 13:30 a 15:30 y viernes de 13:30 a 15:15",
+    "interes": "basica"
+   },
+   {
+    "curso": "Jardinería",
+    "horario": "Miércoles de 16:00 a 17:45 y viernes de 15:30 a 17:30",
+    "interes": "huerta"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Paso Joven Paso Carrasco (El Abrojo)",
+  "depto": "Canelones",
+  "barrio": "Paso Carrasco",
+  "direccion": "Vaz Ferreira 52 esq. Munar",
+  "telefono": "99191265",
+  "discapacidad": false,
+  "fuente": "interior",
+  "cursos": [
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Lunes de 16:00 a 18:00 y miércoles de 16:00 a 17:45",
+    "interes": "basica"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Escuela 257",
+  "depto": "Canelones",
+  "barrio": "Las Piedras",
+  "direccion": "Paysandú esq. Leyenda Patria",
+  "telefono": "99000697",
+  "discapacidad": false,
+  "fuente": "interior",
+  "cursos": [
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Lunes, miércoles y viernes de 16:30 a 19:00",
+    "interes": "basica"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Centro Cultural La Paz",
+  "depto": "Canelones",
+  "barrio": "La Paz",
+  "direccion": "Pedro Rosa Giffuni 328 esq. Rodó",
+  "telefono": "98191482",
+  "discapacidad": false,
+  "fuente": "interior",
+  "cursos": [
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Lunes de 16:30 a 18:30 y miércoles de 16:30 a 18:15",
+    "interes": "basica"
+   },
+   {
+    "curso": "Informática",
+    "horario": "Miércoles de 16:30 a 18:15 y jueves de 16:30 a 18:30",
+    "interes": "tecnologia"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Progreso Espacio Cultural",
+  "depto": "Canelones",
+  "barrio": "Progreso",
+  "direccion": "Av. Artigas entre Flores y Florida",
+  "telefono": "91214436",
+  "discapacidad": false,
+  "fuente": "interior",
+  "cursos": [
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Lunes de 18:00 a 20:00 y miércoles de 18:00 a 19:45",
+    "interes": "basica"
+   },
+   {
+    "curso": "Gastronomía",
+    "horario": "Martes de 18:00 a 20:00 y miércoles de 18:00 a 19:45",
+    "interes": "gastronomia"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Escuela N.º 189",
+  "depto": "Canelones",
+  "barrio": "Las Piedras",
+  "direccion": "Washington y San Luis",
+  "telefono": "99302309",
+  "discapacidad": false,
+  "fuente": "interior",
+  "cursos": [
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Lunes de 17:30 a 19:30 y miércoles de 17:30 a 19:15",
+    "interes": "basica"
+   },
+   {
+    "curso": "Gastronomía",
+    "horario": "Lunes de 17:30 a 19:30 y miércoles de 17:30 a 19:15",
+    "interes": "gastronomia"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Movimiento Minga",
+  "depto": "Canelones",
+  "barrio": "Las Piedras",
+  "direccion": "Santa Rosa 2152",
+  "telefono": "99776034",
+  "discapacidad": false,
+  "fuente": "interior",
+  "cursos": [
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Lunes de 17:30 a 19:30 y miércoles de 17:30 a 19:15",
+    "interes": "basica"
+   },
+   {
+    "curso": "Gastronomía",
+    "horario": "Lunes, martes y miércoles de 17:00 a 19:30",
+    "interes": "gastronomia"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Centro Cultural Virginia Brindis",
+  "depto": "Canelones",
+  "barrio": "18 de Mayo",
+  "direccion": "Miguel de Riera entre Retorno y J. M. Borrasas",
+  "telefono": "92959371",
+  "discapacidad": false,
+  "fuente": "interior",
+  "cursos": [
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Martes de 16:00 a 18:00 y jueves de 16:00 a 17:45",
+    "interes": "basica"
+   },
+   {
+    "curso": "Peluquería y barbería",
+    "horario": "Lunes de 16:00 a 18:00 y jueves de 16:00 a 17:45",
+    "interes": "belleza"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Escuela 199",
+  "depto": "Canelones",
+  "barrio": "Canelones",
+  "direccion": "Treinta y Tres 525",
+  "telefono": "98119638",
+  "discapacidad": false,
+  "fuente": "interior",
+  "cursos": [
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Lunes de 17:30 a 19:30 y miércoles de 17:30 a 19:15",
+    "interes": "basica"
+   },
+   {
+    "curso": "Gastronomía",
+    "horario": "Martes de 17:30 a 19:30 y miércoles de 17:30 a 19:15",
+    "interes": "gastronomia"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Salón Comunal Barrio Leone (Intendencia)",
+  "depto": "Cerro Largo",
+  "barrio": "Barrio Leone, Melo",
+  "direccion": "Ignacio Ayala esq. Santiago C. Melo",
+  "telefono": "",
+  "discapacidad": false,
+  "fuente": "interior",
+  "cursos": [
+   {
+    "curso": "Belleza",
+    "horario": "Lunes de 16:00 a 18:00 y jueves de 16:00 a 17:45",
+    "interes": "belleza"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Salón Comunal Barrio Leandro Gómez (Intendencia)",
+  "depto": "Cerro Largo",
+  "barrio": "Barrio Leandro Gómez, Melo",
+  "direccion": "Francisco Calabuig y Juan Blanes",
+  "telefono": "94768874",
+  "discapacidad": false,
+  "fuente": "interior",
+  "cursos": [
+   {
+    "curso": "Peluquería",
+    "horario": "Lunes de 9:00 a 11:30, jueves de 14:00 a 16:30 y viernes de 16:00 a 18:30",
+    "interes": "belleza"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Escuela N.º 119",
+  "depto": "Cerro Largo",
+  "barrio": "Melo",
+  "direccion": "Libertos casi General Garibaldi",
+  "telefono": "",
+  "discapacidad": false,
+  "fuente": "interior",
+  "cursos": [
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Lunes, miércoles y jueves de 17:30 a 20:00",
+    "interes": "basica"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Plan Juntos (Río Branco)",
+  "depto": "Cerro Largo",
+  "barrio": "Río Branco",
+  "direccion": "Joaquín D. Paz entre Zorrilla de San Martín y calle 3",
+  "telefono": "",
+  "discapacidad": false,
+  "fuente": "interior",
+  "cursos": [
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Martes de 17:30 a 19:30 y jueves de 17:30 a 19:15",
+    "interes": "basica"
+   },
+   {
+    "curso": "Panadería",
+    "horario": "Miércoles de 9:00 a 12:45",
+    "interes": "gastronomia"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Escuela N.º 93",
+  "depto": "Colonia",
+  "barrio": "Florencio Sánchez",
+  "direccion": "Florencio Sánchez",
+  "telefono": "45369126",
+  "discapacidad": false,
+  "fuente": "interior",
+  "cursos": [
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Lunes de 17:30 a 19:30 y jueves de 17:30 a 19:15",
+    "interes": "basica"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Casa en Red",
+  "depto": "Colonia",
+  "barrio": "Nueva Palmira",
+  "direccion": "Jacinto Laguna esq. José P. Varela",
+  "telefono": "91378352",
+  "discapacidad": false,
+  "fuente": "interior",
+  "cursos": [
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Martes de 8:30 a 10:45 y miércoles de 18:00 a 19:30",
+    "interes": "basica"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Escuela 114",
+  "depto": "Colonia",
+  "barrio": "Carmelo",
+  "direccion": "Blandengues s/n",
+  "telefono": "45423232",
+  "discapacidad": false,
+  "fuente": "interior",
+  "cursos": [
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Martes, jueves y viernes de 17:30 a 20:00",
+    "interes": "basica"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Escuela 100",
+  "depto": "Colonia",
+  "barrio": "Villa Pancha, Juan Lacaze",
+  "direccion": "Calle 1 entre 3 y 9",
+  "telefono": "45863211",
+  "discapacidad": false,
+  "fuente": "interior",
+  "cursos": [
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Miércoles de 17:30 a 19:30 y viernes de 17:30 a 19:15",
+    "interes": "basica"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Escuela 96",
+  "depto": "Colonia",
+  "barrio": "Nueva Helvecia",
+  "direccion": "Camino Los Colores esq. Brasil",
+  "telefono": "45544960",
+  "discapacidad": false,
+  "fuente": "interior",
+  "cursos": [
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Lunes de 17:30 a 19:30 y jueves de 17:30 a 19:15",
+    "interes": "basica"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Escuela 32",
+  "depto": "Colonia",
+  "barrio": "Ombúes de Lavalle",
+  "direccion": "Atala Mendibil esq. 25 de Agosto",
+  "telefono": "45762165",
+  "discapacidad": false,
+  "fuente": "interior",
+  "cursos": [
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Lunes, martes y jueves de 16:30 a 19:00",
+    "interes": "basica"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Escuela 133",
+  "depto": "Colonia",
+  "barrio": "Rosario",
+  "direccion": "General Artigas 283",
+  "telefono": "095557985",
+  "discapacidad": false,
+  "fuente": "interior",
+  "cursos": [
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Martes de 17:30 a 19:30 y jueves de 17:30 a 19:15",
+    "interes": "basica"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Asociación de Impedidos de Durazno (ADID)",
+  "depto": "Durazno",
+  "barrio": "Durazno",
+  "direccion": "Pérez Castellanos 863",
+  "telefono": "43626193",
+  "discapacidad": true,
+  "fuente": "interior",
+  "cursos": [
+   {
+    "curso": "Corte y diseño",
+    "horario": "Lunes, miércoles y jueves de 9:00 a 11:30",
+    "interes": "arte"
+   },
+   {
+    "curso": "Expresión corporal",
+    "horario": "Martes de 8:45 a 10:30 y jueves de 10:30 a 12:30",
+    "interes": "arte"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Club de Niños El Colmenar",
+  "depto": "Durazno",
+  "barrio": "Sarandí del Yí",
+  "direccion": "Batlle esq. Sarandí",
+  "telefono": "98619704",
+  "discapacidad": false,
+  "fuente": "interior",
+  "cursos": [
+   {
+    "curso": "Corte y diseño",
+    "horario": "Martes de 9:30 a 11:30 y viernes de 16:00 a 17:45",
+    "interes": "arte"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Club de Niños Arcoíris",
+  "depto": "Durazno",
+  "barrio": "Durazno",
+  "direccion": "Maciel 825",
+  "telefono": "43622805",
+  "discapacidad": false,
+  "fuente": "interior",
+  "cursos": [
+   {
+    "curso": "Corte y diseño",
+    "horario": "Lunes de 13:00 a 15:45, miércoles de 13:00 a 15:45 y jueves de 13:00 a 15:00",
+    "interes": "arte"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Centro Juvenil El Espacio",
+  "depto": "Durazno",
+  "barrio": "Sarandí del Yí",
+  "direccion": "Avda. Petrini 594",
+  "telefono": "43678922",
+  "discapacidad": false,
+  "fuente": "interior",
+  "cursos": [
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Martes de 15:30 a 17:15 y miércoles de 15:30 a 17:30",
+    "interes": "basica"
+   },
+   {
+    "curso": "Gastronomía",
+    "horario": "Lunes, miércoles y viernes de 14:30 a 17:00",
+    "interes": "gastronomia"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "CAPI Los Duendecitos (INAU)",
+  "depto": "Durazno",
+  "barrio": "Villa del Carmen",
+  "direccion": "R. de Angelis esq. A. Foucault",
+  "telefono": "43654089",
+  "discapacidad": false,
+  "fuente": "interior",
+  "cursos": [
+   {
+    "curso": "Gastronomía",
+    "horario": "Miércoles de 14:45 a 18:30",
+    "interes": "gastronomia"
+   },
+   {
+    "curso": "Corte y diseño",
+    "horario": "Martes de 13:00 a 15:30, jueves de 15:30 a 18:00 y viernes de 13:00 a 15:30",
+    "interes": "arte"
    }
   ]
  }
@@ -2630,10 +3661,14 @@ function buscar(opciones = {}) {
     ? `<span class="saltos-label">Saltar a</span>` + conItems.map((s) => `<a href="#${s.id}" style="--sec: ${COLORES[s.id][0]}; --sec-suave: ${COLORES[s.id][1]}"><span class="punto" aria-hidden="true"></span>${escapar(s.corto)}<span class="num">${cuenta(s)}</span></a>`).join("")
     : "";
 
+  const conDatosDeja = new Set([...ESPACIOS.map((s) => s.depto), ...OFERTA.map((o) => o.depto)]);
+  const avisoDeja = (meta === "escuela" || meta === "curso") && !conDatosDeja.has(depto)
+    ? `<div class="caja aviso-deja"><strong>Todavía no tenemos los cursos y talleres de ${escapar(depto)}.</strong> Por ahora cargamos los de Montevideo, Canelones, Artigas, Cerro Largo, Colonia, Durazno, Rivera y San José. Para ${escapar(depto)}, consultá el <a href="https://sig.anep.edu.uy/siganep" target="_blank" rel="noopener">mapa de centros de la ANEP</a> o llamá a la ANEP al <a href="tel:29007070">2900 7070</a>.</div>`
+    : "";
   const vacio = (meta === "escuela" || meta === "curso")
-    ? `Por ahora tenemos los cursos y talleres para personas adultas de Montevideo, Rivera y San José. Para otros departamentos, llamá a la ANEP al <a href="tel:29007070">2900 7070</a>.`
+    ? `Probá con otros temas.`
     : "Probá con otras respuestas.";
-  $("#lista").innerHTML = n === 0
+  $("#lista").innerHTML = avisoDeja + (n === 0
     ? `<div class="caja vacio">${vacio}</div>`
     : conItems.map((s) => `
       <section class="seccion" id="${s.id}" aria-labelledby="${s.id}-t" style="--sec: ${COLORES[s.id][0]}; --sec-suave: ${COLORES[s.id][1]}">
@@ -2641,7 +3676,7 @@ function buscar(opciones = {}) {
         ${s.id === "sec-carreras" ? `<p class="nota" style="margin:0">Tocá una carrera para ver de qué se trata y dónde se dicta. Los requisitos generales para anotarte están más abajo, en la sección de UTU.</p>` : ""}
         ${s.dir ? `<p class="nota" style="margin:0">Planes de todo el país. Para saber en qué centro se dicta cada uno, mirá el <a href="https://sig.anep.edu.uy/siganep" target="_blank" rel="noopener">mapa de centros de la ANEP</a>.</p>` : ""}
         <div class="grilla-tarjetas">${s.items.join("")}</div>
-      </section>`).join("");
+      </section>`).join(""));
 
   $("#busqueda").hidden = true;
   $("#resultados").hidden = false;
