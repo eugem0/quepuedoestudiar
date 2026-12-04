@@ -286,38 +286,29 @@
 // "soloAdultos: true" = se muestra solo si marcan "Busco opciones para personas adultas".
 const OFERTA = [
   // --- DATOS REALES: Dirección de Educación de Jóvenes y Adultos (DEJA). Fuente: anep.edu.uy/codicen/dsie/deja/oferta ---
-  { real: true, soloAdultos: true, nombre: "Educación para jóvenes y adultos", tipo: "ANEP · DEJA", docente: false, requiere: 0, intereses: [], depto: "Montevideo", barrio: "Cerro", centro: "Curso de Adultos Cerro", direccion: "Camino Cibils 4420 (en la Escuela 152)", telefono: "23141975", duracion: "[CONSULTAR]", turno: "17:30 a 21:30", abiertas: false, fechas: "", adultos: true },
-  { real: true, soloAdultos: true, nombre: "Educación para jóvenes y adultos", tipo: "ANEP · DEJA", docente: false, requiere: 0, intereses: [], depto: "Montevideo", barrio: "Aguada", centro: "Curso de Adultos Aguada", direccion: "Piedra Alta 1911 esq. Asunción (en la Escuela 31)", telefono: "29290791", duracion: "[CONSULTAR]", turno: "08:00 a 12:00 y 17:30 a 21:30", abiertas: false, fechas: "", adultos: true },
-  { real: true, soloAdultos: true, nombre: "Educación para jóvenes y adultos", tipo: "ANEP · DEJA", docente: false, requiere: 0, intereses: [], depto: "Montevideo", barrio: "Bella Vista", centro: "Curso de Adultos Bella Vista", direccion: "Suárez 2910 entre Asencio y Agraciada", telefono: "22044738", duracion: "[CONSULTAR]", turno: "08:00 a 12:00 y 16:00 a 21:00", abiertas: false, fechas: "", adultos: true },
-  { real: true, soloAdultos: true, nombre: "Educación para jóvenes y adultos", tipo: "ANEP · DEJA", docente: false, requiere: 0, intereses: [], depto: "Montevideo", barrio: "La Blanqueada", centro: "Curso de Adultos La Blanqueada", direccion: "Gral. Urquiza 3127 esq. Juanicó", telefono: "24825644", duracion: "[CONSULTAR]", turno: "14:00 a 20:30", abiertas: false, fechas: "", adultos: true },
-  { real: true, soloAdultos: true, nombre: "Educación para jóvenes y adultos", tipo: "ANEP · DEJA", docente: false, requiere: 0, intereses: [], depto: "Montevideo", barrio: "Unión", centro: "Curso de Adultos Unión", direccion: "Av. 8 de Octubre 3545 esq. Stagnero de Munar (en la Escuela 20)", telefono: "25088302", duracion: "[CONSULTAR]", turno: "17:30 a 21:00", abiertas: false, fechas: "", adultos: true },
-  { real: true, soloAdultos: true, nombre: "Educación para jóvenes y adultos", tipo: "ANEP · DEJA", docente: false, requiere: 0, intereses: [], depto: "Montevideo", barrio: "Villa García", centro: "Curso de Adultos Villa García", direccion: "Camino Maldonado (Ruta 8) km 21 (en la Escuela 157)", telefono: "22222073", duracion: "[CONSULTAR]", turno: "17:30 a 21:30", abiertas: false, fechas: "", adultos: true },
-  { real: true, soloAdultos: true, nombre: "Educación para jóvenes y adultos", tipo: "ANEP · DEJA", docente: false, requiere: 0, intereses: [], depto: "Montevideo", barrio: "Colón", centro: "Curso de Adultos Colón", direccion: "Av. Lezica 5722 esq. Raíz (en la Escuela 50/185)", telefono: "25252817", duracion: "[CONSULTAR]", turno: "17:30 a 21:30", abiertas: false, fechas: "", adultos: true },
-  { real: true, soloAdultos: true, nombre: "Educación para jóvenes y adultos", tipo: "ANEP · DEJA", docente: false, requiere: 0, intereses: [], depto: "Montevideo", barrio: "Piedras Blancas", centro: "Curso de Adultos Piedras Blancas", direccion: "Matilde Pacheco 4160 esq. Belloni (en la Escuela 66/329)", telefono: "22224113", duracion: "[CONSULTAR]", turno: "17:30 a 21:30", abiertas: false, fechas: "", adultos: true },
-  { real: true, soloAdultos: true, nombre: "Educación para jóvenes y adultos", tipo: "ANEP · DEJA", docente: false, requiere: 0, intereses: [], depto: "Montevideo", barrio: "Casavalle", centro: "Curso de Adultos Casavalle", direccion: "Gustavo Volpe 4950 (en la Escuela 178)", telefono: "22161681", duracion: "[CONSULTAR]", turno: "17:30 a 21:30", abiertas: false, fechas: "", adultos: true },
 ];
 
 // --- DATOS REALES: espacios educativos de la DEJA (planillas "Oferta Montevideo web" y "Oferta Interior 2026", ANEP).
-// Interior: planilla completa (archivo .xlsx). Montevideo: primeras 100 filas. Se excluyen cursos en INR e INISA (no abiertos al público) y cargos que no son cursos. ---
+// Interior: planilla completa (archivo .xlsx). Montevideo: planilla completa (archivo .xlsx). Se excluyen cursos en INR e INISA (no abiertos al público) y cargos que no son cursos. ---
 const ESPACIOS = [
  {
   "real": true,
   "espacio": true,
   "nombre": "ACSUC",
   "depto": "Montevideo",
-  "barrio": "Barrio de los Judíos",
-  "direccion": "Dr. Juan Carlos Patrón e Inca 1827",
+  "barrio": "Barrio de los Judios",
+  "direccion": "Doctor Juan Carlos Patrón e Inca 1827",
   "telefono": "22094765",
   "discapacidad": true,
   "cursos": [
    {
     "curso": "Panadería",
-    "horario": "Lunes, miércoles y viernes de 13:00 a 15:30",
+    "horario": "Lunes, Miércoles y Viernes de 13 a 15:30",
     "interes": "gastronomia"
    },
    {
     "curso": "Informática",
-    "horario": "Martes de 13:00 a 15:00 y jueves de 13:00 a 14:45",
+    "horario": "Martes de 13:00 a 15:00 y Jueves de 13:00 a 14:45",
     "interes": "tecnologia"
    },
    {
@@ -327,8 +318,13 @@ const ESPACIOS = [
    },
    {
     "curso": "Teatro",
-    "horario": "Martes de 15:00 a 17:00 y jueves de 13:30 a 15:15",
+    "horario": "Martes de 15:00 a 17:00 y Jueves de 13:30 a 15:15",
     "interes": "arte"
+   },
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Martes, Jueves y Viernes de 13:30 a 16:00",
+    "interes": "basica"
    }
   ]
  },
@@ -344,22 +340,22 @@ const ESPACIOS = [
   "cursos": [
    {
     "curso": "Belleza",
-    "horario": "Lunes, martes y viernes de 13:30 a 16:00",
+    "horario": "Lunes martes y viernes de 13:30 a 16",
     "interes": "belleza"
    },
    {
     "curso": "Teatro",
-    "horario": "Lunes de 13:30 a 15:30 y miércoles de 13:30 a 15:15",
+    "horario": "Lunes de 13:30 a 15:30 y Miércoles de 13:30 a 15:15",
     "interes": "arte"
    },
    {
     "curso": "Música",
-    "horario": "Martes de 10:30 a 12:30 y jueves de 10:30 a 12:15",
+    "horario": "Martes de 10:30 a 12:30 y Jueves de 10:30 a 12:15",
     "interes": "arte"
    },
    {
     "curso": "Corte y diseño",
-    "horario": "Lunes, miércoles y jueves de 13:30 a 16:00",
+    "horario": "Lunes, Miércoles y Jueves de 13:30 a 16:00",
     "interes": "arte"
    }
   ]
@@ -376,22 +372,22 @@ const ESPACIOS = [
   "cursos": [
    {
     "curso": "Clases con maestro/a",
-    "horario": "Lunes, martes y jueves de 14:30 a 17:00",
+    "horario": "Lunes, Martes y Jueves de 14:30 a 17:00",
     "interes": "basica"
    },
    {
     "curso": "Manualidades",
-    "horario": "Lunes de 10:30 a 12:30 y jueves de 10:30 a 12:15",
+    "horario": "Lunes de 10:30 a 12:30 y Jueves de 10:30 a 12:15",
     "interes": "arte"
    },
    {
     "curso": "Cuero",
-    "horario": "Lunes, martes y jueves de 10:30 a 13:00",
+    "horario": "Lunes, Martes y Jueves de 10:30 a 13:00",
     "interes": "arte"
    },
    {
     "curso": "Audiovisual",
-    "horario": "Martes de 10:30 a 12:30 y jueves de 16:15 a 18:00",
+    "horario": "Martes de 10:30 a 12:30 y jueves de 16:15 a 18 Hs",
     "interes": "tecnologia"
    }
   ]
@@ -402,23 +398,23 @@ const ESPACIOS = [
   "nombre": "Asociación Civil Amaneceres",
   "depto": "Montevideo",
   "barrio": "Reducto",
-  "direccion": "Millán 2822",
+  "direccion": "Millán 2832",
   "telefono": "22044546",
   "discapacidad": true,
   "cursos": [
    {
     "curso": "Clases con maestro/a",
-    "horario": "Lunes, miércoles y viernes de 13:30 a 16:00",
+    "horario": "Lunes, Miércoles y Viernes de 13:30 a 16:00",
     "interes": "basica"
    },
    {
     "curso": "Informática",
-    "horario": "Lunes, martes y jueves de 13:30 a 16:00",
+    "horario": "Lunes, Martes y Jueves de 13:30 a 16:00",
     "interes": "tecnologia"
    },
    {
     "curso": "Danza",
-    "horario": "Martes de 10:00 a 12:00 y viernes de 10:00 a 11:45",
+    "horario": "Martes de 10:00 a 12:00 y Viernes de 10:00 a 11:45",
     "interes": "arte"
    }
   ]
@@ -426,7 +422,7 @@ const ESPACIOS = [
  {
   "real": true,
   "espacio": true,
-  "nombre": "Asociación Civil Taita",
+  "nombre": "Asociación Civil TAITA",
   "depto": "Montevideo",
   "barrio": "Larrañaga",
   "direccion": "José Catalá 2250",
@@ -435,12 +431,12 @@ const ESPACIOS = [
   "cursos": [
    {
     "curso": "Clases con maestro/a",
-    "horario": "Lunes, martes y jueves de 9:30 a 12:00",
+    "horario": "Lunes, Martes y Jueves de 9:30 a 12:00",
     "interes": "basica"
    },
    {
     "curso": "Informática",
-    "horario": "Lunes de 13:30 a 16:00, jueves y viernes de 9:30 a 12:00",
+    "horario": "Lunes de 13:30 a 16:00, Jueves y Viernes de 9:30 a 12:00",
     "interes": "tecnologia"
    },
    {
@@ -455,24 +451,24 @@ const ESPACIOS = [
   "espacio": true,
   "nombre": "Asociación Procardias (PLENADI)",
   "depto": "Montevideo",
-  "barrio": "Barrio Sur",
+  "barrio": "Sur",
   "direccion": "Durazno 2025",
   "telefono": "24115050",
   "discapacidad": false,
   "cursos": [
    {
     "curso": "Clases con maestro/a",
-    "horario": "Lunes, miércoles y viernes de 13:30 a 16:00",
+    "horario": "Lunes, Miércoles y Viernes de 13:30 a 16:00",
     "interes": "basica"
    },
    {
     "curso": "Teatro",
-    "horario": "Lunes de 13:00 a 15:00 y viernes de 13:00 a 14:45",
+    "horario": "Lunes de 13:00 a 15:00 y Viernes de 13:00 a 14:45",
     "interes": "arte"
    },
    {
     "curso": "Manualidades",
-    "horario": "Martes de 13:00 a 15:00 y jueves de 13:00 a 14:45",
+    "horario": "Martes de 13:00 a 15:00 y Jueves de 13:00 a 14:45",
     "interes": "arte"
    }
   ]
@@ -489,17 +485,17 @@ const ESPACIOS = [
   "cursos": [
    {
     "curso": "Informática",
-    "horario": "Lunes, miércoles y viernes de 9:30 a 12:00",
+    "horario": "Lunes, miércoles y viernes, de 9:30 a 12:00",
     "interes": "tecnologia"
    },
    {
     "curso": "Audiovisual",
-    "horario": "Lunes, miércoles y viernes de 9:30 a 12:00",
+    "horario": "Lunes , miércoles y viernes de 9:30 a 12:00",
     "interes": "tecnologia"
    },
    {
     "curso": "Panadería",
-    "horario": "Lunes, martes y jueves de 9:30 a 12:00",
+    "horario": "Lunes, martes y jueves, de 9:30 a 12:00",
     "interes": "gastronomia"
    }
   ]
@@ -516,12 +512,12 @@ const ESPACIOS = [
   "cursos": [
    {
     "curso": "Clases con maestro/a",
-    "horario": "Lunes de 9:00 a 11:00 y viernes de 9:00 a 10:45",
+    "horario": "Lunes de 9:00 a 11:00 y Viernes de 9:00 a 10:45",
     "interes": "basica"
    },
    {
     "curso": "Corte y diseño",
-    "horario": "Miércoles de 9:00 a 11:00 y viernes de 9:00 a 10:45",
+    "horario": "Miércoles de 9:00 a 11:00 y Viernes de 9:00 a 10:45",
     "interes": "arte"
    }
   ]
@@ -538,7 +534,7 @@ const ESPACIOS = [
   "cursos": [
    {
     "curso": "Clases con maestro/a",
-    "horario": "Lunes, martes y miércoles de 9:30 a 12:00",
+    "horario": "Lunes, Martes y Miércoles de 9:30 a 12:00",
     "interes": "basica"
    },
    {
@@ -560,17 +556,17 @@ const ESPACIOS = [
   "cursos": [
    {
     "curso": "Clases con maestro/a",
-    "horario": "Martes de 17:00 a 19:00 y jueves de 17:00 a 18:45",
+    "horario": "Martes de 17:00 a 19:00 y Jueves de 17:00 a 18:45",
     "interes": "basica"
    },
    {
     "curso": "Huerta",
-    "horario": "Lunes de 14:00 a 16:00 y miércoles de 14:15 a 16:00",
+    "horario": "Lunes de 14 a 16 y miércoles de 14:15 a 16",
     "interes": "huerta"
    },
    {
     "curso": "Informática",
-    "horario": "Lunes de 15:00 a 17:00 y miércoles de 15:00 a 16:45",
+    "horario": "Lunes de 15:00 a17: hrs y Miércoles de 15:00 a 16:45",
     "interes": "tecnologia"
    }
   ]
@@ -581,7 +577,7 @@ const ESPACIOS = [
   "nombre": "CEIDI",
   "depto": "Montevideo",
   "barrio": "Prado",
-  "direccion": "Camino Castro 469",
+  "direccion": "Con. Castro 469",
   "telefono": "23053424",
   "discapacidad": true,
   "cursos": [
@@ -597,12 +593,12 @@ const ESPACIOS = [
    },
    {
     "curso": "Belleza",
-    "horario": "Martes y miércoles de 9:00 a 11:00",
+    "horario": "Martes y miércoles de 9:00 a 11",
     "interes": "belleza"
    },
    {
     "curso": "Informática",
-    "horario": "Miércoles de 9:00 a 11:00 y jueves de 13:30 a 15:15",
+    "horario": "Miércoles de 9:00 a 11:00 y Jueves 13:30 a 15:15",
     "interes": "tecnologia"
    }
   ]
@@ -619,22 +615,22 @@ const ESPACIOS = [
   "cursos": [
    {
     "curso": "Clases con maestro/a",
-    "horario": "Martes de 14:00 a 16:00 y jueves de 14:00 a 15:45",
+    "horario": "Martes 14 a 16 Jueves 14 a 15:45",
     "interes": "basica"
    },
    {
     "curso": "Expresión corporal",
-    "horario": "Lunes de 10:00 a 11:45 y viernes de 10:00 a 12:00",
+    "horario": "Lunes 10 a 11:45 y Viernes de 10 a 12",
     "interes": "arte"
    },
    {
     "curso": "Huerta",
-    "horario": "Lunes de 9:00 a 10:45 y miércoles de 9:00 a 11:00",
+    "horario": "Lunes de 9 a 10:45 y miércoles de 9 a 11",
     "interes": "huerta"
    },
    {
     "curso": "Música",
-    "horario": "Martes de 9:00 a 10:45 y viernes de 9:00 a 11:00",
+    "horario": "Martes 9 a 10:45 Viernes 9 a 11",
     "interes": "arte"
    }
   ]
@@ -644,34 +640,34 @@ const ESPACIOS = [
   "espacio": true,
   "nombre": "Centro Artigas",
   "depto": "Montevideo",
-  "barrio": "Jardines del Hipódromo",
+  "barrio": "Jardines del Hipodromo",
   "direccion": "Libia 3388",
-  "telefono": "",
+  "telefono": "2400002",
   "discapacidad": true,
   "cursos": [
    {
     "curso": "Informática",
-    "horario": "Lunes de 14:00 a 16:00 y miércoles de 14:00 a 15:45",
+    "horario": "Lunes 14 a 16 Miércoles 14 a 15:45",
     "interes": "tecnologia"
    },
    {
     "curso": "Danza",
-    "horario": "Martes de 10:00 a 12:00 y jueves de 10:00 a 11:45",
+    "horario": "Martes 10 a 12 Jueves 10:00 a 11:45",
     "interes": "arte"
    },
    {
     "curso": "Clases con maestro/a",
-    "horario": "Lunes, miércoles y viernes de 15:30 a 18:00",
+    "horario": "Lunes ,Miércoles y Viernes 15:30 a 18:00",
     "interes": "basica"
    },
    {
     "curso": "Música",
-    "horario": "Lunes, miércoles y viernes de 9:00 a 11:30",
+    "horario": "Lunes , Miércoles y Viernes de 9:00 a 11:30",
     "interes": "arte"
    },
    {
     "curso": "Huerta",
-    "horario": "Martes de 14:30 a 16:30 y jueves de 14:30 a 16:15",
+    "horario": "Martes 14:30 a 16:30 Jueves 14:30 a 16.15",
     "interes": "huerta"
    }
   ]
@@ -682,18 +678,18 @@ const ESPACIOS = [
   "nombre": "Centro Cultural Gallo Durán",
   "depto": "Montevideo",
   "barrio": "Manga",
-  "direccion": "Plaza Manga, Salón Gallo Durán (Av. de la Aljaba y Cipó)",
+  "direccion": "Plaza Manga, Salón Gallo durán Avda de la aljaba y Cipo S/N",
   "telefono": "099504195",
   "discapacidad": false,
   "cursos": [
    {
     "curso": "Clases con maestro/a",
-    "horario": "Lunes de 15:30 a 17:30 y miércoles de 15:30 a 17:15",
+    "horario": "Lunes de 15:30 a 17:30 miércoles de 15:30 a 17:15",
     "interes": "basica"
    },
    {
     "curso": "Peluquería y barbería",
-    "horario": "Miércoles de 15:30 a 17:15 y viernes de 15:30 a 17:30",
+    "horario": "Miércoles de 15:30 a 17:15 y Viernes de 15:30 a 17:30",
     "interes": "belleza"
    }
   ]
@@ -701,7 +697,7 @@ const ESPACIOS = [
  {
   "real": true,
   "espacio": true,
-  "nombre": "Centro Cultural Taroba",
+  "nombre": "Centro Cultural TAROBA",
   "depto": "Montevideo",
   "barrio": "Unión",
   "direccion": "Fray Bentos 3663",
@@ -710,17 +706,17 @@ const ESPACIOS = [
   "cursos": [
    {
     "curso": "Música",
-    "horario": "Lunes, martes y jueves de 13:00 a 15:30",
+    "horario": "Lunes , Martes y Jueves de 13:00 a 15:30",
     "interes": "arte"
    },
    {
     "curso": "Clases con maestro/a",
-    "horario": "Lunes, miércoles y viernes de 8:30 a 11:00",
+    "horario": "Lunes, Miércoles y Viernes de 8:30 a 11:00",
     "interes": "basica"
    },
    {
     "curso": "Huerta",
-    "horario": "Martes de 8:30 a 10:30 y jueves de 8:30 a 10:15",
+    "horario": "Martes de 8:30 a 10:30 y Jueves de 8:30 a 10:15",
     "interes": "huerta"
    },
    {
@@ -733,7 +729,7 @@ const ESPACIOS = [
  {
   "real": true,
   "espacio": true,
-  "nombre": "Centro de Referencia de Políticas Sociales (MIDES)",
+  "nombre": "Centro de Rerferencia de Políticas Sociales (MIDES)",
   "depto": "Montevideo",
   "barrio": "Casavalle",
   "direccion": "Aparicio Saravia 3250 esq. Azotea de Lima",
@@ -742,12 +738,12 @@ const ESPACIOS = [
   "cursos": [
    {
     "curso": "Clases con maestro/a",
-    "horario": "Lunes, miércoles y viernes de 13:30 a 16:00",
+    "horario": "Lunes, Miércoles y Viernes de 13:30 a 16:00",
     "interes": "basica"
    },
    {
     "curso": "Informática",
-    "horario": "Martes, miércoles y jueves de 13:30 a 16:00",
+    "horario": "Martes, miércoles y jueves de 13:30 a 16",
     "interes": "tecnologia"
    },
    {
@@ -769,22 +765,22 @@ const ESPACIOS = [
   "cursos": [
    {
     "curso": "Jardinería",
-    "horario": "Martes de 13:00 a 15:00 y jueves de 13:00 a 14:45",
+    "horario": "martes 13 a 15 jueves 13 a 14:45",
     "interes": "huerta"
    },
    {
     "curso": "Música",
-    "horario": "Lunes de 15:00 a 17:00 y viernes de 15:00 a 16:45",
+    "horario": "lunes 15 a 17 viernes 15 a 16:45",
     "interes": "arte"
    },
    {
     "curso": "Plástica",
-    "horario": "Miércoles de 9:00 a 11:00 y jueves de 9:00 a 10:45",
+    "horario": "miércoles 9 a 11 jueves 9 a 10:45",
     "interes": "arte"
    },
    {
     "curso": "Teatro",
-    "horario": "Martes de 15:00 a 17:00 y viernes de 15:00 a 16:45",
+    "horario": "martes 15 a 17 viernes 15 a 16:45",
     "interes": "arte"
    }
   ]
@@ -801,22 +797,22 @@ const ESPACIOS = [
   "cursos": [
    {
     "curso": "Clases con maestro/a",
-    "horario": "Lunes de 9:00 a 11:00 y miércoles de 9:00 a 10:45",
+    "horario": "Lunes de 9:00 a 11:00 y Miércoles de 9:00 a 10:45",
     "interes": "basica"
    },
    {
     "curso": "Belleza",
-    "horario": "Lunes de 13:00 a 15:00 y martes de 13:00 a 14:45",
+    "horario": "Lunes de 13:00 a 15:00 y Martes de 13:00 a 14:45",
     "interes": "belleza"
    },
    {
     "curso": "Danza",
-    "horario": "Miércoles de 10:00 a 12:00 y jueves de 10:00 a 11:45",
+    "horario": "Miércoles de 10 a 12 y jueves de 10 a 11:45",
     "interes": "arte"
    },
    {
     "curso": "Gastronomía",
-    "horario": "Lunes de 9:00 a 11:00 y miércoles de 9:00 a 10:45",
+    "horario": "Lunes de 9:00 a 11:00 y Miércoles de 9:00 a 10:45",
     "interes": "gastronomia"
    }
   ]
@@ -828,27 +824,27 @@ const ESPACIOS = [
   "depto": "Montevideo",
   "barrio": "Brazo Oriental",
   "direccion": "Juan José Quesada 3666",
-  "telefono": "24000302",
+  "telefono": "24000302 del 6180 al 6185",
   "discapacidad": true,
   "cursos": [
    {
     "curso": "Gastronomía",
-    "horario": "Martes, jueves y viernes de 13:30 a 16:00",
+    "horario": "Martes, Jueves y Viernes de 13:30 a 16:00",
     "interes": "gastronomia"
    },
    {
     "curso": "Manualidades",
-    "horario": "Miércoles de 13:30 a 15:30 y viernes de 13:30 a 15:15",
+    "horario": "Miércoles 13:30 a 15:30 Viernes 13:30 a 15:15",
     "interes": "arte"
    },
    {
     "curso": "Clases con maestro/a",
-    "horario": "Lunes de 10:00 a 12:00 y miércoles de 10:00 a 11:45",
+    "horario": "Lunes 10 a 12:00 Miércoles 10 a 11:45",
     "interes": "basica"
    },
    {
     "curso": "Teatro",
-    "horario": "Lunes de 13:30 a 15:30 y miércoles de 13:30 a 15:15",
+    "horario": "Lunes 13:30 a 15:30 Miércoles 13:30 a 15:15",
     "interes": "arte"
    }
   ]
@@ -865,7 +861,7 @@ const ESPACIOS = [
   "cursos": [
    {
     "curso": "Clases con maestro/a",
-    "horario": "Martes, miércoles y jueves de 14:00 a 16:30",
+    "horario": "Martes, Miércoles y Jueves de 14:00 a 16:30",
     "interes": "basica"
    }
   ]
@@ -882,27 +878,27 @@ const ESPACIOS = [
   "cursos": [
    {
     "curso": "Clases con maestro/a",
-    "horario": "Lunes, miércoles y viernes de 9:00 a 11:30",
+    "horario": "Lunes, Miércoles y Viernes de 9:00 a 11:30",
     "interes": "basica"
    },
    {
     "curso": "Gastronomía",
-    "horario": "Lunes de 9:00 a 11:00 y miércoles de 9:00 a 10:45",
+    "horario": "Lunes de 9:00 a 11:00 y Miércoles de 9:00 a 10:45",
     "interes": "gastronomia"
    },
    {
     "curso": "Carpintería",
-    "horario": "Lunes de 9:00 a 10:45 y viernes de 9:00 a 11:00",
+    "horario": "Lunes de 9:00 a 10:45 y Viernes de 9:00 a 11:00",
     "interes": "construccion"
    },
    {
     "curso": "Informática",
-    "horario": "Lunes de 9:00 a 11:00 y miércoles de 9:00 a 10:45",
+    "horario": "Lunes de 9:00 a 11:00 y Miércoles de 9:00 a 10:45",
     "interes": "tecnologia"
    },
    {
     "curso": "Peluquería",
-    "horario": "Lunes, miércoles y viernes de 9:00 a 11:30",
+    "horario": "Lunes, Miércoles y Viernes de 9:00 a 11:30",
     "interes": "belleza"
    }
   ]
@@ -913,23 +909,23 @@ const ESPACIOS = [
   "nombre": "Color Esperanza",
   "depto": "Montevideo",
   "barrio": "Villa Dolores",
-  "direccion": "José L. Osorio 1370",
+  "direccion": "José L Osorio 1370",
   "telefono": "26285179",
   "discapacidad": true,
   "cursos": [
    {
     "curso": "Clases con maestro/a",
-    "horario": "Lunes de 13:00 a 14:45 y jueves de 13:00 a 15:00",
+    "horario": "Lunes de 13:00 a 14:45 y Jueves de 13:00 a 15:00",
     "interes": "basica"
    },
    {
     "curso": "Manualidades",
-    "horario": "Martes y miércoles de 13:00 a 15:30 y jueves de 9:00 a 11:30",
+    "horario": "Martes y Miércoles de 13:00 a 15:30 y Jueves de 9:00 a 11:30",
     "interes": "arte"
    },
    {
     "curso": "Informática",
-    "horario": "Lunes de 13:00 a 15:00 y miércoles de 13:00 a 14:45",
+    "horario": "Lunes de 13:00 a 15:00 , Miércoles de 13:00 a 14:45",
     "interes": "tecnologia"
    }
   ]
@@ -937,126 +933,27 @@ const ESPACIOS = [
  {
   "real": true,
   "espacio": true,
-  "nombre": "Cooperativa Totem (Las Malvinas)",
+  "nombre": "COOPERATIVA TOTEM (Las Malvinas)",
   "depto": "Montevideo",
-  "barrio": "Nuevo París",
+  "barrio": "Nuevo Paris",
   "direccion": "Yugoslavia 1034",
   "telefono": "23585354",
   "discapacidad": false,
   "cursos": [
    {
     "curso": "Clases con maestro/a",
-    "horario": "Martes de 15:30 a 17:30 y jueves de 16:00 a 17:45",
+    "horario": "Martes de 15:30 a 17:30 y jueves de 16 a 17:45",
     "interes": "basica"
    },
    {
     "curso": "Peluquería y barbería",
-    "horario": "Lunes, miércoles y jueves de 14:30 a 17:00",
+    "horario": "Lunes, miércoles y jueves 14:30 a 17",
     "interes": "belleza"
    },
    {
     "curso": "Música",
-    "horario": "Lunes de 15:00 a 17:00 y miércoles de 15:00 a 16:45",
+    "horario": "Lunes 15 a 17 Miércoles 15 a 16:45",
     "interes": "arte"
-   }
-  ]
- },
- {
-  "real": true,
-  "espacio": true,
-  "nombre": "Cottolengo Femenino Don Orione",
-  "depto": "Montevideo",
-  "barrio": "Brazo Oriental",
-  "direccion": "Bvar. Artigas 4208",
-  "telefono": "22036988",
-  "discapacidad": true,
-  "cursos": [
-   {
-    "curso": "Clases con maestro/a",
-    "horario": "Lunes, jueves y viernes de 9:30 a 12:00",
-    "interes": "basica"
-   },
-   {
-    "curso": "Manualidades",
-    "horario": "Lunes de 9:30 a 11:30 y jueves de 9:30 a 11:15",
-    "interes": "arte"
-   },
-   {
-    "curso": "Música",
-    "horario": "Martes, jueves y viernes de 9:30 a 12:00",
-    "interes": "arte"
-   },
-   {
-    "curso": "Teatro",
-    "horario": "Martes, miércoles y jueves de 9:30 a 12:00",
-    "interes": "arte"
-   },
-   {
-    "curso": "Informática",
-    "horario": "Lunes, miércoles y jueves de 9:30 a 12:00",
-    "interes": "tecnologia"
-   },
-   {
-    "curso": "Corte y diseño",
-    "horario": "Martes, miércoles y jueves de 9:30 a 12:00",
-    "interes": "arte"
-   },
-   {
-    "curso": "Peluquería",
-    "horario": "Miércoles, jueves y viernes de 9:30 a 12:00",
-    "interes": "belleza"
-   }
-  ]
- },
- {
-  "real": true,
-  "espacio": true,
-  "nombre": "Cottolengo Don Orione Masculino",
-  "depto": "Montevideo",
-  "barrio": "Prado",
-  "direccion": "Av. de las Instrucciones 1115",
-  "telefono": "23550798",
-  "discapacidad": true,
-  "cursos": [
-   {
-    "curso": "Panadería",
-    "horario": "Martes, miércoles y jueves de 13:30 a 16:00",
-    "interes": "gastronomia"
-   },
-   {
-    "curso": "Huerta",
-    "horario": "Martes de 14:30 a 17:00, jueves de 13:30 a 16:00 y viernes de 14:30 a 17:00",
-    "interes": "huerta"
-   },
-   {
-    "curso": "Clases con maestro/a",
-    "horario": "Lunes, miércoles y viernes de 13:30 a 16:00",
-    "interes": "basica"
-   },
-   {
-    "curso": "Manualidades",
-    "horario": "Lunes de 13:30 a 15:30 y miércoles de 13:30 a 15:15",
-    "interes": "arte"
-   },
-   {
-    "curso": "Plástica",
-    "horario": "Martes de 12:15 a 14:00 y miércoles de 13:30 a 15:30",
-    "interes": "arte"
-   },
-   {
-    "curso": "Teatro",
-    "horario": "Lunes de 14:30 a 16:30 y viernes de 14:30 a 16:15",
-    "interes": "arte"
-   },
-   {
-    "curso": "Audiovisual",
-    "horario": "Martes de 14:30 a 17:00, jueves de 14:30 a 17:00 y viernes de 13:30 a 16:00",
-    "interes": "tecnologia"
-   },
-   {
-    "curso": "Informática",
-    "horario": "Miércoles de 13:30 a 15:30 y viernes de 13:30 a 15:15",
-    "interes": "tecnologia"
    }
   ]
  },
@@ -1072,12 +969,12 @@ const ESPACIOS = [
   "cursos": [
    {
     "curso": "Clases con maestro/a",
-    "horario": "Lunes de 13:30 a 15:15 y martes de 13:30 a 15:30",
+    "horario": "Lunes 13:30 a 15:15 Martes 13:30 a 15:30",
     "interes": "basica"
    },
    {
     "curso": "Manualidades",
-    "horario": "Lunes de 15:30 a 17:15 y martes de 15:30 a 17:30",
+    "horario": "Lunes 15:30 a 17:15 Martes: 15:30 a 17:30",
     "interes": "arte"
    }
   ]
@@ -1088,13 +985,13 @@ const ESPACIOS = [
   "nombre": "Cooperativa Iniciativa Latinoamericana",
   "depto": "Montevideo",
   "barrio": "Puntas de Manga",
-  "direccion": "Salón Comunitario Barrio Giráldez (Faros 6294 esq. Firmamento)",
-  "telefono": "22226201",
+  "direccion": "Salón Comunitario Barrio Giraldez ( FAROS 6294 esquina Firmamento)",
+  "telefono": "2222 6201",
   "discapacidad": false,
   "cursos": [
    {
     "curso": "Clases con maestro/a",
-    "horario": "Miércoles de 14:00 a 16:00 y viernes de 14:00 a 15:45",
+    "horario": "Miércoles 14 a 16 Viernes 14 a 15:45",
     "interes": "basica"
    }
   ]
@@ -1111,12 +1008,12 @@ const ESPACIOS = [
   "cursos": [
    {
     "curso": "Clases con maestro/a",
-    "horario": "Lunes, miércoles y viernes de 17:00 a 19:30",
+    "horario": "Lunes, miércoles y viernes 17 a 19:30",
     "interes": "basica"
    },
    {
     "curso": "Corte y diseño",
-    "horario": "Miércoles de 13:00 a 17:00 y sábado de 9:30 a 13:00",
+    "horario": "Miércoles 13 a 17 y Sábado de 09:30 a 13",
     "interes": "arte"
    }
   ]
@@ -1133,8 +1030,1213 @@ const ESPACIOS = [
   "cursos": [
    {
     "curso": "Gastronomía",
-    "horario": "Lunes, martes y viernes de 14:30 a 17:00",
+    "horario": "Lunes , Martes y Viernes de 14:30 a 17:00",
     "interes": "gastronomia"
+   },
+   {
+    "curso": "Corte y diseño",
+    "horario": "Martes de 14:30 a 16:30 y Jueves de 14:30a 16:15",
+    "interes": "arte"
+   },
+   {
+    "curso": "Teatro",
+    "horario": "Martes de 14:00 a 16:00 y Viernes de 14:00 a 15:45",
+    "interes": "arte"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "DINALI",
+  "depto": "Montevideo",
+  "barrio": "Prado",
+  "direccion": "Enrique Martínez 1055",
+  "telefono": "91302245",
+  "discapacidad": false,
+  "cursos": [
+   {
+    "curso": "Peluquería",
+    "horario": "Lunes ,miércoles de 16:30 a 18:45 y jueves de 9:00 a 12:00",
+    "interes": "belleza"
+   },
+   {
+    "curso": "Carpintería",
+    "horario": "Miércoles 9:00 a 12:00 , Jueves y Viernes de 17:00 a 19:15",
+    "interes": "construccion"
+   },
+   {
+    "curso": "Electricidad",
+    "horario": "Lunes de 9:30 a 11:30 y Viernes de 9:30 a 11:15",
+    "interes": "construccion"
+   },
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Lunes de 17:00 a 18:45 y Viernes de 17:00 a 19:00",
+    "interes": "basica"
+   },
+   {
+    "curso": "Informática",
+    "horario": "Lunes de 17:00 a 19:00 y Viernes de 17:00 a 18:45",
+    "interes": "tecnologia"
+   },
+   {
+    "curso": "Audiovisual",
+    "horario": "Lunes de 16:00 a 18:00 y Miércoles de 16:00 a 17:45",
+    "interes": "tecnologia"
+   },
+   {
+    "curso": "Teatro",
+    "horario": "Lunes de 16:00 a 18:00 y Miércoles de 16:00 a 17:45",
+    "interes": "arte"
+   },
+   {
+    "curso": "Música",
+    "horario": "Martes de 10:00 a 12:00 y Jueves de 10:00 a 11:45",
+    "interes": "arte"
+   },
+   {
+    "curso": "Ajedrez",
+    "horario": "Martes de 10:00 a 12:00 y Jueves de 10:00 a 11:45",
+    "interes": "arte"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "El Abrojo Sede Central",
+  "depto": "Montevideo",
+  "barrio": "Centro",
+  "direccion": "Soriano 1153",
+  "telefono": "29009123",
+  "discapacidad": false,
+  "cursos": [
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Lunes 10:00 a 12:00, Martes 10:00 a 11:45",
+    "interes": "basica"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "El Abrojo Casa Abierta",
+  "depto": "Montevideo",
+  "barrio": "Prado",
+  "direccion": "Basagoity 3922",
+  "telefono": "23058401",
+  "discapacidad": false,
+  "cursos": [
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Martes 14:30 a 16:30 y Jueves 14:30 a 16:15",
+    "interes": "basica"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Escuela 200 (Prado)",
+  "depto": "Montevideo",
+  "barrio": "Prado",
+  "direccion": "Ernesto Herrera 802",
+  "telefono": "23082809",
+  "discapacidad": true,
+  "cursos": [
+   {
+    "curso": "Música",
+    "horario": "Martes de 12:30 a 14:30 y Jueves 12:30 a 14:15",
+    "interes": "arte"
+   },
+   {
+    "curso": "Manualidades",
+    "horario": "Lunes de 9:00 a 11:00 y Jueves de 9:00 a 10:45",
+    "interes": "arte"
+   },
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Lunes de 12:30 a 14:30 y Viernes de 12:30 a 14:15",
+    "interes": "basica"
+   },
+   {
+    "curso": "Huerta",
+    "horario": "Lunes de 12:30 a 14:30 y Miércoles 12:30 a 14:15",
+    "interes": "huerta"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Escuela Roosevelt",
+  "depto": "Montevideo",
+  "barrio": "Prado",
+  "direccion": "Millán 4205",
+  "telefono": "96263702",
+  "discapacidad": true,
+  "cursos": [
+   {
+    "curso": "Teatro",
+    "horario": "Lunes 13 a 15:30 Miércoles 13 a 15 Viernes 13 a 16",
+    "interes": "arte"
+   },
+   {
+    "curso": "Corte y diseño",
+    "horario": "Lunes 13 a 15 Jueves 13 a 14:45",
+    "interes": "arte"
+   },
+   {
+    "curso": "Gastronomía",
+    "horario": "Martes 13 a 15 Miércoles 13 a 15:30 Jueves 13 a 16",
+    "interes": "gastronomia"
+   },
+   {
+    "curso": "Huerta",
+    "horario": "Miércoles de 9:30 a 11:30 y Viernes de 9:45 a 11:30",
+    "interes": "huerta"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Espacio Arapey",
+  "depto": "Montevideo",
+  "barrio": "Cerro",
+  "direccion": "Filipinas 4319",
+  "telefono": "23121644",
+  "discapacidad": true,
+  "cursos": [
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Lunes de 13:30 a 15:30 y miércoles de 13:30 a 15:15",
+    "interes": "basica"
+   },
+   {
+    "curso": "Gastronomía",
+    "horario": "Lunes de 15:30 a 17:30 y Martes de 15:30 a 17:15",
+    "interes": "gastronomia"
+   },
+   {
+    "curso": "Cuero",
+    "horario": "Miércoles de 15:30 a 17:30 y Viernes de 15:30 a 17:15",
+    "interes": "arte"
+   },
+   {
+    "curso": "Informática",
+    "horario": "Martes de 15:30 a 17:30 y Jueves de 15:30 a 17:15",
+    "interes": "tecnologia"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Escuela 384",
+  "depto": "Montevideo",
+  "barrio": "Sarandí",
+  "direccion": "Luis Batlle Berres y Camino de las Tropas",
+  "telefono": "23037203",
+  "discapacidad": false,
+  "cursos": [
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Lunes de 16:30 a 18:30 y Miércoles de 16:30 a 18:45",
+    "interes": "basica"
+   },
+   {
+    "curso": "Peluquería y barbería",
+    "horario": "Lunes, Miércoles y Viernes de 16:30 a 19:00",
+    "interes": "belleza"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Estación Esperanza",
+  "depto": "Montevideo",
+  "barrio": "Villa García/San Ildefonso",
+  "direccion": "Ruta 8km 20800",
+  "telefono": "22221010",
+  "discapacidad": true,
+  "cursos": [
+   {
+    "curso": "Carpintería",
+    "horario": "Lunes de 16:30 a 18:30 y Martes de 16:30 a 18:15",
+    "interes": "construccion"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "FUNDACIÓN MANANTIALES (Instrucciones)",
+  "depto": "Montevideo",
+  "barrio": "Puntas de Manga",
+  "direccion": "Av. De Las Instrucciones 4601",
+  "telefono": "24003400",
+  "discapacidad": true,
+  "cursos": [
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Martes 15:30 a 17:30 Jueves 15:15 a 17",
+    "interes": "basica"
+   },
+   {
+    "curso": "Panadería",
+    "horario": "Lunes 15:00 A 17:O0 y viernes 15:00 a 16:45",
+    "interes": "gastronomia"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Fundación Manantiales (Parque Rodó)",
+  "depto": "Montevideo",
+  "barrio": "Parque Rodó",
+  "direccion": "Br Artigas 1187",
+  "telefono": "24003400",
+  "discapacidad": true,
+  "cursos": [
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Martes de 14 a 15:45 y Jueves de 14:00 a16:00",
+    "interes": "basica"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Instituto de la Buena Voluntad",
+  "depto": "Montevideo",
+  "barrio": "Cerro",
+  "direccion": "China1748",
+  "telefono": "23111410",
+  "discapacidad": true,
+  "cursos": [
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Lunes, Miércoles y Viernes de 9:00 a 11:30",
+    "interes": "basica"
+   },
+   {
+    "curso": "Panadería",
+    "horario": "Martes de 9:00 a 11:00 y Jueves de 9:00 a 10:45",
+    "interes": "gastronomia"
+   },
+   {
+    "curso": "Manualidades",
+    "horario": "Martes de 9:00 a 11:00 y Jueves de 9:00 a 10:45",
+    "interes": "arte"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "La Fogonera",
+  "depto": "Montevideo",
+  "barrio": "Bella Italia",
+  "direccion": "Copernico 6146",
+  "telefono": "92903255",
+  "discapacidad": false,
+  "cursos": [
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Martes de 13:30 a 15:30 y Jueves de 13:30 a 15:15",
+    "interes": "basica"
+   },
+   {
+    "curso": "Peluquería y barbería",
+    "horario": "Jueves de 15:00 a 17:00 y viernes de 15:15 a 17 :00",
+    "interes": "belleza"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Margarita Uriarte",
+  "depto": "Montevideo",
+  "barrio": "Colón",
+  "direccion": "Cesar Mayo Gutiérrez 2555",
+  "telefono": "23209985",
+  "discapacidad": true,
+  "cursos": [
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Lunes, martes y miércoles 14:30 a 17",
+    "interes": "basica"
+   },
+   {
+    "curso": "Expresión corporal",
+    "horario": "Martes 14:30 a 16:30 Jueves 14:30 a 16:15",
+    "interes": "arte"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Movimiento Volpe",
+  "depto": "Montevideo",
+  "barrio": "Centro",
+  "direccion": "Soriano 1280",
+  "telefono": "29011042",
+  "discapacidad": false,
+  "cursos": [
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Lunes 14:15 a 16:15 Miércoles 14:15 a 16",
+    "interes": "basica"
+   },
+   {
+    "curso": "Audiovisual",
+    "horario": "Miércoles de 14:15 a 16:15 y Viernes de 14:15 a 16:00",
+    "interes": "tecnologia"
+   },
+   {
+    "curso": "Música",
+    "horario": "Miércoles 14:15 a 16:15 y Jueves 14:15 a 16",
+    "interes": "arte"
+   },
+   {
+    "curso": "Peluquería y barbería",
+    "horario": "Lunes, miércoles y jueves 14:15 a 16:45",
+    "interes": "belleza"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Plan Integración Socio-Habitaciónal Unión (Campo GALUSSO)",
+  "depto": "Montevideo",
+  "barrio": "La Unión",
+  "direccion": "José de Etchegaray 2287 esq. Molinos de la unión",
+  "telefono": "91461694",
+  "discapacidad": false,
+  "cursos": [
+   {
+    "curso": "Gastronomía",
+    "horario": "Martes 13:30 a 15:30 y Jueves de 13:30 a 15:15",
+    "interes": "gastronomia"
+   },
+   {
+    "curso": "Peluquería y barbería",
+    "horario": "Lunes de 13:30 a 15:30 y Miércoles de 13:30 a 15:15",
+    "interes": "belleza"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "PLEMU",
+  "depto": "Montevideo",
+  "barrio": "Ellauri",
+  "direccion": "Aparicio Saravia 4038",
+  "telefono": "22161988",
+  "discapacidad": false,
+  "cursos": [
+   {
+    "curso": "Manualidades",
+    "horario": "Martes de 14:00 a 16:00 y Jueves de 14:00 a 15:45",
+    "interes": "arte"
+   },
+   {
+    "curso": "Cuero",
+    "horario": "Lunes de 16:00 a 18:00 y Jueves de 16:00 a 17:45",
+    "interes": "arte"
+   },
+   {
+    "curso": "Peluquería",
+    "horario": "Martes de 14:15 a 16:15 y Jueves de 14:15 a 16:00",
+    "interes": "belleza"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Proyectos Educativos INAU",
+  "depto": "Montevideo",
+  "barrio": "Centro",
+  "direccion": "Yaguarón 1617",
+  "telefono": "29086062",
+  "discapacidad": false,
+  "cursos": [
+   {
+    "curso": "Panadería",
+    "horario": "Lunes de 13:30 a 15:30 y miércoles 13:30 a 15:15",
+    "interes": "gastronomia"
+   },
+   {
+    "curso": "Música",
+    "horario": "Lunes 13 a 15 y miércoles 13 a 14:45",
+    "interes": "arte"
+   },
+   {
+    "curso": "Corte y diseño",
+    "horario": "Martes 13:30 a 15:30 y miércoles 13:30 a 15:15",
+    "interes": "arte"
+   },
+   {
+    "curso": "Informática",
+    "horario": "Martes 13:30 a 15:30 y Jueves 13:30 a 15:15",
+    "interes": "tecnologia"
+   },
+   {
+    "curso": "Carpintería",
+    "horario": "Miércoles, Jueves y Viernes 13 a 15:30",
+    "interes": "construccion"
+   },
+   {
+    "curso": "Belleza",
+    "horario": "Lunes, martes y miércoles 13:30 a 16",
+    "interes": "belleza"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "PTI (Cerro)",
+  "depto": "Montevideo",
+  "barrio": "Cerro",
+  "direccion": "Haití 1590",
+  "telefono": "19508357",
+  "discapacidad": false,
+  "cursos": [
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Lunes, Miércoles y Viernes de 9:30 a 12:00",
+    "interes": "basica"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Salón Comunal Santo Domingo de Guzmán",
+  "depto": "Montevideo",
+  "barrio": "Santo Domingo de Guzmán",
+  "direccion": "Calle 1 Solar 21 esquina Caviglia",
+  "telefono": "94564850",
+  "discapacidad": false,
+  "cursos": [
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Lunes de 15:00 a 17:00 hs y jueves 15.00 a 16:45",
+    "interes": "basica"
+   },
+   {
+    "curso": "Manualidades",
+    "horario": "Lunes de 14:00 a 16:00 y Jueves de 14:00 a 15:45",
+    "interes": "arte"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "TACURU (Escuela de Oficios)",
+  "depto": "Montevideo",
+  "barrio": "Marconi",
+  "direccion": "Aparicio Saravia 3725",
+  "telefono": "22162502",
+  "discapacidad": false,
+  "cursos": [
+   {
+    "curso": "Fortalecimiento de lectura y escritura",
+    "horario": "Miércoles de 12:30 a 14:30 y Viernes de 12:30 a 14:15",
+    "interes": "basica"
+   },
+   {
+    "curso": "Cerámica",
+    "horario": "Martes de 12:30 a 14:30 y Jueves de 12:30 a 14:15",
+    "interes": "arte"
+   },
+   {
+    "curso": "Audiovisual",
+    "horario": "Miércoles de 13:00 a 15:00 y Viernes de 13:00 a 14:45",
+    "interes": "tecnologia"
+   },
+   {
+    "curso": "Música",
+    "horario": "Miércoles de 13:00 a 15:00 y Viernes de 13:00 a 14:45",
+    "interes": "arte"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Teatro de Verano Punta de Rieles",
+  "depto": "Montevideo",
+  "barrio": "Punta de Rieles",
+  "direccion": "Ruta 8 Km 13.",
+  "telefono": "98325012",
+  "discapacidad": false,
+  "cursos": [
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Martes de 14 a 16 y viernes de 16 a 17:45",
+    "interes": "basica"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Portal Amarillo (Centro Diurno)",
+  "depto": "Montevideo",
+  "barrio": "Belvedere",
+  "direccion": "Carlos María de Pena 5101",
+  "telefono": "23091024",
+  "discapacidad": true,
+  "cursos": [
+   {
+    "curso": "Música",
+    "horario": "Lunes de 13:00 a 14:45 y Miércoles de 09:00 a 11:00",
+    "interes": "arte"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "QUELAVI",
+  "depto": "Montevideo",
+  "barrio": "Paso de la Arena",
+  "direccion": "Cno. Tomkinson 2463",
+  "telefono": "23123413",
+  "discapacidad": true,
+  "cursos": [
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Lunes , Miércoles y Viernes de 9:30 a 12:00",
+    "interes": "basica"
+   },
+   {
+    "curso": "Panadería",
+    "horario": "Lunes de 12:45 a 14:30 y Miércoles 13:00 a 15:00",
+    "interes": "gastronomia"
+   },
+   {
+    "curso": "Peluquería y barbería",
+    "horario": "Martes, Jueves y Viernes de 9:30 a 12:00",
+    "interes": "belleza"
+   },
+   {
+    "curso": "Corte y diseño",
+    "horario": "Lunes de 9:30 a 11:30 y Miércoles 9:30 a 11:15",
+    "interes": "arte"
+   },
+   {
+    "curso": "Huerta",
+    "horario": "Lunes de 13:00 a 15:00 y Viernes de 13:00 a 14:45",
+    "interes": "huerta"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Obra Ecuménica",
+  "depto": "Montevideo",
+  "barrio": "Borro",
+  "direccion": "Orisini Bertani 5397",
+  "telefono": "22162030",
+  "discapacidad": false,
+  "cursos": [
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Martes, Miércoles y Jueves de 9:00 a 11:30",
+    "interes": "basica"
+   },
+   {
+    "curso": "Peluquería y barbería",
+    "horario": "Lunes de 9:00 a 11:00 y Martes de 9:00 a 10:45",
+    "interes": "belleza"
+   },
+   {
+    "curso": "Expresión corporal",
+    "horario": "Martes de 14:30 a 16:30 y Miércoles de 15:30 a 17:15",
+    "interes": "arte"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "SACUDE",
+  "depto": "Montevideo",
+  "barrio": "Casavalle",
+  "direccion": "Los Ángeles 5340M",
+  "telefono": "22260149",
+  "discapacidad": false,
+  "cursos": [
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Lunes, Martes y Viernes de 17:30 a 20:00",
+    "interes": "basica"
+   },
+   {
+    "curso": "Gastronomía",
+    "horario": "Martes, Miércoles y Jueves de 17:00 a 19:30",
+    "interes": "gastronomia"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Villa Centauro",
+  "depto": "Montevideo",
+  "barrio": "Eje Ruta 8. Villa Garcia",
+  "direccion": "Ruta 8 km 18.600 Parada N° 14 Salón Barrios Unidos.Sobre la ruta, esq. Laurelino Vázquez.",
+  "telefono": "22221512",
+  "discapacidad": false,
+  "cursos": [
+   {
+    "curso": "Informática",
+    "horario": "Martes de 10:00 a 11:45 y Miércoles de 13:30 a 15:30",
+    "interes": "tecnologia"
+   },
+   {
+    "curso": "Expresión corporal",
+    "horario": "Lunes de 10:00 a 11:45 y Jueves de 10:00 a 12:00",
+    "interes": "arte"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Centro DEJA N.º 1 (Curso de Adultos Cerro)",
+  "depto": "Montevideo",
+  "barrio": "Cerro",
+  "direccion": "Cno. Cibils 4420. esq. San Fuentes. En local de las Escuelas 152/303",
+  "telefono": "23141975",
+  "discapacidad": false,
+  "cursos": [
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Lunes 17:30 a 20:00 Martes 17:30 a 19:45 y Jueves de 17:30 a 19:30",
+    "interes": "basica"
+   },
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Martes 17:30 a 19:45. Miércoles 17:30 a 20:00 y Viernes 17:30 a 19:30",
+    "interes": "basica"
+   },
+   {
+    "curso": "Belleza",
+    "horario": "Martes, Jueves y Viernes 17:30 a 19:45",
+    "interes": "belleza"
+   },
+   {
+    "curso": "Peluquería y barbería",
+    "horario": "Lunes, martes y miercoles de 17:30 a 19:45",
+    "interes": "belleza"
+   },
+   {
+    "curso": "Informática",
+    "horario": "Lunes 17:30 a 20:00 Martes 17:30 a 19:45 y Jueves de 19:30 a 21:30",
+    "interes": "tecnologia"
+   },
+   {
+    "curso": "Panadería",
+    "horario": "Lunes , Martes y Jueves 17:30 a 19:45",
+    "interes": "gastronomia"
+   },
+   {
+    "curso": "Corte y diseño",
+    "horario": "Lunes y Jueves 18:00 a 20:30, Martes 18:00 a 19:45",
+    "interes": "arte"
+   },
+   {
+    "curso": "Electricidad",
+    "horario": "Lunes, Martes y Viernes de 17:30 a 19:45",
+    "interes": "construccion"
+   },
+   {
+    "curso": "Teatro",
+    "horario": "Martes 18:00 a 19:45, Miércoles 18:00 a 20:30, Viernes 17:30 a 19:45",
+    "interes": "arte"
+   },
+   {
+    "curso": "Gastronomía",
+    "horario": "Lunes, Martes y Viernes de 17:30 a 19:45",
+    "interes": "gastronomia"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Centro DEJA N.º 2 (Curso de Adultos Aguada)",
+  "depto": "Montevideo",
+  "barrio": "Aguada",
+  "direccion": "Piedra Alta 1911 esq. Asunción",
+  "telefono": "29290791",
+  "discapacidad": false,
+  "cursos": [
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Lunes, miércoles y Viernes de 8:00 a 10:15",
+    "interes": "basica"
+   },
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Martes 17:30 a 20, miércoles 18 a 20 y viernes 18 a 20:15",
+    "interes": "basica"
+   },
+   {
+    "curso": "Audiovisual",
+    "horario": "Lunes 18 a 20:45, jueves 18:00 a 20, viernes 18 a 20",
+    "interes": "tecnologia"
+   },
+   {
+    "curso": "Informática",
+    "horario": "Lunes, Martes y miércoles 8:00 a 10:15",
+    "interes": "tecnologia"
+   },
+   {
+    "curso": "Informática",
+    "horario": "Lunes, martes y Miercoles de 17:30 a 19:45",
+    "interes": "tecnologia"
+   },
+   {
+    "curso": "Gastronomía",
+    "horario": "martes, miércoles y viernes 9:15 a 11:30",
+    "interes": "gastronomia"
+   },
+   {
+    "curso": "Panadería",
+    "horario": "lunes 18 a 20:45, martes 18:30 a 20:30 miércoles 18 a 20",
+    "interes": "gastronomia"
+   },
+   {
+    "curso": "Corte y diseño",
+    "horario": "lunes, miércoles y viernes 9:00 a 11:15",
+    "interes": "arte"
+   },
+   {
+    "curso": "Música",
+    "horario": "martes 9:30 a 11:45, jueves 8:30 a 10:45 vienres 9:00 a 11:15",
+    "interes": "arte"
+   },
+   {
+    "curso": "Belleza",
+    "horario": "martes y jueves 18:30 a 21 y viernes 18:30 a 20:15",
+    "interes": "belleza"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Centro DEJA N.º 3 (Curso de Adultos Bella Vista)",
+  "depto": "Montevideo",
+  "barrio": "Bella Vista",
+  "direccion": "Joaquín Suárez 2910 entre Ascencio y Agraciada",
+  "telefono": "22044738",
+  "discapacidad": false,
+  "cursos": [
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Martes, Jueves y Viernes 9:30 a 11:45",
+    "interes": "basica"
+   },
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Martes, miercoles y viernes 17:30 a 19:45",
+    "interes": "basica"
+   },
+   {
+    "curso": "Panadería",
+    "horario": "Lunes, miercoles y viernes de 17:30 a 19:45",
+    "interes": "gastronomia"
+   },
+   {
+    "curso": "Audiovisual",
+    "horario": "Lunes, miércoles y viernes 9:00 a 11:15",
+    "interes": "tecnologia"
+   },
+   {
+    "curso": "Ajedrez",
+    "horario": "Lunes, miércoles y viernes 17:30 a 19:45",
+    "interes": "arte"
+   },
+   {
+    "curso": "Manualidades",
+    "horario": "Lunes, miércoles y viernes 8:30 a 10:45",
+    "interes": "arte"
+   },
+   {
+    "curso": "Corte y diseño",
+    "horario": "Lunes, miércoles y viernes 17:30 a 19:45",
+    "interes": "arte"
+   },
+   {
+    "curso": "Belleza",
+    "horario": "Lunes, miércoles y viernes 9:30 a 11:45",
+    "interes": "belleza"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Centro DEJA N.º 4 (Curso de Adultos La Blanqueada)",
+  "depto": "Montevideo",
+  "barrio": "La Blanqueada",
+  "direccion": "Gral. Urquiza 3127 esq. Juanicó",
+  "telefono": "24825644",
+  "discapacidad": false,
+  "cursos": [
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Lunes y viernes 15:30 a 18:00, miércoles 17:15 a 19:00",
+    "interes": "basica"
+   },
+   {
+    "curso": "Lengua de señas",
+    "horario": "Martes 15:00 a 17:30, Jueves 14:30 a 17:30 y viernes 16:00 a 17:45",
+    "interes": "arte"
+   },
+   {
+    "curso": "Lengua de señas",
+    "horario": "Lunes 18:30 a 20:15, Martes 17:15 a 20:30 y jueves 18:45 a 20:30",
+    "interes": "arte"
+   },
+   {
+    "curso": "Manualidades",
+    "horario": "Martes de 14:00 a 16:30,jueves de 14:00 a 15:45 y viernes de 14:00 a 16:30",
+    "interes": "arte"
+   },
+   {
+    "curso": "Informática",
+    "horario": "Lunes y viernes 14:00 a 16:00 y jueves 15:15 a 18:00",
+    "interes": "tecnologia"
+   },
+   {
+    "curso": "Cuero",
+    "horario": "Lunes 15:00 a 17:15 martes 15:00 a 17:15 y viernes 16:45 a 19:00",
+    "interes": "arte"
+   },
+   {
+    "curso": "Manualidades",
+    "horario": "Martes y viernes 14:00 a 16:30 y Jueves 14:00 a 15:45",
+    "interes": "arte"
+   },
+   {
+    "curso": "Electricidad",
+    "horario": "Lunes 18:30 a 19:45, martes 16:00 a 18:45 y jueves 16:00 a 18:45",
+    "interes": "construccion"
+   },
+   {
+    "curso": "Comunicación",
+    "horario": "Lunes, miércoles y viernes 16:15 a 18:30",
+    "interes": "tecnologia"
+   },
+   {
+    "curso": "Teatro",
+    "horario": "Miercoles de 16 a 18:30 jueves de 16 a 18:30 y viernes de 16:45 a 18:30",
+    "interes": "arte"
+   },
+   {
+    "curso": "Carpintería",
+    "horario": "Lunes 16:00 a 18:00, miércoles 15:30 a 18:00 y viernes 16:30 a 18:45",
+    "interes": "construccion"
+   },
+   {
+    "curso": "Corte y diseño",
+    "horario": "Miércoles, jueves y viernes 16:15 a 18:30",
+    "interes": "arte"
+   },
+   {
+    "curso": "Gastronomía",
+    "horario": "Miércoles, jueves y viernes 16:30 a 18:45",
+    "interes": "gastronomia"
+   },
+   {
+    "curso": "Ajedrez",
+    "horario": "Lunes, miércoles y viernes 14:30 a 16:45",
+    "interes": "arte"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Centro DEJA N.º 5 (Curso de Adultos Unión)",
+  "depto": "Montevideo",
+  "barrio": "Unión",
+  "direccion": "Av. 8 de Octubre 3545 esq. Ma. Stagnero de Munar. En el local de la Escuela 20.",
+  "telefono": "25088302",
+  "discapacidad": false,
+  "cursos": [
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Lunes 17:30 a 20:00, martes 17:30 a 19:45 y jueves 17:30 a 19:30",
+    "interes": "basica"
+   },
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Martes 17:30 a 19:45, Miércoles 17:30 a 20:00 y viernes 17::30 a 19:30",
+    "interes": "basica"
+   },
+   {
+    "curso": "Informática",
+    "horario": "Martes, miércoles y jueves 17:30 a 19:45",
+    "interes": "tecnologia"
+   },
+   {
+    "curso": "Fortalecimiento de lectura y escritura",
+    "horario": "Martes de 17:30 a 19:45, jueves de 17:30 a 20 y viernes de 17:30 a 19:30",
+    "interes": "basica"
+   },
+   {
+    "curso": "Fortalecimiento lógico-matemático",
+    "horario": "Lunes de 17:30 a 19:30 martes de 17:30 a 19:45 y viernes de 17:30 a 20",
+    "interes": "basica"
+   },
+   {
+    "curso": "Música",
+    "horario": "Martes 17:30 a 19:45, Miércoles 17:30 a 20:00 y viernes 17::30 a 19:30",
+    "interes": "arte"
+   },
+   {
+    "curso": "Belleza",
+    "horario": "Lunes 19:00 a 21:00, Martes 17:30 a 19:45 y Jueves 17:30 a 20:00",
+    "interes": "belleza"
+   },
+   {
+    "curso": "Manualidades",
+    "horario": "Lunes 17:30 a 20:00, Martes 18:00 a 19:45 y miércoles 17:30 a 20:00",
+    "interes": "arte"
+   },
+   {
+    "curso": "Corte y diseño",
+    "horario": "Lunes 17:30 a 20:00, martes 17:30 a 19:45 y jueves 17:30 a 19:30",
+    "interes": "arte"
+   },
+   {
+    "curso": "Teatro",
+    "horario": "Lunes y jueves 18:00 a 20:30 y Martes 18:00 a 19:45",
+    "interes": "arte"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Centro DEJA N.º 6 (Curso de Adultos Villa García)",
+  "depto": "Montevideo",
+  "barrio": "Villa García",
+  "direccion": "Cmno Maldonado (Ruta 8) Km 21 (Escuela Nº 157)",
+  "telefono": "22222073",
+  "discapacidad": false,
+  "cursos": [
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Lunes miercoles y jueves de 1745 a 20",
+    "interes": "basica"
+   },
+   {
+    "curso": "Fortalecimiento de lectura y escritura",
+    "horario": "Martes , jueves y viernes 1745 a 20",
+    "interes": "basica"
+   },
+   {
+    "curso": "Manualidades",
+    "horario": "Lun mierc y jueves de 1745 a 20",
+    "interes": "arte"
+   },
+   {
+    "curso": "Cuero",
+    "horario": "Martes y viernes 20 a 21:30",
+    "interes": "arte"
+   },
+   {
+    "curso": "Lengua de señas",
+    "horario": "Martes 18.30 a 21 mierc 18.30 a 21.15, jueves 18.30 a 20",
+    "interes": "arte"
+   },
+   {
+    "curso": "Informática",
+    "horario": "Lunes jueves y viernes 17.45 a 20",
+    "interes": "tecnologia"
+   },
+   {
+    "curso": "Corte y diseño",
+    "horario": "Miércoles 1945 a 21.30 jueves y viernes 17.30 a 20",
+    "interes": "arte"
+   },
+   {
+    "curso": "Corte y diseño",
+    "horario": "Lunes 17.30 a 20 martes 17.30 a 19.45, miércoles 17.30 a 19.30",
+    "interes": "arte"
+   },
+   {
+    "curso": "Panadería",
+    "horario": "Martes 18.00 a 20.15 jueves 18 a 20 viernes 18.00 a 20.30",
+    "interes": "gastronomia"
+   },
+   {
+    "curso": "Peluquería y barbería",
+    "horario": "Martes jueves y viernes 17:45 a 20",
+    "interes": "belleza"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Centro DEJA N.º 7 (Curso de Adultos Colón)",
+  "depto": "Montevideo",
+  "barrio": "Colón",
+  "direccion": "Lezica 5722 esq. Eduardo Raíz. En el local de la Escuela 50/185",
+  "telefono": "23200434",
+  "discapacidad": false,
+  "cursos": [
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Lunes 17.45 a 20.00 martes y jueves 17.30 a 19.45",
+    "interes": "basica"
+   },
+   {
+    "curso": "Música",
+    "horario": "Lunes, Miercoles y Juves de 17:30 a 19:45 Hs",
+    "interes": "arte"
+   },
+   {
+    "curso": "Belleza",
+    "horario": "Martes 17:30 a 20:45 jueves 17:45 a 20 viernes 20 a 21:15",
+    "interes": "belleza"
+   },
+   {
+    "curso": "Panadería",
+    "horario": "Lunes 17:45 a 20.00 miercoles y viernes 1730 a 1945",
+    "interes": "gastronomia"
+   },
+   {
+    "curso": "Corte y diseño",
+    "horario": "Lunes 17:45 a 20.00 miercoles y viernes 1730 a 1945",
+    "interes": "arte"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Centro DEJA N.º 8 (Curso de Adultos Piedras Blancas)",
+  "depto": "Montevideo",
+  "barrio": "Piedras Blancas",
+  "direccion": "Matilde Pacheco 4160 esq. Av. José Belloni En Escuela 66/329",
+  "telefono": "22224113",
+  "discapacidad": false,
+  "cursos": [
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Lunes 18 a20.45, miércoles 18 a 20.30, viernes 18 a 19.30",
+    "interes": "basica"
+   },
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Martes 18 a 20.45, jueves 18 a 20.30, viernes 18 a 19,30",
+    "interes": "basica"
+   },
+   {
+    "curso": "Peluquería y barbería",
+    "horario": "Lunes 18 a 20.45, miércoles 18 a 20.30, viernes 18 a 19.30",
+    "interes": "belleza"
+   },
+   {
+    "curso": "Gastronomía",
+    "horario": "Martes 18 a 20.45 miercoles 18 a 2030 viernes 18 a 19.30",
+    "interes": "gastronomia"
+   },
+   {
+    "curso": "Corte y diseño",
+    "horario": "Lunes 18 a 2045 jueves 18 a 20 viernes 18 a 20",
+    "interes": "arte"
+   },
+   {
+    "curso": "Informática",
+    "horario": "Lunes 18 a 2045 jueves 18 a 2030 viernes 18 a 19.30",
+    "interes": "tecnologia"
+   },
+   {
+    "curso": "Música",
+    "horario": "martes de 18 a 19:30 y Viernes 18 a 19:30",
+    "interes": "arte"
+   },
+   {
+    "curso": "Panadería",
+    "horario": "Miércoles de 18 a 19:30 y viernes de 18 a 19:30",
+    "interes": "gastronomia"
+   },
+   {
+    "curso": "Ajedrez",
+    "horario": "Martes de 18 a 19:30 y viernes de 18 a 19:30",
+    "interes": "arte"
+   }
+  ]
+ },
+ {
+  "real": true,
+  "espacio": true,
+  "nombre": "Centro DEJA N.º 9 (Curso de Adultos Casavalle)",
+  "depto": "Montevideo",
+  "barrio": "Casavalle",
+  "direccion": "Avda. Gustavo Volpe 4950 . En el local de la Escuela Nº 178",
+  "telefono": "22161681",
+  "discapacidad": false,
+  "cursos": [
+   {
+    "curso": "Clases con maestro/a",
+    "horario": "Martes 18:30 a 20:30 miercoles 18:00 a 20:45 jueves 18:00 a 20:00",
+    "interes": "basica"
+   },
+   {
+    "curso": "Belleza",
+    "horario": "Martes 1730 a 20 jueves 18 a 20 viernes 1915 a 21:30",
+    "interes": "belleza"
+   },
+   {
+    "curso": "Informática",
+    "horario": "Lunes 19 a 2115 miercoles 1730 a 20 viernes 1930 a 2130",
+    "interes": "tecnologia"
+   },
+   {
+    "curso": "Peluquería y barbería",
+    "horario": "lunes 1730 a 20.30 miercoles 1730 a 1930 jueves 1730 a 1915",
+    "interes": "belleza"
+   },
+   {
+    "curso": "Música",
+    "horario": "Lunes 1730 a 1945 miercoles 1730 a 1945 jueves 1730 a 1930",
+    "interes": "arte"
+   },
+   {
+    "curso": "Panadería",
+    "horario": "Martes, miércoles y jueves de 17:30 a 19:45",
+    "interes": "gastronomia"
+   },
+   {
+    "curso": "Corte y diseño",
+    "horario": "Martes 1730 a 1945 jueves 18 a 20 viernes 1730 a 20",
+    "interes": "arte"
    }
   ]
  },
@@ -1390,7 +2492,7 @@ const ESPACIOS = [
  {
   "real": true,
   "espacio": true,
-  "nombre": "CHACRA (ANEXO)",
+  "nombre": "Chacra (Anexo)",
   "depto": "Artigas",
   "barrio": "Pintado Grande",
   "direccion": "Pintado Grande: Ruta 30 Km 141",
@@ -2688,7 +3790,7 @@ const ESPACIOS = [
  {
   "real": true,
   "espacio": true,
-  "nombre": "CHACRA (ANEXO)",
+  "nombre": "Chacra (Anexo)",
   "depto": "Paysandú",
   "barrio": "Paysandú",
   "direccion": "Av. San Martín esq. Joaquín Suárez",
@@ -2841,7 +3943,7 @@ const ESPACIOS = [
  {
   "real": true,
   "espacio": true,
-  "nombre": "CENTRO DEJA RIVERA",
+  "nombre": "Centro DEJA Rivera",
   "depto": "Rivera",
   "barrio": "Rivera",
   "direccion": "Figueroa N°565",
@@ -2881,7 +3983,7 @@ const ESPACIOS = [
   "espacio": true,
   "nombre": "APADIR",
   "depto": "Rivera",
-  "barrio": "RIVERA",
+  "barrio": "Rivera",
   "direccion": "Avda. Pte . F Giró 1864",
   "telefono": "46220747",
   "discapacidad": true,
@@ -2914,7 +4016,7 @@ const ESPACIOS = [
   "espacio": true,
   "nombre": "Servicio de Salud Mental ( ASSE)",
   "depto": "Rivera",
-  "barrio": "RIVERA",
+  "barrio": "Rivera",
   "direccion": "Pte Viera s/n",
   "telefono": "46223307",
   "discapacidad": false,
@@ -2937,7 +4039,7 @@ const ESPACIOS = [
   "espacio": true,
   "nombre": "Clínica Escuela Esperanza",
   "depto": "Rivera",
-  "barrio": "RIVERA",
+  "barrio": "Rivera",
   "direccion": "Artigas 604",
   "telefono": "46228808",
   "discapacidad": true,
@@ -2960,7 +4062,7 @@ const ESPACIOS = [
   "espacio": true,
   "nombre": "Asociación Down (Discapacidad)",
   "depto": "Rivera",
-  "barrio": "RIVERA",
+  "barrio": "Rivera",
   "direccion": "Artigas 328",
   "telefono": "46248904",
   "discapacidad": true,
@@ -2988,7 +4090,7 @@ const ESPACIOS = [
   "espacio": true,
   "nombre": "Grupo AYUDAR CREER ( Discapacidad)",
   "depto": "Rivera",
-  "barrio": "RIVERA",
+  "barrio": "Rivera",
   "direccion": "Juan MANUEL blanes 2250",
   "telefono": "46235183",
   "discapacidad": true,
@@ -3006,7 +4108,7 @@ const ESPACIOS = [
   "espacio": true,
   "nombre": "Grupo AYUDAR CREER (Discapacidad)",
   "depto": "Rivera",
-  "barrio": "RIVERA",
+  "barrio": "Rivera",
   "direccion": "Juan MANUEL blanes 2250",
   "telefono": "",
   "discapacidad": true,
@@ -3098,7 +4200,7 @@ const ESPACIOS = [
   "espacio": true,
   "nombre": "Escuela Nro 156",
   "depto": "Rivera",
-  "barrio": "RIVERA",
+  "barrio": "Rivera",
   "direccion": "Martinez Camargo 2506",
   "telefono": "",
   "discapacidad": false,
@@ -3265,7 +4367,7 @@ const ESPACIOS = [
  {
   "real": true,
   "espacio": true,
-  "nombre": "CENTRO DEJA SAN JOSÉ",
+  "nombre": "Centro DEJA San José",
   "depto": "San José",
   "barrio": "San José de Mayo",
   "direccion": "Di Martino 430",
