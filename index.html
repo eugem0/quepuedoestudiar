@@ -142,6 +142,15 @@
   .saltos .num { background: var(--sec-suave) !important; color: var(--sec) !important; }
   @media (max-width: 600px) { .seccion { margin: 0 -8px; padding: 16px 12px; } }
   @media (min-width: 900px) { .seccion { padding: 28px; } }
+  .filtros { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+  .fila-filtros { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .fila-label { font-size: 13px; font-weight: 700; color: var(--texto3); margin-right: 2px; }
+  .filtro { min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--borde-campo); background: #fff; color: var(--tinta); font: inherit; font-size: 14px; cursor: pointer; }
+  .filtro:hover { border-color: var(--acento); }
+  .filtro.activo { background: var(--tinta); border-color: var(--tinta); color: #fff; font-weight: 700; }
+  .filtro.tema.activo { background: var(--acento); border-color: var(--acento); }
+  .filtro.limpiar { border-style: dashed; color: var(--texto2); }
+  .filtro:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
   [hidden] { display: none !important; }
 </style>
 </head>
@@ -255,6 +264,7 @@
     <div>
       <h1 id="titulo-resultados" tabindex="-1" style="font-size: 26px"></h1>
       <div class="resumen" id="resumen"></div>
+      <div class="filtros" id="filtros"></div>
       <p class="nota">Toda la información viene de páginas públicas de la ANEP. ¿Buscás un centro cerca? Mirá el <a href="https://sig.anep.edu.uy/siganep" target="_blank" rel="noopener">mapa de centros de la ANEP (SIGANEP)</a>.</p>
     </div>
     <nav class="saltos" id="saltos" aria-label="Secciones de resultados"></nav>
@@ -2542,9 +2552,9 @@ function tarjetaArea(a) {
   </article>`;
 }
 
-const COLORES = {"sec-carreras": ["#9A4A0A", "#FBF1E6"], "sec-dgeip": ["#2E7031", "#EDF6EC"], "sec-dges": ["#1C5A9E", "#EAF2FB"], "sec-dgetp": ["#9A4A0A", "#FBF1E6"], "sec-cfe": ["#5A3EA6", "#F2EEFB"], "sec-codicen": ["#5B6812", "#F3F5E3"], "sec-apoyos": ["#A2305B", "#FBEEF3"], "sec-adultos": ["#0B6E66", "#E6F3F1"], "sec-talleres": ["#0B6E66", "#E6F3F1"]};
+const COLORES = {"sec-carreras": ["#9A4A0A", "#FBF1E6"], "sec-dgeip": ["#2E7031", "#EDF6EC"], "sec-dges": ["#1C5A9E", "#EAF2FB"], "sec-dgetp": ["#9A4A0A", "#FBF1E6"], "sec-cfe": ["#5A3EA6", "#F2EEFB"], "sec-codicen": ["#5B6812", "#F3F5E3"], "sec-apoyos": ["#45596F", "#EEF2F7"], "sec-adultos": ["#0B6E66", "#E6F3F1"], "sec-talleres": ["#0B6E66", "#E6F3F1"]};
 
-function buscar() {
+function buscar(opciones = {}) {
   const f = new FormData($("#formulario"));
   const meta = f.get("meta") || "tecnica";
   const depto = f.get("depto");
@@ -2597,7 +2607,24 @@ function buscar() {
     ...(meta === "curso" ? intereses.map((i) => INTERESES[i]) : []),
     ...(meta === "tecnica" ? areasSel.map((id) => AREAS_UTU.find((a) => a.id === id).nombre) : [])];
   if (nivel !== null) chips.push(NIVELES_TXT[nivel]);
-  $("#resumen").innerHTML = chips.map((c) => `<span>${escapar(c)}</span>`).join("");
+  const lugar = barrio ? `${barrio}, ${depto}` : depto;
+  $("#resumen").innerHTML = `<span>${escapar(lugar)}</span>` + (nivel !== null ? `<span>${escapar(NIVELES_TXT[nivel])}</span>` : "");
+
+  // Filtros editables, sin volver al formulario
+  const temas = meta === "tecnica"
+    ? AREAS_UTU.map((a) => ({ tipo: "area", v: a.id, t: a.nombre, on: areasSel.includes(a.id) }))
+    : meta === "curso"
+    ? [...document.querySelectorAll('input[name="interes"]')].map((i) => ({ tipo: "interes", v: i.value, t: INTERESES[i.value], on: i.checked }))
+    : [];
+  $("#filtros").innerHTML = `
+    <div class="fila-filtros" role="group" aria-label="Qué querés hacer">
+      ${Object.entries(METAS).map(([k, m]) => `<button type="button" class="filtro${k === meta ? " activo" : ""}" aria-pressed="${k === meta}" data-meta-filtro="${k}">${escapar(m.texto)}</button>`).join("")}
+    </div>
+    ${temas.length ? `<div class="fila-filtros" role="group" aria-label="Temas">
+      <span class="fila-label">Temas:</span>
+      ${temas.map((x) => `<button type="button" class="filtro tema${x.on ? " activo" : ""}" aria-pressed="${x.on}" data-${x.tipo}="${x.v}">${escapar(x.t)}</button>`).join("")}
+      ${temas.some((x) => x.on) ? `<button type="button" class="filtro limpiar" data-limpiar="1">Ver todos</button>` : ""}
+    </div>` : ""}`;
 
   $("#saltos").innerHTML = conItems.length > 1
     ? `<span class="saltos-label">Saltar a</span>` + conItems.map((s) => `<a href="#${s.id}" style="--sec: ${COLORES[s.id][0]}; --sec-suave: ${COLORES[s.id][1]}"><span class="punto" aria-hidden="true"></span>${escapar(s.corto)}<span class="num">${cuenta(s)}</span></a>`).join("")
@@ -2618,9 +2645,24 @@ function buscar() {
 
   $("#busqueda").hidden = true;
   $("#resultados").hidden = false;
-  window.scrollTo(0, 0);
-  $("#titulo-resultados").focus();
+  if (!opciones.mantenerScroll) { window.scrollTo(0, 0); $("#titulo-resultados").focus(); }
 }
+
+$("#filtros").addEventListener("click", (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  if (b.dataset.metaFiltro) {
+    document.querySelector(`input[name="meta"][value="${b.dataset.metaFiltro}"]`).checked = true;
+    actualizarTemas();
+  } else if (b.dataset.area || b.dataset.interes) {
+    const nombre = b.dataset.area ? "area" : "interes";
+    const input = document.querySelector(`input[name="${nombre}"][value="${b.dataset.area || b.dataset.interes}"]`);
+    input.checked = !input.checked;
+  } else if (b.dataset.limpiar) {
+    document.querySelectorAll('input[name="area"], input[name="interes"]').forEach((i) => (i.checked = false));
+  }
+  buscar({ mantenerScroll: true });
+});
 
 function actualizarTemas() {
   const meta = (document.querySelector('input[name="meta"]:checked') || {}).value;
