@@ -1678,6 +1678,239 @@ function tarjetaEspacio(e, cursos) {
   </article>`;
 }
 
+// --- APOYOS Y OTRAS FORMAS DE ESTUDIAR (dispositivos de la ANEP). Fuente: pcentrales.anep.edu.uy/dispositivos y la página de cada uno. Revisado el 3/12/2026. ---
+const APOYOS = [
+ {
+  "nombre": "Programa de Culminación de Estudios Secundarios (Pro CES)",
+  "metas": [
+   "basico",
+   "bachillerato"
+  ],
+  "que": "Una oportunidad para terminar el ciclo básico y el bachillerato para trabajadores que dejaron de estudiar.",
+  "q": "Personas adultas que trabajan.",
+  "d": "Cursos por cuatrimestre, presenciales o semipresenciales.",
+  "r": "Acreditar lo que ya cursaste y cédula.",
+  "i": "A través del organismo (público o privado) que tiene convenio con el programa. Consultas: 2914 5006.",
+  "url": "https://pcentrales.anep.edu.uy/node/138"
+ },
+ {
+  "nombre": "Curso Bimodal de Acreditación",
+  "metas": [
+   "bachillerato"
+  ],
+  "que": "Un curso bimodal (semipresencial), con instancias en vivo y otras a tu ritmo, para aprobar materias pendientes.",
+  "q": "Estudiantes de bachillerato que pasaron de año debiendo materias de 1.º, o que están en 3.º y deben una de 1.º.",
+  "d": "No indica.",
+  "r": "Tener materias pendientes en las condiciones que indica la ANEP. No registra documentación requerida.",
+  "i": "A través del liceo donde estás inscripto/a (o donde cursaste el año anterior).",
+  "url": "https://pcentrales.anep.edu.uy/node/141"
+ },
+ {
+  "nombre": "EgresaDOS",
+  "metas": [
+   "bachillerato"
+  ],
+  "que": "Un curso en línea con tutor que termina con una prueba presencial en el liceo, para egresar del bachillerato.",
+  "q": "Quienes cursaron 3.º de bachillerato (Plan 2006 o Plan 1994) y deben hasta dos materias de ese año.",
+  "d": "Once semanas.",
+  "r": "No indica documentos.",
+  "i": "A través del liceo donde estás inscripto/a (o donde cursaste el año anterior).",
+  "url": "https://pcentrales.anep.edu.uy/node/142"
+ },
+ {
+  "nombre": "Uruguayos por el mundo",
+  "metas": [
+   "basico",
+   "bachillerato"
+  ],
+  "que": "Cursos semipresenciales con tutores en línea para aprobar materias, con prueba final en un consulado de Uruguay.",
+  "q": "Personas mayores de edad que viven en el exterior y deben materias para terminar un ciclo.",
+  "d": "Ocho semanas por materia.",
+  "r": "Ser mayor de edad, deber hasta 10 materias, tener tu documentación en Secundaria, poder ir a un consulado habilitado y tener internet.",
+  "i": "Preinscripción por formulario; después se estudia tu escolaridad (fórmula 69) y se valida la inscripción.",
+  "url": "https://pcentrales.anep.edu.uy/node/143"
+ },
+ {
+  "nombre": "Con vos en línea",
+  "metas": [
+   "basico"
+  ],
+  "que": "Grupos en línea con un docente tutor para seguir cursando de forma virtual por un tiempo.",
+  "q": "Estudiantes de EBI que no pueden ir presencialmente, por ejemplo por enfermedad crónica, embarazo de riesgo o discapacidad.",
+  "d": "No indica.",
+  "r": "Informes del liceo o de profesionales.",
+  "i": "Lo acuerdan la dirección del liceo, los equipos territoriales y la inspección.",
+  "url": "https://pcentrales.anep.edu.uy/node/508"
+ },
+ {
+  "nombre": "En Carrera",
+  "metas": [
+   "basico",
+   "bachillerato"
+  ],
+  "que": "Un docente del liceo acompaña al estudiante mientras está fuera del país.",
+  "q": "Estudiantes de Secundaria que viajan por actividades deportivas avaladas por la Secretaría Nacional del Deporte.",
+  "d": "Mientras dure la beca deportiva.",
+  "r": "Solicitud formal de la Secretaría Nacional del Deporte.",
+  "i": "Se pide a Secundaria a través de la Secretaría Nacional del Deporte.",
+  "url": "https://pcentrales.anep.edu.uy/node/481"
+ },
+ {
+  "nombre": "Centro de Recursos para estudiantes con discapacidad visual (CeR)",
+  "metas": [
+   "basico",
+   "bachillerato"
+  ],
+  "que": "Apoyos para que estudiantes con discapacidad visual accedan a la educación media en igualdad.",
+  "q": "Estudiantes con ceguera o baja visión que cursan educación media en todo el país.",
+  "d": "No indica.",
+  "r": "No pide documentos.",
+  "i": "A través del centro educativo o contactando al CeR: 2925 4750.",
+  "url": "https://pcentrales.anep.edu.uy/node/136"
+ },
+ {
+  "nombre": "Centro de Desarrollo Accesible (CERESO)",
+  "metas": [
+   "basico",
+   "bachillerato"
+  ],
+  "que": "Crea recursos para estudiantes sordos, dicta cursos y orienta sobre su educación.",
+  "q": "Estudiantes sordos e hipoacúsicos de todo el país.",
+  "d": "No indica.",
+  "r": "No pide documentos.",
+  "i": "A través del centro educativo o contactando a CERESO (Agraciada 3253, Montevideo).",
+  "url": "https://pcentrales.anep.edu.uy/node/135"
+ },
+ {
+  "nombre": "Capacitaciones de UTU",
+  "metas": [
+   "curso"
+  ],
+  "que": "Formaciones cortas orientadas a puestos de trabajo concretos.",
+  "q": "Desde los 15 años. El perfil de ingreso depende de cada capacitación.",
+  "d": "Corta (no indica cuánto).",
+  "r": "Según la capacitación: escuela completa, ciclo básico u otros estudios. Los documentos dependen de cada curso.",
+  "i": "Según la oferta vigente. Consultas: División de Capacitaciones y Acreditación de Saberes, 2402 6216.",
+  "url": "https://pcentrales.anep.edu.uy/node/149"
+ },
+ {
+  "nombre": "Acreditación de Saberes (UTU)",
+  "metas": [
+   "bachillerato",
+   "curso"
+  ],
+  "que": "Reconoce oficialmente lo que aprendiste fuera del sistema educativo, por ejemplo trabajando.",
+  "q": "Quienes quieren acreditar o certificar lo que saben de un oficio o área, incluidos trabajadores que quieren terminar la educación media superior.",
+  "d": "No indica.",
+  "r": "Depende de la acreditación.",
+  "i": "Según la oferta vigente. Consultas: División de Capacitaciones y Acreditación de Saberes, 2402 6216.",
+  "url": "https://pcentrales.anep.edu.uy/node/353"
+ },
+ {
+  "nombre": "Acredita EBI (prueba nacional)",
+  "metas": [
+   "basico"
+  ],
+  "que": "Una prueba para acreditar el nivel de 9.º (ciclo básico completo).",
+  "q": "Personas de más de 21 años con la escuela terminada, que viven en Uruguay.",
+  "d": "No indica cuánto dura. La prueba se toma en julio.",
+  "r": "Documento de identidad y comprobante de que terminaste la escuela.",
+  "i": "En acredita.anep.edu.uy, entre diciembre y febrero de cada año.",
+  "url": "https://pcentrales.anep.edu.uy/node/355"
+ },
+ {
+  "nombre": "Programa educativo de verano",
+  "metas": [
+   "hijo"
+  ],
+  "que": "Propuesta de juego y aprendizaje en verano, en escuelas de todo el país.",
+  "q": "Niñas y niños desde inicial 5 años hasta 4.º de escuela, en contextos desfavorables y con dificultades en lectura y escritura.",
+  "d": "Jornadas de 5 horas (8:30 a 13:30).",
+  "r": "No pide documentos. Las escuelas sede las designa cada inspección departamental.",
+  "i": "Por la web (GURI), en las escuelas que se anuncian como sedes.",
+  "url": "https://pcentrales.anep.edu.uy/node/451"
+ },
+ {
+  "nombre": "Orientación Educativa 0800-ANEP",
+  "metas": [
+   "escuela",
+   "basico",
+   "bachillerato",
+   "tecnica",
+   "docente",
+   "curso",
+   "hijo"
+  ],
+  "url": "https://pcentrales.anep.edu.uy/node/362"
+ },
+ {
+  "nombre": "Bachilleres: Becas para Educación Media",
+  "metas": [
+   "bachillerato"
+  ],
+  "url": "https://pcentrales.anep.edu.uy/node/363"
+ },
+ {
+  "nombre": "Preparación de pruebas de acreditación (Primaria y EBI) y alfabetización — DEJA",
+  "metas": [
+   "escuela",
+   "basico"
+  ],
+  "url": "https://pcentrales.anep.edu.uy/node/210"
+ },
+ {
+  "nombre": "Programa Uruguay Estudia (PUE)",
+  "metas": [
+   "basico",
+   "bachillerato"
+  ],
+  "url": "https://pcentrales.anep.edu.uy/node/166"
+ },
+ {
+  "nombre": "Talleres de la DEJA",
+  "metas": [
+   "curso"
+  ],
+  "url": "https://pcentrales.anep.edu.uy/node/526"
+ },
+ {
+  "nombre": "Centro de Lenguas Extranjeras",
+  "metas": [
+   "curso"
+  ],
+  "url": "https://pcentrales.anep.edu.uy/node/371"
+ },
+ {
+  "nombre": "Español para migrantes",
+  "metas": [
+   "curso",
+   "escuela"
+  ],
+  "url": "https://pcentrales.anep.edu.uy/node/553"
+ },
+ {
+  "nombre": "Certificación Nacional de Inglés",
+  "metas": [
+   "curso"
+  ],
+  "url": "https://pcentrales.anep.edu.uy/node/374"
+ },
+ {
+  "nombre": "Certificación de Portugués CELPE y CENIPLE",
+  "metas": [
+   "curso"
+  ],
+  "url": "https://pcentrales.anep.edu.uy/node/383"
+ },
+ {
+  "nombre": "Certificación internacional de francés (DELF)",
+  "metas": [
+   "curso"
+  ],
+  "url": "https://pcentrales.anep.edu.uy/node/380"
+ }
+];
+
 const ETAPAS = { ini: "Educación inicial", pri: "Primaria", mb: "Educación media básica", ms: "Educación media superior", ter: "Terciaria" };
 const REQUIERE = { ini: null, pri: null, mb: 1, ms: 2, ter: 3 };
 const NOMBRE_NIVEL = { 1: "la escuela", 2: "el ciclo básico", 3: "el bachillerato" };
@@ -1720,6 +1953,25 @@ function tarjetaPlan(pl, nivel) {
   </article>`;
 }
 
+function tarjetaApoyo(ap) {
+  return `
+  <article class="tarjeta plan">
+    <div style="display:flex;gap:6px;flex-wrap:wrap">
+      <span class="tipo docente">Apoyo</span>
+      <span class="origen real">Dato real</span>
+    </div>
+    <h3>${escapar(ap.nombre)}</h3>
+    ${ap.que ? `<p style="margin:0;font-size:15px">${escapar(ap.que)}</p>
+    <dl class="ficha">
+      <div><dt>Para quién es</dt><dd>${escapar(ap.q)}</dd></div>
+      <div><dt>Cuánto dura</dt><dd>${escapar(ap.d)}</dd></div>
+      <div><dt>Qué necesitás</dt><dd>${escapar(ap.r)}</dd></div>
+      <div><dt>Cómo te anotás</dt><dd>${escapar(ap.i)}</dd></div>
+    </dl>` : ""}
+    <p class="fuente">${ap.que ? "Fuente: " : ""}<a href="${ap.url}" target="_blank" rel="noopener">${ap.que ? "página oficial en la ANEP" : "Ver qué es y cómo acceder en la ANEP ↗"}</a>${ap.que ? " · Revisado el 3/12/2026" : ""}</p>
+  </article>`;
+}
+
 function buscar() {
   const f = new FormData($("#formulario"));
   const meta = f.get("meta") || "tecnica";
@@ -1747,6 +1999,7 @@ function buscar() {
     { id: "sec-dgetp", dir: "dgetp", corto: "UTU", titulo: "UTU · Educación Técnico Profesional (DGETP)", items: [] },
     { id: "sec-cfe", dir: "cfe", corto: "Formación docente", titulo: "Formación en Educación (CFE)", items: [] },
     { id: "sec-codicen", dir: "codicen", corto: "Escuelas rurales", titulo: "Escuelas rurales con 7.º, 8.º y 9.º (CODICEN)", items: [] },
+    { id: "sec-apoyos", corto: "Apoyos", titulo: "Apoyos y otras formas de estudiar", items: [] },
     { id: "sec-adultos", corto: "Cursos DEJA", titulo: "Cursos para jóvenes y adultos (DEJA)", items: [] },
     { id: "sec-talleres", corto: meta === "escuela" ? "Clases en tu barrio" : "Talleres en tu barrio", titulo: meta === "escuela" ? "Clases con maestro/a en tu barrio (DEJA)" : "Talleres en tu barrio (DEJA)", items: [] },
   ];
@@ -1754,6 +2007,9 @@ function buscar() {
   planes.forEach((pl) => SECCIONES.find((s) => s.dir === pl.dir).items.push(tarjetaPlan(pl, nivel)));
   cursosAdultos.forEach((o) => sec("sec-adultos").items.push(tarjeta(o)));
   espacios.forEach((x) => sec("sec-talleres").items.push(tarjetaEspacio(x.s, x.cursos)));
+  APOYOS.filter((ap) => ap.metas.includes(meta))
+    .sort((x, y) => (y.que ? 1 : 0) - (x.que ? 1 : 0))
+    .forEach((ap) => sec("sec-apoyos").items.push(tarjetaApoyo(ap)));
   const conItems = SECCIONES.filter((s) => s.items.length > 0);
   const n = conItems.reduce((t, s) => t + s.items.length, 0);
 
