@@ -4,5 +4,18 @@ Prototipo de un buscador de oferta educativa pública en Uruguay, pensado para f
 
 **No es un sitio oficial de la ANEP.** Es una propuesta conceptual de María Eugenia Guerrero.
 
-- Los datos marcados "Dato real" provienen de la página de la Dirección de Educación de Jóvenes y Adultos (DEJA) de la ANEP y de su planilla "Oferta Montevideo web".
-- Los marcados "Ejemplo" son ilustrativos; los campos entre [CORCHETES] se completan con datos reales.
+Sitio: https://eugem0.github.io/quepuedoestudiar/
+
+## De dónde salen los datos
+
+| Sección | Qué hay | Fuente |
+|---|---|---|
+| Planes de la ANEP | 45 planes (DGEIP 13, DGES 9, DGETP-UTU 14, CFE 8, CODICEN 1), con fichas en lenguaje simple | https://pcentrales.anep.edu.uy/oferta-educativa (una página por plan) |
+| Apoyos (dispositivos) | 22 programas; 12 con ficha, 10 solo con enlace | https://pcentrales.anep.edu.uy/dispositivos |
+| Carreras terciarias de UTU | 90 carreras en 8 áreas. **No están filtradas por departamento**: UTU no publica dónde se dicta cada una | https://eduterciaria.utu.edu.uy/carreras/ |
+| Cursos y talleres de la DEJA | Montevideo: 241 cursos en 62 lugares. Interior: 221 cursos en 129 lugares de 17 departamentos | Planillas "Oferta Montevideo web" y "Oferta Educativa Interior 2026", enlazadas desde https://www.anep.edu.uy/codicen/dsie/deja/oferta |
+| Mapa de centros | Enlace para buscar centros cercanos | https://sig.anep.edu.uy/siganep |
+
+Reglas aplicadas a las planillas de la DEJA: se excluyen cursos en cárceles (INR), INISA y lugares de internación; filas que no son cursos (dirección, coordinación, educadores, intérpretes); nombres de docentes y correos. Se limpian horarios (notas internas de coordinación) y teléfonos.
+
+Revisado el 3–4/12/2026.
