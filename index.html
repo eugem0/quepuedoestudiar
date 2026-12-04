@@ -1161,11 +1161,11 @@ $("#formulario").addEventListener("submit", (e) => {
   $("#resumen").innerHTML = chips.map((c) => `<span>${escapar(c)}</span>`).join("");
 
   const SECCIONES = [
-    { id: "sec-utu", titulo: "UTU: bachilleratos, cursos y carreras", items: [] },
-    { id: "sec-liceo", titulo: "Liceo", items: [] },
-    { id: "sec-docente", titulo: "Formación docente", items: [] },
-    { id: "sec-adultos", titulo: "Educación para jóvenes y adultos", items: [] },
-    { id: "sec-talleres", titulo: "Talleres y clases en tu barrio", items: [] },
+    { id: "sec-utu", titulo: "UTU · Educación Técnico Profesional (DGETP)", items: [] },
+    { id: "sec-liceo", titulo: "Liceo · Educación Secundaria (DGES)", items: [] },
+    { id: "sec-docente", titulo: "Formación en Educación (CFE)", items: [] },
+    { id: "sec-adultos", titulo: "Jóvenes y adultos (DEJA): cursos", items: [] },
+    { id: "sec-talleres", titulo: "Jóvenes y adultos (DEJA): talleres en tu barrio", items: [] },
   ];
   const sec = (id) => SECCIONES.find((s) => s.id === id);
   encontrados.forEach((o) => {
