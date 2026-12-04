@@ -241,7 +241,7 @@
         </div>
       </fieldset>
 
-      <fieldset style="margin-top: 26px">
+      <fieldset style="margin-top: 26px" id="fs-nivel">
         <legend><span id="num-nivel">4</span>. ¿Qué es lo último que terminaste?</legend>
         <p class="ayuda">Opcional. Lo usamos para decirte si te falta algo antes de anotarte.</p>
         <div class="grilla-2">
@@ -6451,7 +6451,7 @@ function buscar(opciones = {}) {
   const barrio = (f.get("barrio") || "").trim();
   const intereses = f.getAll("interes");
   const areasSel = f.getAll("area");
-  const nivel = f.get("nivel") === null ? null : Number(f.get("nivel"));
+  const nivel = f.get("nivel") === null || f.get("meta") === "hijo" ? null : Number(f.get("nivel"));
   const b = barrio.toLowerCase();
   const porBarrio = (bx) => (b && bx && bx.toLowerCase().includes(b) ? 0 : 1);
   const M = METAS[meta];
@@ -6560,6 +6560,9 @@ function actualizarTemas() {
   const fs = document.getElementById("temas");
   fs.hidden = !(meta === "tecnica" || meta === "curso");
   document.getElementById("num-nivel").textContent = fs.hidden ? "3" : "4";
+  const sinNivel = meta === "hijo";
+  document.getElementById("fs-nivel").hidden = sinNivel;
+  if (sinNivel) document.querySelectorAll('input[name="nivel"]').forEach((i) => (i.checked = false));
   document.getElementById("temas-tecnica").hidden = meta !== "tecnica";
   document.getElementById("temas-curso").hidden = meta !== "curso";
   document.getElementById("temas-ayuda").textContent = meta === "tecnica"
