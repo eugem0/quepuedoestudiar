@@ -112,6 +112,36 @@
   .grupo-titulo span { text-transform: none; letter-spacing: 0; font-weight: 400; }
   .lista-carreras { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 15px; }
   .lista-carreras a { font-weight: 700; }
+  a { color: var(--acento); }
+  .seccion { background: var(--sec-suave); border-radius: 20px; padding: 20px; }
+  .seccion-titulo { border-bottom: 0 !important; padding-bottom: 0 !important; color: var(--sec); }
+  .seccion-titulo span { background: #fff !important; color: var(--sec) !important; }
+  .seccion .nota a, .seccion .fuente a { color: var(--sec); }
+  .tarjeta { border: 0 !important; border-radius: 16px !important; box-shadow: 0 1px 2px rgba(27,31,35,.06), 0 4px 14px rgba(27,31,35,.05); gap: 12px !important; height: 100%; box-sizing: border-box; }
+  .grilla-tarjetas { align-items: stretch !important; }
+  .ceja { margin: 0; font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--sec, var(--acento)); }
+  .tarjeta h3 { font-size: 19px; }
+  .bajada-tarjeta { margin: 0; font-size: 15px; color: var(--texto2); }
+  .datos { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 15px; color: var(--texto2); }
+  .datos li { display: flex; gap: 8px; align-items: flex-start; }
+  .datos svg { flex: none; margin-top: 3px; color: var(--sec, var(--acento)); }
+  .mas { border: 0; border-top: 1px solid var(--borde); border-radius: 0; padding-top: 4px; }
+  .mas summary { justify-content: space-between; min-height: 44px; color: var(--tinta); font-size: 15px; }
+  .mas summary::after { content: "+"; font-size: 20px; font-weight: 400; color: var(--sec, var(--acento)); }
+  .mas[open] summary::after { content: "−"; }
+  .mas .ficha { padding-bottom: 8px; }
+  .mas .dur { font-weight: 400; color: var(--texto3); font-size: 14px; margin-left: 6px; margin-right: auto; }
+  .lista-carreras a, .lista-carreras a:visited { color: var(--sec); }
+  .mas.grupo .lista-carreras { padding: 0 0 10px 18px; }
+  .pie { margin-top: auto; display: flex; flex-direction: column; gap: 10px; padding-top: 4px; }
+  .boton-sec, .boton-sec:visited { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 14px; border-radius: 10px; background: var(--sec-suave, var(--acento-suave)); color: var(--sec, var(--acento)); font-weight: 700; text-decoration: none; font-size: 15px; }
+  .nota-suave { margin: 0; font-size: 14px; color: var(--texto3); }
+  .etiqueta-suave { margin: -4px 0 0; font-size: 13px; color: var(--texto3); }
+  .falta { margin: 0; }
+  .saltos .punto { width: 10px; height: 10px; border-radius: 50%; background: var(--sec); flex: none; }
+  .saltos .num { background: var(--sec-suave) !important; color: var(--sec) !important; }
+  @media (max-width: 600px) { .seccion { margin: 0 -8px; padding: 16px 12px; } }
+  @media (min-width: 900px) { .seccion { padding: 28px; } }
   [hidden] { display: none !important; }
 </style>
 </head>
@@ -1636,60 +1666,43 @@ const REQUISITOS = { 0: "[CONSULTAR]", 1: "Escuela terminada", 2: "Ciclo básico
 const INTERESES = { tecnologia: "Tecnología", gastronomia: "Gastronomía", arte: "Arte, música y oficios", belleza: "Belleza y peluquería", huerta: "Huerta y jardinería", construccion: "Carpintería", basica: "Terminar la escuela" };
 
 const $ = (s) => document.querySelector(s);
-const pinSVG = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B6E66" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
+const CLOCK = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+const USER = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>';
+const pinSVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
 
 function escapar(t) { const d = document.createElement("div"); d.textContent = t; return d.innerHTML; }
 
 function tarjeta(o) {
-  const inscripcion = o.real
-    ? `<div class="inscripcion"><strong>Inicio de clases:</strong> en 2026 empezaron el lunes 9 de marzo. Para 2027, consultá en el centro.</div>`
-    : o.abiertas
-    ? `<div class="inscripcion"><strong>Inscripciones:</strong> ${escapar(o.fechas)}</div>`
-    : `<div class="inscripcion cerrada"><strong>Inscripciones cerradas.</strong> Volvé a consultar más adelante.</div>`;
   return `
   <article class="tarjeta">
-    <div style="display:flex;flex-direction:column;gap:6px">
-      <div style="display:flex;gap:6px;flex-wrap:wrap">
-        <span class="tipo${o.docente ? " docente" : ""}">${escapar(o.tipo)}</span>
-        <span class="origen${o.real ? " real" : ""}">${o.real ? "Dato real" : "Ejemplo"}</span>
-      </div>
-      <h2>${escapar(o.nombre)}</h2>
+    <p class="ceja">Curso para jóvenes y adultos</p>
+    <h3>${escapar(o.centro)}</h3>
+    <ul class="datos">
+      <li>${CLOCK}<span>${escapar(o.turno)}</span></li>
+      <li>${pinSVG}<span>${escapar(o.direccion)} · ${escapar(o.barrio)}${o.barrio !== o.depto ? ", " + escapar(o.depto) : ""}</span></li>
+    </ul>
+    <p class="nota-suave">Las clases de 2026 empezaron el 9 de marzo. Para 2027, consultá en el centro.</p>
+    <div class="pie">
+      ${o.telefono ? `<a class="boton-sec" href="tel:${escapar(o.telefono)}">Llamar al ${escapar(o.telefono)}</a>` : ""}
+      <p class="fuente">Fuente: <a href="https://www.anep.edu.uy/codicen/dsie/deja/oferta" target="_blank" rel="noopener">ANEP · DEJA</a></p>
     </div>
-    <dl>
-      <div><dt>Horario</dt><dd>${escapar(o.turno)}</dd></div>
-    </dl>
-    <div class="lugar">${pinSVG}<span>${escapar(o.centro)} · ${escapar(o.direccion)} · ${escapar(o.depto)}</span></div>
-    ${o.telefono ? `<a class="tel" href="tel:${escapar(o.telefono)}">Llamar al ${escapar(o.telefono)}</a>` : ""}
-    ${o.real ? `<p class="fuente">Fuente: <a href="https://www.anep.edu.uy/codicen/dsie/deja/oferta" target="_blank" rel="noopener">ANEP · DEJA</a></p>` : ""}
-    ${inscripcion}
-    <details${o.real ? " hidden" : ""}>
-      <summary>Cómo inscribirme</summary>
-      <ol>
-        <li>[PASO 1: dónde se hace la inscripción]</li>
-        <li>[PASO 2: qué documentos llevar]</li>
-        <li>[PASO 3: qué pasa después]</li>
-      </ol>
-    </details>
   </article>`;
 }
 
 function tarjetaEspacio(e, cursos) {
   return `
   <article class="tarjeta">
-    <div style="display:flex;flex-direction:column;gap:6px">
-      <div style="display:flex;gap:6px;flex-wrap:wrap">
-        <span class="tipo">ANEP · DEJA · Espacio educativo</span>
-        <span class="origen real">Dato real</span>
-      </div>
-      <h2>${escapar(e.nombre)}</h2>
-      ${e.discapacidad ? `<p class="fuente" style="font-size:14px">Espacio orientado a personas con discapacidad.</p>` : ""}
-    </div>
+    <p class="ceja">${escapar(e.barrio)}</p>
+    <h3>${escapar(e.nombre)}</h3>
+    ${e.discapacidad ? `<p class="etiqueta-suave">Orientado a personas con discapacidad</p>` : ""}
     <ul class="cursos">
       ${cursos.map((c) => `<li><strong>${escapar(c.curso)}</strong><span>${escapar(c.horario)}</span></li>`).join("")}
     </ul>
-    <div class="lugar">${pinSVG}<span>${escapar(e.direccion)} · ${escapar(e.barrio)}, ${escapar(e.depto)}</span></div>
-    ${e.telefono ? `<a class="tel" href="tel:${escapar(e.telefono)}">Llamar al ${escapar(e.telefono)}</a>` : ""}
-    <p class="fuente">Fuente: <a href="https://www.anep.edu.uy/codicen/dsie/deja/oferta" target="_blank" rel="noopener">ANEP · DEJA</a></p>
+    <ul class="datos"><li>${pinSVG}<span>${escapar(e.direccion)}</span></li></ul>
+    <div class="pie">
+      ${e.telefono ? `<a class="boton-sec" href="tel:${escapar(e.telefono)}">Llamar al ${escapar(e.telefono)}</a>` : ""}
+      <p class="fuente">Fuente: <a href="https://www.anep.edu.uy/codicen/dsie/deja/oferta" target="_blank" rel="noopener">ANEP · DEJA</a></p>
+    </div>
   </article>`;
 }
 
@@ -2461,64 +2474,75 @@ function avisoRequisito(etapa, nivel) {
 }
 
 function tarjetaPlan(pl, nivel) {
+  const F = pl.ficha || {};
   return `
-  <article class="tarjeta plan">
-    <div style="display:flex;gap:6px;flex-wrap:wrap">
-      <span class="tipo">${escapar(ETAPAS[pl.etapa])}</span>
-      <span class="origen real">Dato real</span>
-    </div>
+  <article class="tarjeta">
+    <p class="ceja">${escapar(ETAPAS[pl.etapa])}</p>
     <h3>${escapar(pl.nombre)}</h3>
     ${avisoRequisito(pl.etapa, nivel)}
-    ${pl.ficha ? `<dl class="ficha">
-      <div><dt>Para quién es</dt><dd>${escapar(pl.ficha.q)}</dd></div>
-      <div><dt>Cuánto dura</dt><dd>${escapar(pl.ficha.d)}</dd></div>
-      <div><dt>Qué necesitás</dt><dd>${escapar(pl.ficha.r)}</dd></div>
-      <div><dt>Cómo te anotás</dt><dd>${escapar(pl.ficha.i)}</dd></div>
-    </dl>` : ""}
-    <p class="fuente">Fuente: <a href="${pl.url}" target="_blank" rel="noopener">página oficial del plan en la ANEP</a>${pl.ficha ? " · Revisado el 3/12/2026" : ""}</p>
+    ${F.q || F.d ? `<ul class="datos">
+      ${F.q ? `<li>${USER}<span>${escapar(F.q)}</span></li>` : ""}
+      ${F.d && F.d !== "No indica." ? `<li>${CLOCK}<span>${escapar(F.d)}</span></li>` : ""}
+    </ul>` : ""}
+    ${F.r ? `<details class="mas">
+      <summary>Requisitos y cómo anotarte</summary>
+      <dl class="ficha">
+        <div><dt>Qué necesitás</dt><dd>${escapar(F.r)}</dd></div>
+        <div><dt>Cómo te anotás</dt><dd>${escapar(F.i)}</dd></div>
+      </dl>
+    </details>` : ""}
+    <div class="pie">
+      <p class="fuente">Fuente: <a href="${pl.url}" target="_blank" rel="noopener">página oficial en la ANEP</a>${pl.ficha ? " · Revisado el 3/12/2026" : ""}</p>
+    </div>
   </article>`;
 }
 
 function tarjetaApoyo(ap) {
+  const F = ap.que ? ap : {};
   return `
-  <article class="tarjeta plan">
-    <div style="display:flex;gap:6px;flex-wrap:wrap">
-      <span class="tipo docente">Apoyo</span>
-      <span class="origen real">Dato real</span>
-    </div>
+  <article class="tarjeta">
+    <p class="ceja">Apoyo</p>
     <h3>${escapar(ap.nombre)}</h3>
-    ${ap.que ? `<p style="margin:0;font-size:15px">${escapar(ap.que)}</p>
-    <dl class="ficha">
-      <div><dt>Para quién es</dt><dd>${escapar(ap.q)}</dd></div>
-      <div><dt>Cuánto dura</dt><dd>${escapar(ap.d)}</dd></div>
-      <div><dt>Qué necesitás</dt><dd>${escapar(ap.r)}</dd></div>
-      <div><dt>Cómo te anotás</dt><dd>${escapar(ap.i)}</dd></div>
-    </dl>` : ""}
-    <p class="fuente">${ap.que ? "Fuente: " : ""}<a href="${ap.url}" target="_blank" rel="noopener">${ap.que ? "página oficial en la ANEP" : "Ver qué es y cómo acceder en la ANEP ↗"}</a>${ap.que ? " · Revisado el 3/12/2026" : ""}</p>
+    ${ap.que ? `<p class="bajada-tarjeta">${escapar(ap.que)}</p>` : ""}
+    ${F.q || F.d ? `<ul class="datos">
+      ${F.q ? `<li>${USER}<span>${escapar(F.q)}</span></li>` : ""}
+      ${F.d && F.d !== "No indica." ? `<li>${CLOCK}<span>${escapar(F.d)}</span></li>` : ""}
+    </ul>` : ""}
+    ${F.r ? `<details class="mas">
+      <summary>Requisitos y cómo anotarte</summary>
+      <dl class="ficha">
+        <div><dt>Qué necesitás</dt><dd>${escapar(F.r)}</dd></div>
+        <div><dt>Cómo te anotás</dt><dd>${escapar(F.i)}</dd></div>
+      </dl>
+    </details>` : ""}
+    <div class="pie">
+      <p class="fuente">${ap.que ? `Fuente: <a href="${ap.url}" target="_blank" rel="noopener">página oficial en la ANEP</a> · Revisado el 3/12/2026` : `<a class="boton-sec" href="${ap.url}" target="_blank" rel="noopener">Ver qué es en la ANEP ↗</a>`}</p>
+    </div>
   </article>`;
 }
 
-const DURACION_TIPO = { "Técnico": "2 años", "Tecnólogo": "3 años", "Ingeniero Tecnológico": "4 años", "FIT": "1 año", "Especialización": "para quienes ya egresaron" };
+const DURACION_TIPO = { "Técnico": "2 años", "Tecnólogo": "3 años", "Ingeniero Tecnológico": "4 años", "FIT": "1 año", "Especialización": "para egresados" };
 const ORDEN_TIPO = ["Técnico", "Tecnólogo", "Ingeniero Tecnológico", "Especialización", "FIT"];
 const NOMBRE_TIPO = { "Técnico": "Técnicos", "Tecnólogo": "Tecnólogos", "Ingeniero Tecnológico": "Ingenierías tecnológicas", "Especialización": "Especializaciones", "FIT": "Formación Inicial Terciaria (FIT)" };
 
 function tarjetaArea(a) {
   const grupos = ORDEN_TIPO.map((t) => ({ t, cs: a.carreras.filter((c) => c.tipo === t) })).filter((g) => g.cs.length);
   return `
-  <article class="tarjeta plan">
-    <div style="display:flex;gap:6px;flex-wrap:wrap">
-      <span class="tipo">UTU · Terciaria</span>
-      <span class="origen real">Dato real</span>
-    </div>
+  <article class="tarjeta">
+    <p class="ceja">${a.carreras.length} carreras</p>
     <h3>${escapar(a.nombre)}</h3>
     ${grupos.map((g) => `
-      <div class="grupo-carreras">
-        <p class="grupo-titulo">${NOMBRE_TIPO[g.t]} <span>· ${DURACION_TIPO[g.t]}</span></p>
+      <details class="mas grupo"${grupos.length <= 2 ? " open" : ""}>
+        <summary>${NOMBRE_TIPO[g.t]} <span class="dur">${DURACION_TIPO[g.t]} · ${g.cs.length}</span></summary>
         <ul class="lista-carreras">${g.cs.map((c) => `<li><a href="${c.url}" target="_blank" rel="noopener">${escapar(c.nombre)}</a></li>`).join("")}</ul>
-      </div>`).join("")}
-    <p class="fuente">Fuente: <a href="${a.url}" target="_blank" rel="noopener">Educación Terciaria de UTU</a> · Revisado el 3/12/2026</p>
+      </details>`).join("")}
+    <div class="pie">
+      <p class="fuente">Fuente: <a href="${a.url}" target="_blank" rel="noopener">Educación Terciaria de UTU</a> · Revisado el 3/12/2026</p>
+    </div>
   </article>`;
 }
+
+const COLORES = {"sec-carreras": ["#9A4A0A", "#FBF1E6"], "sec-dgeip": ["#2E7031", "#EDF6EC"], "sec-dges": ["#1C5A9E", "#EAF2FB"], "sec-dgetp": ["#9A4A0A", "#FBF1E6"], "sec-cfe": ["#5A3EA6", "#F2EEFB"], "sec-codicen": ["#5B6812", "#F3F5E3"], "sec-apoyos": ["#A2305B", "#FBEEF3"], "sec-adultos": ["#0B6E66", "#E6F3F1"], "sec-talleres": ["#0B6E66", "#E6F3F1"]};
 
 function buscar() {
   const f = new FormData($("#formulario"));
@@ -2549,9 +2573,9 @@ function buscar() {
     { id: "sec-dgetp", dir: "dgetp", corto: "UTU", titulo: "UTU · Educación Técnico Profesional (DGETP)", items: [] },
     { id: "sec-cfe", dir: "cfe", corto: "Formación docente", titulo: "Formación en Educación (CFE)", items: [] },
     { id: "sec-codicen", dir: "codicen", corto: "Escuelas rurales", titulo: "Escuelas rurales con 7.º, 8.º y 9.º (CODICEN)", items: [] },
-    { id: "sec-apoyos", corto: "Apoyos", titulo: "Apoyos y otras formas de estudiar", items: [] },
     { id: "sec-adultos", corto: "Cursos DEJA", titulo: "Cursos para jóvenes y adultos (DEJA)", items: [] },
     { id: "sec-talleres", corto: meta === "escuela" ? "Clases en tu barrio" : "Talleres en tu barrio", titulo: meta === "escuela" ? "Clases con maestro/a en tu barrio (DEJA)" : "Talleres en tu barrio (DEJA)", items: [] },
+    { id: "sec-apoyos", corto: "Apoyos", titulo: "Apoyos y otras formas de estudiar", items: [] },
   ];
   const sec = (id) => SECCIONES.find((s) => s.id === id);
   planes.forEach((pl) => SECCIONES.find((s) => s.dir === pl.dir).items.push(tarjetaPlan(pl, nivel)));
@@ -2576,7 +2600,7 @@ function buscar() {
   $("#resumen").innerHTML = chips.map((c) => `<span>${escapar(c)}</span>`).join("");
 
   $("#saltos").innerHTML = conItems.length > 1
-    ? `<span class="saltos-label">Saltar a</span>` + conItems.map((s) => `<a href="#${s.id}">${escapar(s.corto)}<span class="num">${cuenta(s)}</span></a>`).join("")
+    ? `<span class="saltos-label">Saltar a</span>` + conItems.map((s) => `<a href="#${s.id}" style="--sec: ${COLORES[s.id][0]}; --sec-suave: ${COLORES[s.id][1]}"><span class="punto" aria-hidden="true"></span>${escapar(s.corto)}<span class="num">${cuenta(s)}</span></a>`).join("")
     : "";
 
   const vacio = (meta === "escuela" || meta === "curso")
@@ -2585,7 +2609,7 @@ function buscar() {
   $("#lista").innerHTML = n === 0
     ? `<div class="caja vacio">${vacio}</div>`
     : conItems.map((s) => `
-      <section class="seccion" id="${s.id}" aria-labelledby="${s.id}-t">
+      <section class="seccion" id="${s.id}" aria-labelledby="${s.id}-t" style="--sec: ${COLORES[s.id][0]}; --sec-suave: ${COLORES[s.id][1]}">
         <h2 class="seccion-titulo" id="${s.id}-t">${escapar(s.titulo)} <span>${cuenta(s)}</span></h2>
         ${s.id === "sec-carreras" ? `<p class="nota" style="margin:0">Tocá una carrera para ver de qué se trata y dónde se dicta. Los requisitos generales para anotarte están más abajo, en la sección de UTU.</p>` : ""}
         ${s.dir ? `<p class="nota" style="margin:0">Planes de todo el país. Para saber en qué centro se dicta cada uno, mirá el <a href="https://sig.anep.edu.uy/siganep" target="_blank" rel="noopener">mapa de centros de la ANEP</a>.</p>` : ""}
