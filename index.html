@@ -142,6 +142,7 @@
   .saltos .num { background: var(--sec-suave) !important; color: var(--sec) !important; }
   @media (max-width: 600px) { .seccion { margin: 0 -8px; padding: 16px 12px; } }
   @media (min-width: 900px) { .seccion { padding: 28px; } }
+  .error-campo { color: #8A4B00; background: #FFF4E0; border-radius: 8px; padding: 8px 12px; margin: 10px 0 0; font-weight: 600; }
   .filtros { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
   .fila-filtros { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
   .fila-label { font-size: 13px; font-weight: 700; color: var(--texto3); margin-right: 2px; }
@@ -170,24 +171,26 @@
       <p class="bajada">Respondé 3 preguntas y te mostramos opciones cerca tuyo, con requisitos y cómo inscribirte.</p>
     </div>
 
-    <form id="formulario" novalidate>
+    <form id="formulario" novalidate autocomplete="off">
       <fieldset>
         <legend>1. ¿Qué querés hacer?</legend>
         <div class="grilla-2 metas">
           <label class="opcion"><input type="radio" name="meta" value="escuela"><span>Terminar la escuela</span></label>
           <label class="opcion"><input type="radio" name="meta" value="basico"><span>Terminar el ciclo básico (7.º a 9.º)</span></label>
           <label class="opcion"><input type="radio" name="meta" value="bachillerato"><span>Hacer el bachillerato</span></label>
-          <label class="opcion"><input type="radio" name="meta" value="tecnica" checked><span>Estudiar una carrera técnica</span></label>
+          <label class="opcion"><input type="radio" name="meta" value="tecnica"><span>Estudiar una carrera técnica</span></label>
           <label class="opcion"><input type="radio" name="meta" value="docente"><span>Ser docente o educador/a</span></label>
           <label class="opcion"><input type="radio" name="meta" value="curso"><span>Hacer un curso o taller corto</span></label>
           <label class="opcion"><input type="radio" name="meta" value="hijo"><span>Inscribir a mi hijo o hija</span></label>
         </div>
+        <p class="error-campo" id="error-meta" hidden>Elegí una opción para seguir.</p>
       </fieldset>
 
       <fieldset style="margin-top: 26px">
         <legend>2. ¿Dónde vivís?</legend>
         <label class="campo">Departamento
-          <select name="depto">
+          <select name="depto" aria-describedby="error-depto">
+            <option value="" selected disabled>Elegí tu departamento</option>
             <option>Artigas</option>
             <option>Canelones</option>
             <option>Cerro Largo</option>
@@ -197,7 +200,7 @@
             <option>Florida</option>
             <option>Lavalleja</option>
             <option>Maldonado</option>
-            <option selected>Montevideo</option>
+            <option>Montevideo</option>
             <option>Paysandú</option>
             <option>Río Negro</option>
             <option>Rivera</option>
@@ -209,6 +212,7 @@
             <option>Treinta y Tres</option>
           </select>
         </label>
+        <p class="error-campo" id="error-depto" hidden>Elegí tu departamento para seguir.</p>
         <label class="campo">Barrio o localidad (opcional)
           <input type="text" name="barrio" placeholder="Ej.: Cordón">
         </label>
@@ -238,7 +242,7 @@
       </fieldset>
 
       <fieldset style="margin-top: 26px">
-        <legend>4. ¿Qué es lo último que terminaste?</legend>
+        <legend><span id="num-nivel">4</span>. ¿Qué es lo último que terminaste?</legend>
         <p class="ayuda">Opcional. Lo usamos para decirte si te falta algo antes de anotarte.</p>
         <div class="grilla-2">
           <label class="opcion"><input type="radio" name="nivel" value="0"><span>Nada todavía</span></label>
@@ -6555,6 +6559,7 @@ function actualizarTemas() {
   const meta = (document.querySelector('input[name="meta"]:checked') || {}).value;
   const fs = document.getElementById("temas");
   fs.hidden = !(meta === "tecnica" || meta === "curso");
+  document.getElementById("num-nivel").textContent = fs.hidden ? "3" : "4";
   document.getElementById("temas-tecnica").hidden = meta !== "tecnica";
   document.getElementById("temas-curso").hidden = meta !== "curso";
   document.getElementById("temas-ayuda").textContent = meta === "tecnica"
@@ -6564,7 +6569,18 @@ function actualizarTemas() {
 document.querySelectorAll('input[name="meta"]').forEach((r) => r.addEventListener("change", actualizarTemas));
 actualizarTemas();
 
-$("#formulario").addEventListener("submit", (e) => { e.preventDefault(); buscar(); });
+$("#formulario").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const f = new FormData($("#formulario"));
+  const faltaMeta = !f.get("meta"), faltaDepto = !f.get("depto");
+  $("#error-meta").hidden = !faltaMeta;
+  $("#error-depto").hidden = !faltaDepto;
+  if (faltaMeta) { document.querySelector('input[name="meta"]').focus(); return; }
+  if (faltaDepto) { document.querySelector('select[name="depto"]').focus(); return; }
+  buscar();
+});
+document.querySelectorAll('input[name="meta"]').forEach((i) => i.addEventListener("change", () => ($("#error-meta").hidden = true)));
+document.querySelector('select[name="depto"]').addEventListener("change", () => ($("#error-depto").hidden = true));
 
 // "Ver cómo terminar...": cambia la meta y vuelve a buscar
 $("#lista").addEventListener("click", (e) => {
