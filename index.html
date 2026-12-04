@@ -94,6 +94,9 @@
     .grilla-2 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     #resultados h1 { font-size: 34px !important; }
   }
+  .falta { background: #FFF4E5; border: 1px solid #F2C98B; border-radius: 12px; padding: 12px 14px; font-size: 15px; color: #5C2607; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+  .enlace-boton { background: none; border: 0; padding: 0; min-height: 32px; font: inherit; font-weight: 700; color: var(--acento); text-decoration: underline; cursor: pointer; }
+  @media (min-width: 900px) { .metas { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   [hidden] { display: none !important; }
 </style>
 </head>
@@ -113,13 +116,14 @@
 
     <form id="formulario" novalidate>
       <fieldset>
-        <legend>1. ¿Qué es lo último que terminaste?</legend>
-        <div class="grilla-2">
-          <label class="opcion"><input type="radio" name="nivel" value="1"><span>Escuela</span></label>
-          <label class="opcion"><input type="radio" name="nivel" value="2"><span>Ciclo básico</span></label>
-          <label class="opcion"><input type="radio" name="nivel" value="3" checked><span>Bachillerato</span></label>
-          <label class="opcion"><input type="radio" name="nivel" value="0"><span>No estoy seguro/a</span></label>
-          <label class="opcion" style="grid-column: 1 / -1"><input type="radio" name="nivel" value="p"><span>Busco para un niño o niña (jardín o escuela)</span></label>
+        <legend>1. ¿Qué querés hacer?</legend>
+        <div class="grilla-2 metas">
+          <label class="opcion"><input type="radio" name="meta" value="escuela"><span>Terminar la escuela</span></label>
+          <label class="opcion"><input type="radio" name="meta" value="liceo"><span>Terminar el liceo o la UTU</span></label>
+          <label class="opcion"><input type="radio" name="meta" value="tecnica" checked><span>Estudiar una carrera técnica</span></label>
+          <label class="opcion"><input type="radio" name="meta" value="docente"><span>Ser docente o educador/a</span></label>
+          <label class="opcion"><input type="radio" name="meta" value="curso"><span>Hacer un curso o taller corto</span></label>
+          <label class="opcion"><input type="radio" name="meta" value="hijo"><span>Inscribir a mi hijo o hija</span></label>
         </div>
       </fieldset>
 
@@ -154,22 +158,28 @@
       </fieldset>
 
       <fieldset style="margin-top: 26px">
-        <legend>3. ¿Qué te interesa?</legend>
-        <p class="ayuda">Podés elegir más de uno, o ninguno para ver todo. Filtra los talleres para personas adultas.</p>
+        <legend>3. ¿Qué temas te interesan?</legend>
+        <p class="ayuda">Opcional. Podés elegir más de uno.</p>
         <div class="pastillas">
-          <label class="opcion"><input type="checkbox" name="interes" value="tecnologia" checked><span>Tecnología</span></label>
-          <label class="opcion"><input type="checkbox" name="interes" value="salud"><span>Salud</span></label>
-          <label class="opcion"><input type="checkbox" name="interes" value="ensenar"><span>Enseñar</span></label>
+          <label class="opcion"><input type="checkbox" name="interes" value="tecnologia"><span>Tecnología</span></label>
           <label class="opcion"><input type="checkbox" name="interes" value="gastronomia"><span>Gastronomía</span></label>
-          <label class="opcion"><input type="checkbox" name="interes" value="construccion"><span>Construcción</span></label>
-          <label class="opcion"><input type="checkbox" name="interes" value="arte"><span>Arte y diseño</span></label>
-          <label class="opcion"><input type="checkbox" name="interes" value="basica"><span>Terminar la escuela</span></label>
+          <label class="opcion"><input type="checkbox" name="interes" value="arte"><span>Arte, música y oficios</span></label>
           <label class="opcion"><input type="checkbox" name="interes" value="belleza"><span>Belleza y peluquería</span></label>
           <label class="opcion"><input type="checkbox" name="interes" value="huerta"><span>Huerta y jardinería</span></label>
+          <label class="opcion"><input type="checkbox" name="interes" value="construccion"><span>Carpintería</span></label>
         </div>
       </fieldset>
 
-      <label class="check" style="margin-top: 20px"><input type="checkbox" name="adultos"> Busco opciones para personas adultas</label>
+      <fieldset style="margin-top: 26px">
+        <legend>4. ¿Qué es lo último que terminaste?</legend>
+        <p class="ayuda">Opcional. Lo usamos para decirte si te falta algo antes de anotarte.</p>
+        <div class="grilla-2">
+          <label class="opcion"><input type="radio" name="nivel" value="0"><span>Nada todavía</span></label>
+          <label class="opcion"><input type="radio" name="nivel" value="1"><span>Escuela</span></label>
+          <label class="opcion"><input type="radio" name="nivel" value="2"><span>Ciclo básico</span></label>
+          <label class="opcion"><input type="radio" name="nivel" value="3"><span>Bachillerato</span></label>
+        </div>
+      </fieldset>
 
       <button class="boton" type="submit" style="margin-top: 26px">Ver mis opciones</button>
     </form>
@@ -1337,9 +1347,8 @@ const PLANES = [
  }
 ];
 
-const NIVELES = { "p": "Busco para un niño o niña", "0": "Sin especificar", "1": "Escuela terminada", "2": "Ciclo básico completo", "3": "Bachillerato completo" };
 const REQUISITOS = { 0: "[CONSULTAR]", 1: "Escuela terminada", 2: "Ciclo básico completo", 3: "Bachillerato completo" };
-const INTERESES = { tecnologia: "Tecnología", salud: "Salud", ensenar: "Enseñar", gastronomia: "Gastronomía", construccion: "Construcción", arte: "Arte y diseño", basica: "Terminar la escuela", belleza: "Belleza y peluquería", huerta: "Huerta y jardinería" };
+const INTERESES = { tecnologia: "Tecnología", gastronomia: "Gastronomía", arte: "Arte, música y oficios", belleza: "Belleza y peluquería", huerta: "Huerta y jardinería", construccion: "Carpintería", basica: "Terminar la escuela" };
 
 const $ = (s) => document.querySelector(s);
 const pinSVG = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B6E66" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
@@ -1403,9 +1412,28 @@ function tarjetaEspacio(e, cursos) {
 }
 
 const ETAPAS = { ini: "Educación inicial", pri: "Primaria", mb: "Educación media básica", ms: "Educación media superior", ter: "Terciaria" };
-const ETAPAS_POR_NIVEL = { p: ["ini", "pri"], "1": ["mb"], "2": ["ms"], "3": ["ter"], "0": ["mb", "ms", "ter"] };
+const REQUIERE = { ini: null, pri: null, mb: 1, ms: 2, ter: 3 };
+const NOMBRE_NIVEL = { 1: "la escuela", 2: "el ciclo básico", 3: "el bachillerato" };
+const METAS = {
+  escuela: { texto: "Terminar la escuela" },
+  liceo: { texto: "Terminar el liceo o la UTU", planes: (pl) => ["mb", "ms"].includes(pl.etapa) && pl.dir !== "cfe" },
+  tecnica: { texto: "Estudiar una carrera técnica", planes: (pl) => pl.dir === "dgetp" && ["ms", "ter"].includes(pl.etapa) },
+  docente: { texto: "Ser docente o educador/a", planes: (pl) => pl.dir === "cfe" },
+  curso: { texto: "Hacer un curso o taller corto" },
+  hijo: { texto: "Inscribir a mi hijo o hija", planes: (pl) => pl.dir === "dgeip" },
+};
+const NIVELES_TXT = { "0": "No terminé la escuela", "1": "Terminé la escuela", "2": "Terminé el ciclo básico", "3": "Terminé el bachillerato" };
 
-function tarjetaPlan(pl) {
+function avisoRequisito(etapa, nivel) {
+  const req = REQUIERE[etapa];
+  if (req === null || nivel === null || nivel >= req) return "";
+  const falta = NOMBRE_NIVEL[req];
+  const meta = req === 1 ? "escuela" : "liceo";
+  return `<div class="falta">Para anotarte primero necesitás terminar ${falta}.
+    <button type="button" class="enlace-boton" data-meta="${meta}">Ver cómo terminar ${falta}</button></div>`;
+}
+
+function tarjetaPlan(pl, nivel) {
   return `
   <article class="tarjeta plan">
     <div style="display:flex;gap:6px;flex-wrap:wrap">
@@ -1413,27 +1441,29 @@ function tarjetaPlan(pl) {
       <span class="origen real">Dato real</span>
     </div>
     <h3>${escapar(pl.nombre)}</h3>
-    <a class="enlace" href="${pl.url}" target="_blank" rel="noopener">Ver detalle en la ANEP <span aria-hidden="true">↗</span></a>
+    ${avisoRequisito(pl.etapa, nivel)}
+    <a class="enlace" href="${pl.url}" target="_blank" rel="noopener">Ver requisitos y dónde se dicta <span aria-hidden="true">↗</span></a>
   </article>`;
 }
 
-$("#formulario").addEventListener("submit", (e) => {
-  e.preventDefault();
-  const f = new FormData(e.target);
-  const nivel = f.get("nivel") || "0";
+function buscar() {
+  const f = new FormData($("#formulario"));
+  const meta = f.get("meta") || "tecnica";
   const depto = f.get("depto");
   const barrio = (f.get("barrio") || "").trim();
   const intereses = f.getAll("interes");
-  const adultos = f.get("adultos") === "on";
+  const nivel = f.get("nivel") === null ? null : Number(f.get("nivel"));
   const b = barrio.toLowerCase();
   const porBarrio = (bx) => (b && bx && bx.toLowerCase().includes(b) ? 0 : 1);
+  const M = METAS[meta];
 
-  const etapas = ETAPAS_POR_NIVEL[nivel];
-  const planes = PLANES.filter((pl) => etapas.includes(pl.etapa));
-  const cursosAdultos = adultos ? OFERTA.filter((o) => o.depto === depto).sort((x, y) => porBarrio(x.barrio) - porBarrio(y.barrio)) : [];
-  const espacios = adultos ? ESPACIOS
+  const planes = M.planes ? PLANES.filter(M.planes) : [];
+  const cursosAdultos = meta === "escuela" ? OFERTA.filter((o) => o.depto === depto).sort((x, y) => porBarrio(x.barrio) - porBarrio(y.barrio)) : [];
+  const espacios = (meta === "escuela" || meta === "curso") ? ESPACIOS
     .filter((s) => s.depto === depto)
-    .map((s) => ({ s, cursos: intereses.length === 0 ? s.cursos : s.cursos.filter((c) => intereses.includes(c.interes)) }))
+    .map((s) => ({ s, cursos: s.cursos.filter((c) =>
+      meta === "escuela" ? c.interes === "basica"
+        : c.interes !== "basica" && (intereses.length === 0 || intereses.includes(c.interes))) }))
     .filter((x) => x.cursos.length > 0)
     .sort((x, y) => porBarrio(x.s.barrio) - porBarrio(y.s.barrio)) : [];
 
@@ -1443,27 +1473,30 @@ $("#formulario").addEventListener("submit", (e) => {
     { id: "sec-dgetp", dir: "dgetp", titulo: "UTU · Educación Técnico Profesional (DGETP)", items: [] },
     { id: "sec-cfe", dir: "cfe", titulo: "Formación en Educación (CFE)", items: [] },
     { id: "sec-codicen", dir: "codicen", titulo: "Escuelas rurales con 7.º, 8.º y 9.º (CODICEN)", items: [] },
-    { id: "sec-adultos", titulo: "Jóvenes y adultos (DEJA): cursos", items: [] },
-    { id: "sec-talleres", titulo: "Jóvenes y adultos (DEJA): talleres en tu barrio", items: [] },
+    { id: "sec-adultos", titulo: "Cursos para jóvenes y adultos (DEJA)", items: [] },
+    { id: "sec-talleres", titulo: meta === "escuela" ? "Clases con maestro/a en tu barrio (DEJA)" : "Talleres en tu barrio (DEJA)", items: [] },
   ];
   const sec = (id) => SECCIONES.find((s) => s.id === id);
-  planes.forEach((pl) => SECCIONES.find((s) => s.dir === pl.dir).items.push(tarjetaPlan(pl)));
+  planes.forEach((pl) => SECCIONES.find((s) => s.dir === pl.dir).items.push(tarjetaPlan(pl, nivel)));
   cursosAdultos.forEach((o) => sec("sec-adultos").items.push(tarjeta(o)));
   espacios.forEach((x) => sec("sec-talleres").items.push(tarjetaEspacio(x.s, x.cursos)));
   const conItems = SECCIONES.filter((s) => s.items.length > 0);
   const n = conItems.reduce((t, s) => t + s.items.length, 0);
 
-  $("#titulo-resultados").textContent = n === 0 ? "No encontramos opciones con esas respuestas" : n === 1 ? "Tenés 1 opción" : `Tenés ${n} opciones`;
-  const chips = [NIVELES[nivel], barrio ? `${barrio}, ${depto}` : depto, ...intereses.map((i) => INTERESES[i])];
-  if (adultos) chips.push("Para personas adultas");
+  $("#titulo-resultados").textContent = n === 0 ? "Todavía no tenemos opciones para esa búsqueda" : n === 1 ? "Tenés 1 opción" : `Tenés ${n} opciones`;
+  const chips = [M.texto, barrio ? `${barrio}, ${depto}` : depto, ...intereses.map((i) => INTERESES[i])];
+  if (nivel !== null) chips.push(NIVELES_TXT[nivel]);
   $("#resumen").innerHTML = chips.map((c) => `<span>${escapar(c)}</span>`).join("");
 
   $("#saltos").innerHTML = conItems.length > 1
     ? `<span class="saltos-label">Ir a:</span>` + conItems.map((s) => `<a href="#${s.id}">${escapar(s.titulo)} (${s.items.length})</a>`).join("")
     : "";
 
+  const vacio = (meta === "escuela" || meta === "curso")
+    ? `Por ahora tenemos los cursos y talleres para personas adultas de Montevideo, Rivera y San José. Para otros departamentos, llamá a la ANEP al <a href="tel:29007070">2900 7070</a>.`
+    : "Probá con otras respuestas.";
   $("#lista").innerHTML = n === 0
-    ? `<div class="caja vacio">Probá con otras respuestas.</div>`
+    ? `<div class="caja vacio">${vacio}</div>`
     : conItems.map((s) => `
       <section class="seccion" id="${s.id}" aria-labelledby="${s.id}-t">
         <h2 class="seccion-titulo" id="${s.id}-t">${escapar(s.titulo)} <span>${s.items.length}</span></h2>
@@ -1475,6 +1508,16 @@ $("#formulario").addEventListener("submit", (e) => {
   $("#resultados").hidden = false;
   window.scrollTo(0, 0);
   $("#titulo-resultados").focus();
+}
+
+$("#formulario").addEventListener("submit", (e) => { e.preventDefault(); buscar(); });
+
+// "Ver cómo terminar...": cambia la meta y vuelve a buscar
+$("#lista").addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-meta]");
+  if (!btn) return;
+  const radio = document.querySelector(`input[name="meta"][value="${btn.dataset.meta}"]`);
+  if (radio) { radio.checked = true; buscar(); }
 });
 
 $("#volver").addEventListener("click", () => {
