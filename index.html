@@ -29,6 +29,20 @@
   .ayuda { margin: -6px 0 2px; font-size: 14px; color: var(--texto3); }
   .grilla-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .pastillas { display: flex; flex-wrap: wrap; gap: 8px; }
+  .circulos { display: flex; flex-wrap: wrap; justify-content: center; gap: 22px 8px; }
+  .circulo { position: relative; width: 126px; display: flex; flex-direction: column; align-items: center; gap: 10px; cursor: pointer; }
+  .circulo input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+  .circulo .circ { position: relative; width: 96px; height: 96px; border-radius: 50%; background: #fff; border: 2px solid var(--borde-campo); display: flex; align-items: center; justify-content: center; color: var(--acento); transition: transform .15s, background .15s, border-color .15s; }
+  .circulo .ico { width: 42px; height: 42px; }
+  .circulo:hover .circ { transform: scale(1.05); border-color: var(--acento); }
+  .circulo input:focus-visible + .circ { outline: 3px solid #F2A900; outline-offset: 3px; }
+  .circulo input:checked + .circ { background: var(--acento); border-color: var(--acento); color: #fff; }
+  .circulo .tilde { position: absolute; top: -2px; right: -2px; width: 28px; height: 28px; border-radius: 50%; background: #F2A900; color: #1F2A2E; display: none; align-items: center; justify-content: center; }
+  .circulo input:checked + .circ .tilde { display: flex; }
+  .circulo .txt { font-size: 15px; line-height: 1.3; text-align: center; }
+  .circulo input:checked ~ .txt { font-weight: 700; color: var(--acento-osc); }
+  @media (max-width: 480px) { .circulos { gap: 16px 2px; } .circulo { width: 100px; } .circulo .circ { width: 82px; height: 82px; } .circulo .ico { width: 36px; height: 36px; } .circulo .txt { font-size: 14px; } }
+  @media (prefers-reduced-motion: reduce) { .circulo .circ { transition: none; } }
   .opcion { position: relative; }
   .opcion input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
   .opcion span { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 16px; border: 1.5px solid var(--borde-campo); background: #fff; border-radius: 12px; font-size: 15px; text-align: center; }
@@ -179,14 +193,14 @@
     <form id="formulario" novalidate autocomplete="off">
       <fieldset>
         <legend>1. ¿Qué querés hacer?</legend>
-        <div class="grilla-2 metas">
-          <label class="opcion"><input type="radio" name="meta" value="escuela"><span>Terminar la escuela</span></label>
-          <label class="opcion"><input type="radio" name="meta" value="basico"><span>Terminar el ciclo básico (7.º a 9.º)</span></label>
-          <label class="opcion"><input type="radio" name="meta" value="bachillerato"><span>Hacer el bachillerato</span></label>
-          <label class="opcion"><input type="radio" name="meta" value="tecnica"><span>Estudiar una carrera técnica</span></label>
-          <label class="opcion"><input type="radio" name="meta" value="docente"><span>Ser docente o educador/a</span></label>
-          <label class="opcion"><input type="radio" name="meta" value="curso"><span>Hacer un curso o taller corto</span></label>
-          <label class="opcion"><input type="radio" name="meta" value="hijo"><span>Inscribir a mi hijo o hija</span></label>
+        <div class="circulos metas">
+          <label class="circulo"><input type="radio" name="meta" value="escuela"><span class="circ"><span class="tilde" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M14 7l3 3"/></svg></span><span class="txt">Terminar la escuela</span></label>
+          <label class="circulo"><input type="radio" name="meta" value="basico"><span class="circ"><span class="tilde" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h6a3 3 0 013 3v12a2 2 0 00-2-2H3z"/><path d="M21 5h-6a3 3 0 00-3 3v12a2 2 0 012-2h7z"/></svg></span><span class="txt">Terminar el ciclo básico (7.º a 9.º)</span></label>
+          <label class="circulo"><input type="radio" name="meta" value="bachillerato"><span class="circ"><span class="tilde" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/><path d="M22 9v6"/></svg></span><span class="txt">Hacer el bachillerato</span></label>
+          <label class="circulo"><input type="radio" name="meta" value="tecnica"><span class="circ"><span class="tilde" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.2 2h-.4a2 2 0 00-2 2v.2a2 2 0 01-1 1.7l-.4.3a2 2 0 01-2 0l-.2-.1a2 2 0 00-2.7.7l-.2.4a2 2 0 00.7 2.7l.2.1a2 2 0 011 1.7v.5a2 2 0 01-1 1.7l-.2.1a2 2 0 00-.7 2.7l.2.4a2 2 0 002.7.7l.2-.1a2 2 0 012 0l.4.3a2 2 0 011 1.7v.2a2 2 0 002 2h.4a2 2 0 002-2v-.2a2 2 0 011-1.7l.4-.3a2 2 0 012 0l.2.1a2 2 0 002.7-.7l.2-.4a2 2 0 00-.7-2.7l-.2-.1a2 2 0 01-1-1.7v-.5a2 2 0 011-1.7l.2-.1a2 2 0 00.7-2.7l-.2-.4a2 2 0 00-2.7-.7l-.2.1a2 2 0 01-2 0l-.4-.3a2 2 0 01-1-1.7V4a2 2 0 00-2-2z"/><circle cx="12" cy="12" r="3"/></svg></span><span class="txt">Estudiar una carrera técnica</span></label>
+          <label class="circulo"><input type="radio" name="meta" value="docente"><span class="circ"><span class="tilde" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="12" rx="1.5"/><path d="M7 21l3-6M17 21l-3-6"/><path d="M7 8h6M7 11h4"/></svg></span><span class="txt">Ser docente o educador/a</span></label>
+          <label class="circulo"><input type="radio" name="meta" value="curso"><span class="circ"><span class="tilde" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 100 18c1.2 0 1.8-.9 1.4-2-.4-1.2.4-2.3 1.7-2.3H17a4 4 0 004-4c0-5.2-4-9.7-9-9.7z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/></svg></span><span class="txt">Hacer un curso o taller corto</span></label>
+          <label class="circulo"><input type="radio" name="meta" value="hijo"><span class="circ"><span class="tilde" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="5" r="2.5"/><path d="M4 21v-7a4 4 0 018 0v7"/><circle cx="17" cy="10" r="2"/><path d="M14 21v-4a3 3 0 016 0v4"/></svg></span><span class="txt">Inscribir a mi hijo o hija</span></label>
         </div>
         <p class="error-campo" id="error-meta" hidden>Elegí una opción para seguir.</p>
       </fieldset>
