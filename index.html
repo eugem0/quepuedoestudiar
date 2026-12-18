@@ -154,6 +154,9 @@
   .filtro:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
   .aviso-deja { background: #FFF8E6; border-color: #F2D48B; font-size: 15px; line-height: 1.5; }
   .aviso-deja strong { display: inline; }
+  .aviso-insc { background: #E7F1FB; border-color: #A9C8EA; font-size: 15px; line-height: 1.5; }
+  .aviso-insc strong { display: inline; }
+  .fuente-aviso { display: block; margin-top: 6px; font-size: 13px; color: #45596F; }
   [hidden] { display: none !important; }
 </style>
 </head>
@@ -6524,7 +6527,15 @@ function buscar(opciones = {}) {
   const vacio = (meta === "escuela" || meta === "curso")
     ? `Probá con otros temas.`
     : "Probá con otras respuestas.";
-  $("#lista").innerHTML = avisoDeja + (n === 0
+  const hoy = new Date();
+  const fuenteUTU = '<a href="https://eduterciaria.utu.edu.uy/2026/12/09/preinscripciones-para-educacion-terciaria-2027-comienzan-el-lunes-30-de-noviembre/" target="_blank" rel="noopener">Educación Terciaria de UTU</a>';
+  let avisoInsc = "";
+  if (meta === "tecnica" && hoy <= new Date("2027-02-26T03:00:00Z")) {
+    avisoInsc = `<div class="caja aviso-insc"><strong>Preinscripciones 2027 a carreras de UTU: del 1 al 25 de febrero de 2027.</strong> Se hacen por internet en <a href="https://www.utu.edu.uy/agenda/" target="_blank" rel="noopener">utu.edu.uy/agenda</a>. Necesitás tu cédula y la escolaridad, Fórmula 69 o boletín. Podés anotarte con hasta 2 materias previas de bachillerato (3 en algunas carreras). Si hay más gente que lugares, se sortea el 26 de febrero y confirmás tu lugar del 26 al 28. Tecnólogo en Madera, en Producción Equina e Industrial Mecánico se anotan por Udelar, y Tecnólogo en Informática en algunas sedes por UTEC.<span class="fuente-aviso">Fuente: ${fuenteUTU}</span></div>`;
+  } else if (meta === "bachillerato" && hoy <= new Date("2026-12-31T03:00:00Z")) {
+    avisoInsc = `<div class="caja aviso-insc"><strong>Inscripciones 2027 al bachillerato de UTU: hasta el 30 de diciembre.</strong> Primero sacás turno en <a href="https://www.utu.edu.uy/agenda/" target="_blank" rel="noopener">utu.edu.uy/agenda</a> (hasta el 29 de diciembre a las 23:59) y después vas a anotarte al centro el día de tu turno. Las fechas cambian según tu edad: de 14 a 19 años, de 20 a 29, y de 30 en adelante. Si no llegás, hay otro período en febrero. En el liceo, consultá directamente en el centro.<span class="fuente-aviso">Fuente: <a href="https://escuelavillamunoz.utu.edu.uy/2026/11/26/agenda-y-preinscripcion-2027/" target="_blank" rel="noopener">cronograma de inscripciones de UTU 2027</a></span></div>`;
+  }
+  $("#lista").innerHTML = avisoInsc + avisoDeja + (n === 0
     ? `<div class="caja vacio">${vacio}</div>`
     : conItems.map((s) => `
       <section class="seccion" id="${s.id}" aria-labelledby="${s.id}-t" style="--sec: ${COLORES[s.id][0]}; --sec-suave: ${COLORES[s.id][1]}">
