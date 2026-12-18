@@ -144,6 +144,7 @@
   @media (max-width: 600px) { .seccion { margin: 0 -8px; padding: 16px 12px; } }
   @media (min-width: 900px) { .seccion { padding: 28px; } }
   .error-campo { color: #8A4B00; background: #FFF4E0; border-radius: 8px; padding: 8px 12px; margin: 10px 0 0; font-weight: 600; }
+  .link-boton { background: none; border: 0; padding: 0; color: inherit; text-decoration: underline; font: inherit; cursor: pointer; font-weight: 600; }
   .filtros { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
   .fila-filtros { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
   .fila-label { font-size: 13px; font-weight: 700; color: var(--texto3); margin-right: 2px; }
@@ -217,8 +218,8 @@
           </select>
         </label>
         <p class="error-campo" id="error-depto" hidden>Elegí tu departamento para seguir.</p>
-        <label class="campo">Barrio o localidad (opcional)
-          <input type="text" name="barrio" placeholder="Ej.: Cordón">
+        <label class="campo" id="campo-barrio" hidden>Barrio o localidad (opcional)
+          <select name="barrio"><option value="">Todo el departamento</option></select>
         </label>
       </fieldset>
 
@@ -304,7 +305,7 @@ const ESPACIOS = [
   "espacio": true,
   "nombre": "ACSUC",
   "depto": "Montevideo",
-  "barrio": "Barrio de los Judios",
+  "barrio": "Barrio de los Judíos",
   "direccion": "Doctor Juan Carlos Patrón e Inca 1827",
   "telefono": "22094765",
   "discapacidad": true,
@@ -459,7 +460,7 @@ const ESPACIOS = [
   "espacio": true,
   "nombre": "Asociación Procardias (PLENADI)",
   "depto": "Montevideo",
-  "barrio": "Sur",
+  "barrio": "Barrio Sur",
   "direccion": "Durazno 2025",
   "telefono": "24115050",
   "discapacidad": false,
@@ -648,7 +649,7 @@ const ESPACIOS = [
   "espacio": true,
   "nombre": "Centro Artigas",
   "depto": "Montevideo",
-  "barrio": "Jardines del Hipodromo",
+  "barrio": "Jardines del Hipódromo",
   "direccion": "Libia 3388",
   "telefono": "2400002",
   "discapacidad": true,
@@ -943,7 +944,7 @@ const ESPACIOS = [
   "espacio": true,
   "nombre": "COOPERATIVA TOTEM (Las Malvinas)",
   "depto": "Montevideo",
-  "barrio": "Nuevo Paris",
+  "barrio": "Nuevo París",
   "direccion": "Yugoslavia 1034",
   "telefono": "23585354",
   "discapacidad": false,
@@ -1267,7 +1268,7 @@ const ESPACIOS = [
   "espacio": true,
   "nombre": "Estación Esperanza",
   "depto": "Montevideo",
-  "barrio": "Villa García/San Ildefonso",
+  "barrio": "Villa García",
   "direccion": "Ruta 8km 20800",
   "telefono": "22221010",
   "discapacidad": true,
@@ -1426,7 +1427,7 @@ const ESPACIOS = [
   "espacio": true,
   "nombre": "Plan Integración Socio-Habitaciónal Unión (Campo GALUSSO)",
   "depto": "Montevideo",
-  "barrio": "La Unión",
+  "barrio": "Unión",
   "direccion": "José de Etchegaray 2287 esq. Molinos de la unión",
   "telefono": "91461694",
   "discapacidad": false,
@@ -1708,7 +1709,7 @@ const ESPACIOS = [
   "espacio": true,
   "nombre": "Villa Centauro",
   "depto": "Montevideo",
-  "barrio": "Eje Ruta 8. Villa Garcia",
+  "barrio": "Villa García",
   "direccion": "Ruta 8 km 18.600 Parada N° 14 Salón Barrios Unidos.Sobre la ruta, esq. Laurelino Vázquez.",
   "telefono": "22221512",
   "discapacidad": false,
@@ -2735,7 +2736,7 @@ const ESPACIOS = [
   "espacio": true,
   "nombre": "Com. Fom P. del Plata - Anfiteatro",
   "depto": "Canelones",
-  "barrio": "P. del Plata",
+  "barrio": "Parque del Plata",
   "direccion": "Calle W entre Calle 24 y Av. Argentina",
   "telefono": "98752575",
   "discapacidad": false,
@@ -2786,7 +2787,7 @@ const ESPACIOS = [
   "espacio": true,
   "nombre": "Centro de Barrio Colinas de Solymar",
   "depto": "Canelones",
-  "barrio": "Colinas de Solymar/C. de la Costa",
+  "barrio": "Colinas de Solymar",
   "direccion": "Aconcagua 4184 esq. calle 6",
   "telefono": "1828",
   "discapacidad": false,
@@ -2810,7 +2811,7 @@ const ESPACIOS = [
   "espacio": true,
   "nombre": "Centro de Barrio Pinar Norte",
   "depto": "Canelones",
-  "barrio": "Pinar Norte/C. de la Costa",
+  "barrio": "Pinar Norte",
   "direccion": "Itapebi esq Colonia",
   "telefono": "1828",
   "discapacidad": false,
@@ -6480,13 +6481,17 @@ function buscar(opciones = {}) {
 
   const planes = M.planes ? PLANES.filter(M.planes) : [];
   const cursosAdultos = meta === "escuela" ? OFERTA.filter((o) => o.depto === depto).sort((x, y) => porBarrio(x.barrio) - porBarrio(y.barrio)) : [];
-  const espacios = (meta === "escuela" || meta === "curso") ? ESPACIOS
+  const espaciosTodos = (meta === "escuela" || meta === "curso") ? ESPACIOS
     .filter((s) => s.depto === depto)
     .map((s) => ({ s, cursos: s.cursos.filter((c) =>
       meta === "escuela" ? c.interes === "basica"
         : c.interes !== "basica" && (intereses.length === 0 || intereses.includes(c.interes))) }))
     .filter((x) => x.cursos.length > 0)
     .sort((x, y) => porBarrio(x.s.barrio) - porBarrio(y.s.barrio)) : [];
+  // Si eligió barrio: se muestran solo los de ese barrio; si no hay, todos con un aviso
+  const enBarrio = barrio ? espaciosTodos.filter((x) => x.s.barrio === barrio) : [];
+  const sinEnBarrio = !!barrio && enBarrio.length === 0 && espaciosTodos.length > 0;
+  const espacios = barrio && enBarrio.length ? enBarrio : espaciosTodos;
 
   const SECCIONES = [
     { id: "sec-carreras", corto: "Carreras de UTU", titulo: "Carreras terciarias de UTU en 2027", items: [] },
@@ -6568,6 +6573,9 @@ function buscar(opciones = {}) {
       <section class="seccion" id="${s.id}" aria-labelledby="${s.id}-t" style="--sec: ${COLORES[s.id][0]}; --sec-suave: ${COLORES[s.id][1]}">
         <h2 class="seccion-titulo" id="${s.id}-t">${escapar(s.titulo)} <span>${cuenta(s)}</span></h2>
         ${(s.id === "sec-talleres" || s.id === "sec-adultos") && avisoAnioDeja ? avisoAnioDeja : ""}
+        ${s.id === "sec-talleres" && barrio ? (sinEnBarrio
+          ? `<p class="nota" style="margin:0">No encontramos lugares en ${escapar(barrio)}. Te mostramos los de todo ${escapar(depto)}.</p>`
+          : `<p class="nota" style="margin:0">Mostrando solo ${escapar(barrio)}. <button type="button" class="link-boton" data-quitar-barrio>Ver todo ${escapar(depto)}</button></p>`) : ""}
         ${s.id === "sec-carreras" ? `<p class="nota" style="margin:0">Carreras que UTU abre en 2027 en ${escapar(depto)}, centro por centro. Para ver la dirección y el contacto de cada centro, buscalo en la <a href="https://www.utu.edu.uy/ofertaeducativa-2027/?est=niv3" target="_blank" rel="noopener">oferta 2027 de UTU</a>, o mirá <a href="https://eduterciaria.utu.edu.uy/carreras/" target="_blank" rel="noopener">de qué se trata cada carrera</a>. Los requisitos para anotarte están más abajo.</p>` : ""}
         ${s.dir ? `<p class="nota" style="margin:0">Planes de todo el país. Para saber en qué centro se dicta cada uno, mirá el <a href="https://sig.anep.edu.uy/siganep" target="_blank" rel="noopener">mapa de centros de la ANEP</a>.</p>` : ""}
         <div class="grilla-tarjetas">${s.items.join("")}</div>
@@ -6623,6 +6631,21 @@ $("#formulario").addEventListener("submit", (e) => {
 });
 document.querySelectorAll('input[name="meta"]').forEach((i) => i.addEventListener("change", () => ($("#error-meta").hidden = true)));
 document.querySelector('select[name="depto"]').addEventListener("change", () => ($("#error-depto").hidden = true));
+function actualizarBarrios() {
+  const depto = document.querySelector('select[name="depto"]').value;
+  const sel = document.querySelector('select[name="barrio"]');
+  const raro = /\d{3}|esq|avda|entre|s\/n| y /i;
+  const lista = [...new Set(ESPACIOS.filter((s) => s.depto === depto && s.barrio && s.barrio !== depto && !raro.test(s.barrio)).map((s) => s.barrio))]
+    .sort((x, y) => x.localeCompare(y, "es"));
+  sel.innerHTML = `<option value="">Todo el departamento</option>` + lista.map((x) => `<option>${escapar(x)}</option>`).join("");
+  document.getElementById("campo-barrio").hidden = lista.length < 2;
+}
+document.querySelector('select[name="depto"]').addEventListener("change", actualizarBarrios);
+document.addEventListener("click", (e) => {
+  if (!e.target.closest("[data-quitar-barrio]")) return;
+  document.querySelector('select[name="barrio"]').value = "";
+  buscar({ mantenerScroll: true });
+});
 
 // "Ver cómo terminar...": cambia la meta y vuelve a buscar
 $("#lista").addEventListener("click", (e) => {
