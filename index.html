@@ -6550,6 +6550,11 @@ function buscar(opciones = {}) {
     ? `Probá con otros temas.`
     : "Probá con otras respuestas.";
   const hoy = new Date();
+  // Año de las planillas de la DEJA cargadas. Al cargar las nuevas, cambiar este número y el aviso desaparece.
+  const DEJA_ANIO = 2026;
+  const avisoAnioDeja = hoy >= new Date(DEJA_ANIO, 11, 1)
+    ? `<div class="caja aviso-deja" style="margin:0"><strong>Estos cursos son de ${DEJA_ANIO}.</strong> La ANEP todavía no publicó los cursos y talleres de la DEJA para ${DEJA_ANIO + 1}. Muchos se repiten, pero antes de ir llamá al lugar para confirmar que sigue y en qué horario.</div>`
+    : "";
   const fuenteUTU = '<a href="https://eduterciaria.utu.edu.uy/2026/12/09/preinscripciones-para-educacion-terciaria-2027-comienzan-el-lunes-30-de-noviembre/" target="_blank" rel="noopener">Educación Terciaria de UTU</a>';
   let avisoInsc = "";
   if (meta === "tecnica" && hoy <= new Date("2027-02-26T03:00:00Z")) {
@@ -6562,6 +6567,7 @@ function buscar(opciones = {}) {
     : conItems.map((s) => `
       <section class="seccion" id="${s.id}" aria-labelledby="${s.id}-t" style="--sec: ${COLORES[s.id][0]}; --sec-suave: ${COLORES[s.id][1]}">
         <h2 class="seccion-titulo" id="${s.id}-t">${escapar(s.titulo)} <span>${cuenta(s)}</span></h2>
+        ${(s.id === "sec-talleres" || s.id === "sec-adultos") && avisoAnioDeja ? avisoAnioDeja : ""}
         ${s.id === "sec-carreras" ? `<p class="nota" style="margin:0">Carreras que UTU abre en 2027 en ${escapar(depto)}, centro por centro. Para ver la dirección y el contacto de cada centro, buscalo en la <a href="https://www.utu.edu.uy/ofertaeducativa-2027/?est=niv3" target="_blank" rel="noopener">oferta 2027 de UTU</a>, o mirá <a href="https://eduterciaria.utu.edu.uy/carreras/" target="_blank" rel="noopener">de qué se trata cada carrera</a>. Los requisitos para anotarte están más abajo.</p>` : ""}
         ${s.dir ? `<p class="nota" style="margin:0">Planes de todo el país. Para saber en qué centro se dicta cada uno, mirá el <a href="https://sig.anep.edu.uy/siganep" target="_blank" rel="noopener">mapa de centros de la ANEP</a>.</p>` : ""}
         <div class="grilla-tarjetas">${s.items.join("")}</div>
