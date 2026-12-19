@@ -197,6 +197,7 @@
   .fecha h3 { margin: 0; font-size: 18px; line-height: 1.25; }
   .fecha-txt { margin: 0; font-size: 15px; line-height: 1.45; }
   .fecha a { font-weight: 700; }
+  .fecha-links { display: flex; flex-wrap: wrap; gap: 6px 18px; }
   .fecha .fuente-aviso { margin: 0; }
   .sin-fin { margin: -4px 0 0; font-size: 14px; color: #4A5559; }
   .periodos { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
@@ -6546,12 +6547,13 @@ const INSCRIPCIONES = [
   { metas: ["bachillerato"], sec: "sec-codicen", etiqueta: "Uruguay Estudia", titulo: "Terminar el bachillerato con tutorías",
     periodos: [["2026-12-17", null]],
     texto: "Para mayores de 18 años con hasta 4 materias pendientes y que no se inscribieron el último año. Tutorías en liceos y escuelas técnicas. Te anotás con un formulario web.",
-    link: ["https://uruguayestudia.anep.edu.uy/", "Anotarte en Uruguay Estudia"],
+    link: ["https://uruguayestudia.anep.edu.uy/inscripcion-2027/liceos", "Formulario para liceo"],
+    link2: ["https://uruguayestudia.anep.edu.uy/inscripcion-2027/utu", "Formulario para UTU"],
     fuente: ["https://www.anep.edu.uy/programa-uruguay-estudia-abiertas-inscripciones-para-propuestas-educativas-2027", "ANEP: Uruguay Estudia 2027"] },
   { metas: ["basico"], sec: "sec-codicen", etiqueta: "Uruguay Estudia", titulo: "Terminar el ciclo básico en un año",
     periodos: [["2026-12-17", null]],
     texto: "Para mayores de 21 años que terminaron la escuela. Inscripción presencial en los liceos que lo ofrecen y en los centros de jóvenes y adultos.",
-    link: ["https://uruguayestudia.anep.edu.uy/", "Ver Uruguay Estudia"],
+    link: ["https://www.anep.edu.uy/codicen/dsie/deja/oferta", "Ver dónde anotarte (centros de jóvenes y adultos)"],
     fuente: ["https://www.anep.edu.uy/programa-uruguay-estudia-abiertas-inscripciones-para-propuestas-educativas-2027", "ANEP: Uruguay Estudia 2027"] },
   { metas: ["tecnica"], sec: "sec-dgetp", etiqueta: "UTU", titulo: "Carreras terciarias de UTU",
     periodos: [["2026-11-30", "2026-12-13"], ["2027-02-01", "2027-02-25"]],
@@ -6566,7 +6568,7 @@ const INSCRIPCIONES = [
   { metas: ["docente"], sec: "sec-codicen", etiqueta: "Uruguay Estudia", titulo: "Terminar tu carrera docente",
     periodos: [["2026-12-17", null]],
     texto: "Si te quedan hasta 5 materias o unidades curriculares (sin contar las didácticas prácticas) de Magisterio, Profesorado, Maestro Técnico o Educador Social. Tutorías en todo el país.",
-    link: ["https://uruguayestudia.anep.edu.uy/", "Anotarte en Uruguay Estudia"],
+    link: ["https://uruguayestudia.anep.edu.uy/inscripcion-2027/formacion-docente", "Formulario de inscripción"],
     fuente: ["https://www.anep.edu.uy/programa-uruguay-estudia-abiertas-inscripciones-para-propuestas-educativas-2027", "ANEP: Uruguay Estudia 2027"] },
   { metas: ["escuela", "curso"], deptos: ["Montevideo", "San José", "Rivera"], sec: "sec-adultos", etiqueta: "Jóvenes y adultos", titulo: "Centros de Adultos de la DEJA",
     periodos: [["2027-02-15", "2027-02-19"]],
@@ -6629,7 +6631,7 @@ function bloqueFechas(meta, depto) {
         ${clase === "cerrada" ? `<p class="aviso-cerrada">Las inscripciones fueron ${ps.length > 1 ? "en dos períodos" : `del ${rango(ultimo.d, ultimo.h)}`} y ya cerraron. Consultá en el centro si hay otra instancia.</p>` : ""}
         ${lista}
         <p class="fecha-txt">${escapar(x.texto)}</p>
-        <a href="${x.link[0]}" target="_blank" rel="noopener">${escapar(x.link[1])}</a>
+        <div class="fecha-links"><a href="${x.link[0]}" target="_blank" rel="noopener">${escapar(x.link[1])}</a>${x.link2 ? `<a href="${x.link2[0]}" target="_blank" rel="noopener">${escapar(x.link2[1])}</a>` : ""}</div>
         <p class="fuente-aviso">Fuente: <a href="${x.fuente[0]}" target="_blank" rel="noopener">${escapar(x.fuente[1])}</a></p>
       </article>`;
       return { orden, html };
