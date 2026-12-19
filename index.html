@@ -184,6 +184,10 @@
   .fecha.pronto .estado { color: #6B3A00; background: #FBD99A; }
   .fecha.proxima { border-color: #8DB4DE; background: #F2F7FD; }
   .fecha.proxima .estado { color: #1C4E80; background: #DCEAF8; }
+  .fecha.cerrada { border-color: #C9CDC9; background: #F4F4F2; color: #4A5559; }
+  .fecha.cerrada .estado { color: #3F474A; background: #E2E3E0; }
+  .fecha.cerrada .cal b { color: #6A7376; }
+  .aviso-cerrada { margin: 0; font-size: 15px; font-weight: 700; color: #3F474A; }
   .fecha-cab { display: flex; gap: 14px; align-items: center; }
   .fecha .cal { flex: 0 0 auto; width: 80px; text-align: center; background: #fff; border: 1px solid #D9E2DC; border-radius: 12px; padding: 6px 0; display: flex; flex-direction: column; }
   .fecha .cal span { font-size: 12px; font-weight: 700; letter-spacing: .06em; color: #4A5559; }
@@ -6592,7 +6596,9 @@ function bloqueFechas(meta, depto) {
       const ps = x.periodos.map(([a, b]) => ({ d: aFecha(a), h: b ? aFecha(b) : new Date(2099, 0, 1), sinFin: !b }));
       const actual = ps.find((p) => p.d <= hoy && hoy <= p.h);
       const prox = ps.find((p) => p.d > hoy);
-      if (!actual && !prox) return null;
+      const ultimo = ps[ps.length - 1];
+      const diasCerrada = Math.round((hoy - ultimo.h) / DIA);
+      if (!actual && !prox && diasCerrada > 30) return null; // pasado un mes de cerrada, se oculta
       let estado, clase, orden, grande;
       if (actual && actual.sinFin) {
         clase = "abierta"; estado = "Abierta ahora"; orden = 500; grande = ["DESDE", actual.d];
@@ -6601,6 +6607,9 @@ function bloqueFechas(meta, depto) {
         if (quedan <= 14) { clase = "pronto"; estado = quedan === 0 ? "Cierra hoy" : quedan === 1 ? "Cierra mañana" : `Cierra en ${quedan} días`; }
         else { clase = "abierta"; estado = "Abierta ahora"; }
         orden = quedan; grande = ["HASTA", actual.h];
+      } else if (!prox) {
+        clase = "cerrada"; estado = "Cerrada";
+        orden = 2000 + diasCerrada; grande = ["CERRÓ", ultimo.h];
       } else {
         clase = "proxima"; estado = `Abre el ${prox.d.getDate()} de ${MESES_L[prox.d.getMonth()]}`;
         orden = 1000 + Math.round((prox.d - hoy) / DIA); grande = ["DESDE", prox.d];
@@ -6615,8 +6624,9 @@ function bloqueFechas(meta, depto) {
           <div class="cal" aria-hidden="true"><span>${grande[0]}</span><b>${grande[1].getDate()}</b><span>${MESES[grande[1].getMonth()].toUpperCase()}</span></div>
           <div><p class="fecha-etq" style="color:${COLORES[x.sec][0]}">${escapar(x.etiqueta)}</p><h3>${escapar(x.titulo)}</h3></div>
         </div>
-        <p class="vh">${grande[0] === "HASTA" ? "Hasta el" : "Desde el"} ${grande[1].getDate()} de ${MESES_L[grande[1].getMonth()]}.</p>
+        <p class="vh">${grande[0] === "HASTA" ? "Hasta el" : grande[0] === "DESDE" ? "Desde el" : "Cerró el"} ${grande[1].getDate()} de ${MESES_L[grande[1].getMonth()]}.</p>
         ${actual && actual.sinFin ? `<p class="sin-fin">Todavía no publicaron hasta cuándo.</p>` : ""}
+        ${clase === "cerrada" ? `<p class="aviso-cerrada">Las inscripciones fueron ${ps.length > 1 ? "en dos períodos" : `del ${rango(ultimo.d, ultimo.h)}`} y ya cerraron. Consultá en el centro si hay otra instancia.</p>` : ""}
         ${lista}
         <p class="fecha-txt">${escapar(x.texto)}</p>
         <a href="${x.link[0]}" target="_blank" rel="noopener">${escapar(x.link[1])}</a>
