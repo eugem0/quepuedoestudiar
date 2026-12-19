@@ -172,6 +172,7 @@
   .aviso-deja strong { display: inline; }
   .dir-arriba { margin: 2px 0 4px; }
   .dir-arriba li { font-weight: 600; }
+  .link-mapa { font-weight: 700; font-size: 14px; margin-left: 6px; white-space: nowrap; }
   .bloque-fechas { background: #fff; border: 1px solid var(--borde); border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 18px; }
   .fechas-cab { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; color: var(--acento); }
   .fechas-cab h2 { margin: 0; font-size: 22px; color: var(--texto, #1F2A2E); }
@@ -1368,7 +1369,7 @@ const ESPACIOS = [
   "nombre": "Instituto de la Buena Voluntad",
   "depto": "Montevideo",
   "barrio": "Cerro",
-  "direccion": "China1748",
+  "direccion": "China 1748",
   "telefono": "23111410",
   "discapacidad": true,
   "cursos": [
@@ -5644,12 +5645,21 @@ function horarioLineas(t) {
     .replace(/(\d)\s*[,;.]?\s+(?=(?:lunes|martes|mi[eé]rcoles|jueves|viernes|s[aá]bados?|domingos?)\b)/gi, "$1<br>");
 }
 
+// Link a Google Maps solo si la dirección tiene número de puerta (si no, el mapa puede marcar mal)
+function linkMapa(e) {
+  const d = e.direccion || "";
+  if (!/\d{3,5}/.test(d) || /s\/n/i.test(d)) return "";
+  const partes = [d, e.barrio && e.barrio !== e.depto ? e.barrio : "", e.depto, "Uruguay"].filter(Boolean);
+  const url = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(partes.join(", "));
+  return ` <a class="link-mapa" href="${url}" target="_blank" rel="noopener" aria-label="Ver ${escapar(d)} en el mapa (se abre en otra pestaña)">Ver en mapa</a>`;
+}
+
 function tarjetaEspacio(e, cursos) {
   return `
   <article class="tarjeta">
     <p class="ceja">${escapar(e.barrio)}</p>
     <h3>${escapar(e.nombre)}</h3>
-    ${e.direccion ? `<ul class="datos dir-arriba"><li>${pinSVG}<span>${escapar(e.direccion)}</span></li></ul>` : ""}
+    ${e.direccion ? `<ul class="datos dir-arriba"><li>${pinSVG}<span>${escapar(e.direccion)}${linkMapa(e)}</span></li></ul>` : ""}
     ${e.discapacidad ? `<p class="etiqueta-suave">Orientado a personas con discapacidad</p>` : ""}
     <ul class="cursos">
       ${cursos.map((c) => `<li><strong>${escapar(c.curso)}</strong><span>${horarioLineas(c.horario)}</span></li>`).join("")}
