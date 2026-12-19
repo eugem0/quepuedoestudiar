@@ -6544,6 +6544,11 @@ const INSCRIPCIONES = [
     texto: "Si ya estás en el liceo y pasaste de año, confirmás en tu liceo. Si venís de otro lado (interior, colegio privado, UTU, otro país), te anotás con el formulario web hasta el 23 de febrero. Necesitás usuario gub.uy.",
     link: ["https://www.dges.edu.uy/inscripciones/montevideo", "Cómo anotarte en Secundaria"],
     fuente: ["https://www.dges.edu.uy/inscripciones/montevideo", "Inscripciones Montevideo 2027, DGES"] },
+  { metas: ["basico"], deptos: ["Montevideo"], sec: "sec-dges", etiqueta: "Liceo", titulo: "Ciclo básico en liceos de Montevideo",
+    periodos: [["2026-12-14", "2026-12-30"], ["2027-02-01", "2027-02-23"]],
+    texto: "Si terminaste 6.º en una escuela pública de Montevideo, ya tenés liceo asignado (miralo en GURÍ Familia): llevás los papeles al liceo hasta el 30 de diciembre o en febrero. Para cambiar de liceo, o si venís de una escuela del interior, formulario web hasta el 31 de enero. Si ya estás en el liceo, te inscribís en el mismo. Si venís de un colegio privado, UTU u otro país, formulario web hasta el 23 de febrero.",
+    link: ["https://www.dges.edu.uy/inscripciones/montevideo", "Cómo anotarte en Secundaria"],
+    fuente: ["https://www.dges.edu.uy/inscripciones/montevideo", "Inscripciones Montevideo 2027, DGES"] },
   { metas: ["bachillerato"], sec: "sec-codicen", etiqueta: "Uruguay Estudia", titulo: "Terminar el bachillerato con tutorías",
     periodos: [["2026-12-17", null]],
     texto: "Para mayores de 18 años con hasta 4 materias pendientes y que no se inscribieron el último año. Tutorías en liceos y escuelas técnicas. Te anotás con un formulario web.",
@@ -6638,7 +6643,7 @@ function bloqueFechas(meta, depto) {
     })
     .filter(Boolean)
     .sort((a, b) => a.orden - b.orden);
-  const notaInterior = meta === "bachillerato" && depto && depto !== "Montevideo"
+  const notaInterior = (meta === "bachillerato" || meta === "basico") && depto && depto !== "Montevideo"
     ? `<p class="nota" style="margin:0">Liceos de ${escapar(depto)}: Secundaria todavía no publicó las fechas 2027 del interior. Consultá directamente en el liceo.</p>` : "";
   if (!tarjetas.length && !notaInterior) return "";
   return `<section class="caja bloque-fechas" aria-labelledby="fechas-t">
