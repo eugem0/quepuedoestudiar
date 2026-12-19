@@ -18,7 +18,8 @@
   .contenedor { min-height: 100vh; display: flex; flex-direction: column; background: var(--fondo); }
   header { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 20px; background: #fff; border-bottom: 1px solid var(--borde); }
   .marca { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 18px; }
-  .chip-aviso { font-size: 12px; font-weight: 700; color: var(--etiqueta); background: var(--aviso); padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+  .chip-aviso { font-size: 12px; font-weight: 700; color: var(--etiqueta); background: var(--aviso); padding: 4px 10px; border-radius: 999px; text-align: right; }
+  @media (max-width: 700px) { header { align-items: center; } .marca { white-space: nowrap; } .chip-aviso { border-radius: 12px; font-size: 11px; line-height: 1.35; } }
   main { padding: 28px 20px 24px; display: flex; flex-direction: column; gap: 26px; width: 100%; max-width: 1280px; margin: 0 auto; }
   h3 { margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px; line-height: 1.3; }
   h1 { margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px; line-height: 1.15; }
@@ -215,7 +216,7 @@
 <div class="contenedor">
   <header>
     <span class="marca">Qué puedo estudiar</span>
-    <span class="chip-aviso">Propuesta conceptual</span>
+    <span class="chip-aviso">Propuesta conceptual de María Eugenia Guerrero<span class="chip-extra"> · No es un sitio oficial de la ANEP</span></span>
   </header>
 
   <!-- PANTALLA 1: BÚSQUEDA -->
@@ -335,7 +336,6 @@
     </div>
   </main>
 
-  <footer>Propuesta conceptual de María Eugenia Guerrero. No es un sitio oficial de la ANEP.</footer>
 </div>
 
 <script>
