@@ -193,6 +193,7 @@
   .fecha-txt { margin: 0; font-size: 15px; line-height: 1.45; }
   .fecha a { font-weight: 700; }
   .fecha .fuente-aviso { margin: 0; }
+  .sin-fin { margin: -4px 0 0; font-size: 14px; color: #4A5559; }
   .periodos { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
   .periodos li { display: flex; justify-content: space-between; gap: 8px; font-size: 15px; background: #fff; border-radius: 10px; padding: 7px 12px; }
   .periodos li.ahora span:last-child { font-weight: 700; color: #1F5E40; }
@@ -6529,25 +6530,45 @@ const COLORES = {"sec-carreras": ["#9A4A0A", "#FBF1E6"], "sec-dgeip": ["#2E7031"
 // Fechas de inscripción. Cada período: [desde, hasta] (inclusive). La tarjeta se oculta sola cuando pasan todos.
 const INSCRIPCIONES = [
   { metas: ["bachillerato"], sec: "sec-dgetp", etiqueta: "UTU", titulo: "Bachillerato de UTU",
-    periodos: [["2026-12-11", "2026-12-30"]],
-    texto: "Sacás turno web hasta el 29 a las 23:59 y vas al centro el día del turno. Las fechas cambian según tu edad. Si no llegás, hay otro período en febrero.",
+    periodos: [["2026-12-14", "2026-12-30"], ["2027-02-10", "2027-02-26"]],
+    texto: "Sacás turno web en utu.edu.uy/agenda y vas al centro el día del turno. En diciembre las fechas cambian según tu edad.",
     link: ["https://www.utu.edu.uy/agenda/", "Sacar turno en utu.edu.uy/agenda"],
-    fuente: ["https://escuelavillamunoz.utu.edu.uy/2026/11/26/agenda-y-preinscripcion-2027/", "cronograma de UTU 2027"] },
+    fuente: ["https://www.anep.edu.uy/calendario-actividades-ano-lectivo-2027", "calendario oficial 2027 de la ANEP"] },
   { metas: ["bachillerato"], deptos: ["Montevideo"], sec: "sec-dges", etiqueta: "Liceo", titulo: "Bachillerato en liceos de Montevideo",
     periodos: [["2026-12-14", "2026-12-30"], ["2027-02-01", "2027-02-23"]],
     texto: "Si ya estás en el liceo y pasaste de año, confirmás en tu liceo. Si venís de otro lado (interior, colegio privado, UTU, otro país), te anotás con el formulario web hasta el 23 de febrero. Necesitás usuario gub.uy.",
     link: ["https://www.dges.edu.uy/inscripciones/montevideo", "Cómo anotarte en Secundaria"],
     fuente: ["https://www.dges.edu.uy/inscripciones/montevideo", "Inscripciones Montevideo 2027, DGES"] },
+  { metas: ["bachillerato"], sec: "sec-codicen", etiqueta: "Uruguay Estudia", titulo: "Terminar el bachillerato con tutorías",
+    periodos: [["2026-12-17", null]],
+    texto: "Para mayores de 18 años con hasta 4 materias pendientes y que no se inscribieron el último año. Tutorías en liceos y escuelas técnicas. Te anotás con un formulario web.",
+    link: ["https://uruguayestudia.anep.edu.uy/", "Anotarte en Uruguay Estudia"],
+    fuente: ["https://www.anep.edu.uy/programa-uruguay-estudia-abiertas-inscripciones-para-propuestas-educativas-2027", "ANEP: Uruguay Estudia 2027"] },
+  { metas: ["basico"], sec: "sec-codicen", etiqueta: "Uruguay Estudia", titulo: "Terminar el ciclo básico en un año",
+    periodos: [["2026-12-17", null]],
+    texto: "Para mayores de 21 años que terminaron la escuela. Inscripción presencial en los liceos que lo ofrecen y en los centros de jóvenes y adultos.",
+    link: ["https://uruguayestudia.anep.edu.uy/", "Ver Uruguay Estudia"],
+    fuente: ["https://www.anep.edu.uy/programa-uruguay-estudia-abiertas-inscripciones-para-propuestas-educativas-2027", "ANEP: Uruguay Estudia 2027"] },
   { metas: ["tecnica"], sec: "sec-dgetp", etiqueta: "UTU", titulo: "Carreras terciarias de UTU",
     periodos: [["2026-11-30", "2026-12-13"], ["2027-02-01", "2027-02-25"]],
     texto: "Preinscripción por internet. Necesitás cédula y escolaridad, Fórmula 69 o boletín. Podés tener hasta 2 previas de bachillerato (3 en algunas carreras). Si hay más gente que lugares, hay sorteo el 26 de febrero.",
     link: ["https://www.utu.edu.uy/agenda/", "Preinscribirte en utu.edu.uy/agenda"],
     fuente: ["https://eduterciaria.utu.edu.uy/2026/12/09/preinscripciones-para-educacion-terciaria-2027-comienzan-el-lunes-30-de-noviembre/", "Educación Terciaria de UTU"] },
   { metas: ["docente"], sec: "sec-cfe", etiqueta: "Formación docente", titulo: "Carreras docentes (CFE)",
-    periodos: [["2026-12-14", "2026-12-22"], ["2027-02-01", "2027-02-24"]],
-    texto: "Las clases empiezan el 8 de marzo. Consultá cómo anotarte en el centro de formación docente más cercano.",
+    periodos: [["2026-12-14", "2026-12-22"], ["2027-02-01", "2027-02-22"]],
+    texto: "La documentación se entrega hasta el 22 de febrero. Si ya cursás, la reinscripción es del 1 al 26 de febrero. Las clases empiezan el 8 de marzo.",
     link: ["https://sig.anep.edu.uy/siganep", "Buscar el centro en el mapa de la ANEP"],
-    fuente: ["https://www.elobservador.com.uy/nacional/calendario-escolar-2027-cuando-empiezan-y-terminan-las-clases-uruguay-y-cuales-son-las-fechas-las-vacaciones-n6064257", "calendario 2027 de la ANEP (El Observador)"] },
+    fuente: ["https://www.anep.edu.uy/calendario-actividades-ano-lectivo-2027", "calendario oficial 2027 de la ANEP"] },
+  { metas: ["docente"], sec: "sec-codicen", etiqueta: "Uruguay Estudia", titulo: "Terminar tu carrera docente",
+    periodos: [["2026-12-17", null]],
+    texto: "Si te quedan hasta 5 materias o unidades curriculares (sin contar las didácticas prácticas) de Magisterio, Profesorado, Maestro Técnico o Educador Social. Tutorías en todo el país.",
+    link: ["https://uruguayestudia.anep.edu.uy/", "Anotarte en Uruguay Estudia"],
+    fuente: ["https://www.anep.edu.uy/programa-uruguay-estudia-abiertas-inscripciones-para-propuestas-educativas-2027", "ANEP: Uruguay Estudia 2027"] },
+  { metas: ["escuela", "curso"], deptos: ["Montevideo", "San José", "Rivera"], sec: "sec-adultos", etiqueta: "Jóvenes y adultos", titulo: "Centros de Adultos de la DEJA",
+    periodos: [["2027-02-15", "2027-02-19"]],
+    texto: "Inscripción presencial en los Centros de Adultos. Las actividades empiezan el 1.º de marzo. Para los talleres en otros lugares, consultá en cada uno.",
+    link: ["https://www.anep.edu.uy/codicen/dsie/deja/oferta", "Ver los Centros de Adultos"],
+    fuente: ["https://www.anep.edu.uy/calendario-actividades-ano-lectivo-2027", "calendario oficial 2027 de la ANEP"] },
   { metas: ["basico", "bachillerato"], sec: "sec-apoyos", etiqueta: "Apoyo", titulo: "Becas Butiá 2027",
     periodos: [["2026-11-30", "2027-03-15"]],
     texto: "Ayuda económica para estudiantes de liceos y UTU públicos. Si la tuviste en 2026 y seguís estudiando, en general se renueva sola.",
@@ -6568,12 +6589,14 @@ function bloqueFechas(meta, depto) {
   const tarjetas = INSCRIPCIONES
     .filter((x) => x.metas.includes(meta) && (!x.deptos || x.deptos.includes(depto)))
     .map((x) => {
-      const ps = x.periodos.map(([a, b]) => ({ d: aFecha(a), h: aFecha(b) }));
+      const ps = x.periodos.map(([a, b]) => ({ d: aFecha(a), h: b ? aFecha(b) : new Date(2099, 0, 1), sinFin: !b }));
       const actual = ps.find((p) => p.d <= hoy && hoy <= p.h);
       const prox = ps.find((p) => p.d > hoy);
       if (!actual && !prox) return null;
       let estado, clase, orden, grande;
-      if (actual) {
+      if (actual && actual.sinFin) {
+        clase = "abierta"; estado = "Abierta ahora"; orden = 500; grande = ["DESDE", actual.d];
+      } else if (actual) {
         const quedan = Math.round((actual.h - hoy) / DIA);
         if (quedan <= 14) { clase = "pronto"; estado = quedan === 0 ? "Cierra hoy" : quedan === 1 ? "Cierra mañana" : `Cierra en ${quedan} días`; }
         else { clase = "abierta"; estado = "Abierta ahora"; }
@@ -6593,6 +6616,7 @@ function bloqueFechas(meta, depto) {
           <div><p class="fecha-etq" style="color:${COLORES[x.sec][0]}">${escapar(x.etiqueta)}</p><h3>${escapar(x.titulo)}</h3></div>
         </div>
         <p class="vh">${grande[0] === "HASTA" ? "Hasta el" : "Desde el"} ${grande[1].getDate()} de ${MESES_L[grande[1].getMonth()]}.</p>
+        ${actual && actual.sinFin ? `<p class="sin-fin">Todavía no publicaron hasta cuándo.</p>` : ""}
         ${lista}
         <p class="fecha-txt">${escapar(x.texto)}</p>
         <a href="${x.link[0]}" target="_blank" rel="noopener">${escapar(x.link[1])}</a>
